@@ -52,6 +52,7 @@ const aerial: typeof en = {
   listing: 'Recherche des versions différentes ici',
   listFailed: 'Les archives d’Esri n’ont pas répondu.',
   noReleases: 'Les archives d’Esri n’ont aucune photo de ce lieu.',
+  loading: 'Chargement de l’image…',
   noPhoto: 'Pas de photo ici.',
   noAnswer: 'Pas de photo ici, ou son service n’a pas répondu.',
   retry: 'Réessayer',

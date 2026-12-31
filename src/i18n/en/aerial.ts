@@ -67,6 +67,8 @@ export default ns('aerial', {
   listing: 'Looking for the releases that differ here',
   listFailed: 'Esri’s archive did not answer.',
   noReleases: 'Esri’s archive has no photo of this place.',
+  /** A satellite photo on its way: some take ten seconds and more */
+  loading: 'Loading the image…',
   noPhoto: 'No photo here.',
   noAnswer: 'No photo here, or its service did not answer.',
   retry: 'Try again',

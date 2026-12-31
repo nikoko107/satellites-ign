@@ -10,7 +10,7 @@ import { COLORS, type Box } from './notes'
 
 const SCALE = 2
 /** Pictures still on their way are waited for this long at most, ms */
-const WAIT_MS = 8000
+const WAIT_MS = 25_000
 const PAD = 12
 const LINE = 18
 
@@ -42,7 +42,7 @@ export function wrap(text: string, max: number, widthOf: (s: string) => number):
 
 async function settled(views: readonly PngView[]): Promise<void> {
   const until = Date.now() + WAIT_MS
-  const waiting = () => views.some(({ el }) => [...el.querySelectorAll('img')].some((i) => !i.complete))
+  const waiting = () => views.some(({ el }) => el.hasAttribute('data-loading') || [...el.querySelectorAll('img')].some((i) => !i.complete))
   // Two quiet looks in a row: a picture that ends can bring the next one (a failed tile is asked for again).
   for (let quiet = 0; quiet < 2 && Date.now() < until; quiet = waiting() ? 0 : quiet + 1) await new Promise((done) => setTimeout(done, 100))
 }
