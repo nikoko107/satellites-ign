@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampView, hasIgn, IGN_HR, IGN_PCRS, IGN_PERIODS, IGN_YEARS, isBlank, maxViewZoom, mercator, tilesFor, waybackLayer, zoomAt } from './aerial'
+import { clampView, fillPanes, hasIgn, IGN_HR, IGN_PCRS, IGN_PERIODS, IGN_YEARS, isBlank, maxViewZoom, mercator, paneChoices, tileAt, tilesFor, waybackLayer, zoomAt } from './aerial'
 
 const PARIS = { lat: 48.8584, lon: 2.2945 }
 
@@ -73,4 +73,30 @@ it('tells a tile with no photo from a dark or a bright one', () => {
   expect(isBlank([255, 255, 255, 255, 254, 255, 255, 255])).toBe(true)
   expect(isBlank([0, 0, 0, 255, 1, 0, 2, 255])).toBe(true)
   expect(isBlank([255, 255, 255, 255, 200, 210, 190, 255])).toBe(false)
+})
+
+describe('several photos side by side', () => {
+  const none = (...ids: string[]) => (id: string) => ids.includes(id)
+
+  it('opens in France on the newest, the oldest, the 2000s and Esri, each on the next best where it has no photo', () => {
+    const choices = paneChoices(true, ['wb9', 'wb5'], 4)
+    expect(fillPanes([], 4, choices, none())).toEqual(['hr', '1950-1965', '2000-2005', 'wb9'])
+    expect(fillPanes([], 4, choices, none('hr', '1950-1965', '2000-2005'))).toEqual(['2021-2023', '1965-1980', '2006-2010', 'wb9'])
+    expect(fillPanes([], 4, paneChoices(true, [], 4), none())).toEqual(['hr', '1950-1965', '2000-2005', undefined])
+  })
+
+  it('spreads the releases over the archive elsewhere, and leaves views empty when there are too few', () => {
+    expect(fillPanes([], 4, paneChoices(false, ['a', 'b', 'c', 'd', 'e', 'f', 'g'], 4), none())).toEqual(['a', 'c', 'e', 'g'])
+    expect(fillPanes([], 4, paneChoices(false, ['a', 'b'], 4), none())).toEqual(['a', 'b', undefined, undefined])
+    expect(fillPanes([], 2, paneChoices(false, [], 2), none())).toEqual([undefined, undefined])
+  })
+
+  it('keeps what the reader picked, and never shows it twice', () => {
+    expect(fillPanes([undefined, 'hr'], 2, paneChoices(true, [], 4), none())).toEqual(['2021-2023', 'hr'])
+  })
+
+  it('names the tile the place is in, within the layer’s own zooms', () => {
+    expect(tileAt(IGN_HR, PARIS, 17)).toContain('TILEMATRIX=17&TILEROW=45091&TILECOL=66371')
+    expect(tileAt(IGN_PERIODS[0], PARIS, 30)).toContain('TILEMATRIX=18&')
+  })
 })

@@ -17,7 +17,7 @@ export default ns('aerial', {
   dialog: (place: string) => `Aerial photos of ${place}`,
   close: 'Close',
   escKey: 'Esc',
-  map: 'Aerial photo. Arrow keys move it, plus and minus zoom.',
+  map: 'Aerial photo. Arrow keys move every view, plus and minus zoom.',
   sources: 'Source',
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
@@ -29,7 +29,16 @@ export default ns('aerial', {
   /** The headings over the periods ("1950–1965") and over the years ("2024") */
   historic: 'Remonter le temps',
   byYear: 'Year by year',
-  noteIgn: 'The PCRS covers only the areas whose authority has published it. IGN photographs part of France each year, so a year may have nothing here.',
+  noteIgn: 'Listed: the photos that exist at this place. IGN photographs part of France each year.',
+
+  /** How many photos show side by side: the label, then each button's accessible name (it shows the number) */
+  views: 'Views',
+  nViews: (n: number) => (n === 1 ? '1 view' : `${n} views`),
+  /** Over the list, with several views: where the next photo picked goes */
+  goesTo: (n: number) => `Pick a photo for view ${n}, or press another view.`,
+  /** While the layers are asked whether they have this place, then those that do not */
+  asking: 'Checking which photos exist here',
+  noneHere: (names: string) => `Nothing here: ${names}.`,
 
   day: (ms: number) => formatDate('en', ms, 'UTC', { day: 'numeric', month: 'short', year: 'numeric' }),
   taken: (day: string) => `Photo taken ${day}`,

@@ -12,7 +12,7 @@ const aerial: typeof en = {
   dialog: (place: string) => `Photos aériennes\u00a0: ${place}`,
   close: 'Fermer',
   escKey: 'Échap',
-  map: 'Photo aérienne. Les flèches la déplacent, plus et moins changent le zoom.',
+  map: 'Photo aérienne. Les flèches déplacent toutes les vues, plus et moins changent le zoom.',
   sources: 'Source',
   zoomIn: 'Zoom avant',
   zoomOut: 'Zoom arrière',
@@ -23,7 +23,13 @@ const aerial: typeof en = {
   pcrsSub: 'Plan de corps de rue, 5\u00a0cm par pixel',
   historic: 'Remonter le temps',
   byYear: 'Année par année',
-  noteIgn: 'Le PCRS ne couvre que les territoires qui l’ont publié. L’IGN ne photographie qu’une partie de la France chaque année\u202f: une année peut être vide ici.',
+  noteIgn: 'La liste montre les photos qui existent à cet endroit. L’IGN photographie une partie de la France chaque année.',
+
+  views: 'Vues',
+  nViews: (n: number) => (n === 1 ? '1 vue' : `${n} vues`),
+  goesTo: (n: number) => `Choisissez une photo pour la vue ${n}, ou touchez une autre vue.`,
+  asking: 'Recherche des photos disponibles ici',
+  noneHere: (names: string) => `Rien ici\u00a0: ${names}.`,
 
   day: (ms: number) => formatDate('fr', ms, 'UTC', { day: 'numeric', month: 'short', year: 'numeric' }),
   taken: (day: string) => `Photo prise le ${day}`,

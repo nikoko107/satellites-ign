@@ -177,6 +177,37 @@ export function tilesFor(layer: TileLayer, v: MapView, w: number, h: number, coa
   return tiles
 }
 
+/** The tile of `layer` the place is in: what says whether the layer has a photo there, and shows it small in the list. */
+export function tileAt(layer: TileLayer, place: LatLon, zoom: number): string {
+  const z = Math.max(layer.minZoom, Math.min(layer.maxZoom, zoom))
+  const { x, y } = mercator(place)
+  return layer.url(z, Math.min(2 ** z - 1, Math.floor(x * 2 ** z)), Math.min(2 ** z - 1, Math.floor(y * 2 ** z)))
+}
+
+// ── Several photos side by side ──────────────────────────────────────────────────────────────
+
+export const MAX_PANES = 4
+
+/** What each of the `count` views opens on, first choice first, until the reader picks: the newest photo, the oldest, one from the
+ * 2000s and Esri's latest in France; elsewhere the releases, from the newest to the oldest. `releases` newest first. */
+export function paneChoices(ign: boolean, releases: readonly string[], count: number): string[][] {
+  const periods = IGN_PERIODS.map((l) => l.id)
+  const last = releases.length - 1
+  if (ign) return [[IGN_HR.id, ...periods.toReversed()], periods, periods.slice(3), [...releases]]
+  return Array.from({ length: count }, (_, i) => [...releases.slice(Math.round((Math.max(0, last) * i) / Math.max(1, count - 1))), ...releases])
+}
+
+/** The layer of each of the first `count` views: the reader's pick, else the first choice that has a photo here and is
+ * in no other view. Undefined where nothing is left. */
+export function fillPanes(picks: readonly (string | undefined)[], count: number, choices: readonly (readonly string[])[], gone: (id: string) => boolean) {
+  const used = new Set(picks.slice(0, count))
+  return Array.from({ length: count }, (_, i) => {
+    const id = picks[i] ?? choices[i]?.find((c) => !used.has(c) && !gone(c))
+    used.add(id)
+    return id
+  })
+}
+
 /** Whether a tile's RGBA samples hold no photo: all transparent, all white or all black, which is how the services fill
  * ground they have none of. */
 export function isBlank(rgba: ArrayLike<number>): boolean {
