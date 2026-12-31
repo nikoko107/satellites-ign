@@ -48,6 +48,11 @@ export default ns('aerial', {
   tools: { box: 'Rectangle', remove: 'Delete', undo: 'Undo', clear: 'Clear all' },
   color: 'Colour',
   colors: ['Orange', 'Yellow', 'Green', 'Blue', 'Pink', 'White'],
+
+  /** The views and their rectangles as one picture: the button, while it works, and when it did not */
+  png: 'Export PNG',
+  pngBusy: 'Exporting…',
+  pngFailed: 'The export failed. Try again.',
   /** While the layers are asked whether they have this place, then those that do not */
   asking: 'Checking which IGN photos exist here',
   noneHere: (names: string) => `Nothing here: ${names}.`,

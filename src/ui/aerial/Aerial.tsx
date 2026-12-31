@@ -22,13 +22,14 @@ import enAerial from '@/i18n/en/aerial'
 import { useMsgs } from '@/i18n/runtime'
 import { clampView, IGN_HR, IGN_PCRS, maxViewZoom, mercator, PHOTO_ZOOM, viewFor, zoomAt, type MapView, type TileLayer } from '@/imagery/aerial'
 import { useBackLayer } from '@/lib/backStack'
+import { slug } from '@/ui/results/lib/captures'
 import type { ResultsModel } from '@/ui/results/model'
 import { Button, Glyph, Kbd, cx } from '@/ui/system'
 import { ShotThumb } from './Images'
 import { NotesBar } from './Notes'
 import { useNotes } from './notes'
 import { Pane } from './Pane'
-import { fillViews, KINDS, useArchiveState, useShots, type Kind, type Shot, type Source } from './shots'
+import { fillViews, KINDS, useArchiveState, useShots, type Kind, type Shot } from './shots'
 import s from './Aerial.module.css'
 
 /** An arrow key's step, CSS px */
@@ -177,12 +178,28 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
   const titleOf = (x: Shot) => `${x.name} · ${x.when}`
   const listed = shots.filter((x) => !kind || x.kind === kind).reverse()
   const counts = KINDS.map((k) => ({ k, n: shots.filter((x) => x.kind === k).length })).filter(({ k, n }) => n || k === 'esri' || (k === 'ign' && ign))
-  const on = (k: Source) => panes.some((p) => p.shot?.source === k)
-  const credits = [
-    on('ign') && '© IGN – Géoplateforme',
-    on('esri') && 'Esri World Imagery Wayback · Esri, Vantor, Earthstar Geographics, and the GIS User Community',
-    on('sat') && 'Copernicus Sentinel, USGS/NASA Landsat, NASA GIBS, EUMETSAT',
-  ].filter(Boolean)
+  const credits = [...new Set(panes.flatMap((p) => p.shot?.credit ?? []))]
+
+  const [saving, setSaving] = useState<'busy' | 'failed'>()
+  const savePng = async () => {
+    setSaving('busy')
+    try {
+      const { comparisonPng, save } = await import('./exportPng')
+      const els = [...(stageRef.current?.querySelectorAll<HTMLElement>('[data-pane]') ?? [])]
+      const blob = await comparisonPng({
+        views: els.map((el, i) => ({ el, title: panes[i].shot ? titleOf(panes[i].shot) : '', sub: panes[i].shot?.sub })),
+        view,
+        boxes: useNotes.getState().boxes,
+        caption: `Survol · ${label} · ${place.lat.toFixed(4)}, ${place.lon.toFixed(4)}`,
+        credits,
+      })
+      save(blob, `${['survol', slug(label), new Date().toISOString().slice(0, 10)].filter(Boolean).join('-')}.png`)
+      setSaving(undefined)
+    } catch (err) {
+      console.error(err)
+      setSaving('failed')
+    }
+  }
 
   return (
     <div ref={rootRef} className={cx(s.overlay, mobile && s.mobile)} role="dialog" aria-modal="true" aria-label={m.dialog(label)} tabIndex={-1}>
@@ -194,11 +211,22 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
             <bdi>{label}</bdi>
           </span>
         </span>
-        <button type="button" className={s.close} onClick={onClose} aria-label={m.close} aria-keyshortcuts="Escape">
-          <span className={s.closeText}>{m.close}</span>
-          <Kbd className={s.closeText}>{m.escKey}</Kbd>
-          <Glyph name="close" size={14} />
-        </button>
+        <span className={s.actions}>
+          {saving === 'failed' ? (
+            <span className={s.failed} role="status">
+              {m.pngFailed}
+            </span>
+          ) : null}
+          <Button size="sm" onClick={() => void savePng()} disabled={saving === 'busy' || !panes.some((p) => p.shot)} aria-label={m.png}>
+            <Glyph name="download" size={12} />
+            {saving === 'busy' ? m.pngBusy : mobile ? 'PNG' : m.png}
+          </Button>
+          <button type="button" className={s.close} onClick={onClose} aria-label={m.close} aria-keyshortcuts="Escape">
+            <span className={s.closeText}>{m.close}</span>
+            <Kbd className={s.closeText}>{m.escKey}</Kbd>
+            <Glyph name="close" size={14} />
+          </button>
+        </span>
       </header>
       <div className={s.body}>
         <div ref={stageRef} className={s.stage}>

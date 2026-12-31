@@ -180,6 +180,8 @@ function Photo({ picture, view, w, h, onState }: { picture: Picture; view: MapVi
       className={cx(s.tile, s.tileOn)}
       style={{ transform: `translate(${x - side / 2}px, ${y - side / 2}px) rotate(${-picture.north}deg)`, width: side, height: side }}
       src={sharp.src ?? src}
+      // Else the canvas of the PNG export could not be read back.
+      crossOrigin={(sharp.src ?? src).startsWith('blob:') ? undefined : 'anonymous'}
       alt=""
       draggable={false}
     />

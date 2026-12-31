@@ -37,6 +37,10 @@ const aerial: typeof en = {
   tools: { box: 'Rectangle', remove: 'Supprimer', undo: 'Annuler', clear: 'Tout effacer' },
   color: 'Couleur',
   colors: ['Orange', 'Jaune', 'Vert', 'Bleu', 'Rose', 'Blanc'],
+
+  png: 'Exporter en PNG',
+  pngBusy: 'Export en cours…',
+  pngFailed: 'L’export a échoué. Réessayez.',
   asking: 'Recherche des photos IGN disponibles ici',
   noneHere: (names: string) => `Rien ici\u00a0: ${names}.`,
 

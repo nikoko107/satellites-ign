@@ -20,6 +20,7 @@ import { LONG_HALF_KM } from '@/imagery/longLapse'
 import { northInCropDeg, pcCropUrl } from '@/imagery/pcCrop'
 import { frugal } from '@/lib/frugal'
 import type { LatLon, Place } from '@/types'
+import { credit } from '@/ui/results/Gallery'
 import { cardSpec, cardUrl, hiResUrl, thumbUrl, type Photo } from '@/ui/results/lib/photos'
 import { productLabel } from '@/ui/results/lib/captures'
 import type { ResultsModel } from '@/ui/results/model'
@@ -47,6 +48,8 @@ export interface Shot {
   when: string
   /** The rest worth saying: resolution, publication day */
   sub: string
+  /** The line its source asks for, the same in every language */
+  credit: string
   layer: TileLayer
   /** Small: an address of its own, or one images.ts loads and tones */
   thumb: { src: string } | { load: string }
@@ -119,6 +122,7 @@ export function buildShots({ photos, satName, place, archive }: ShotsInput, m: W
       name: platformTitle(satName(p) ?? c.platform),
       when: m.day(c.datetime),
       sub: productLabel(c),
+      credit: credit(c),
       layer: pictureLayer(p.key, px, { at, halfKm: halfSizeKm, north: northInCropDeg(load), load, sharper: hiResUrl(c) }),
       thumb: { load: thumbUrl(c) },
     }
@@ -136,12 +140,13 @@ export function buildShots({ photos, satName, place, archive }: ShotsInput, m: W
       name: platformTitle(f.platform),
       when: m.day(f.t),
       sub: m.archivePhoto,
+      credit: credit({ collection: /sentinel/i.test(f.platform) ? 'sentinel-2-l2a' : 'landsat-c2-l2', datetime: f.t }),
       layer: pictureLayer(`old:${f.id}`, /sentinel/i.test(f.platform) ? 1000 : 500, { at, halfKm: f.halfKm, north, src: f.src }),
       thumb: { src: f.src },
     }))
 
   const has = (l: TileLayer) => archive.here[l.id] === 'photo' || archive.here[l.id] === 'unknown'
-  const ign = (l: TileLayer, t: number, name: string, when: string, sub = ''): Shot => ({ id: l.id, source: 'ign', kind: 'ign', t, name, when, sub, layer: l, thumb: { src: tileAt(l, at, PLACE_ZOOM) } })
+  const ign = (l: TileLayer, t: number, name: string, when: string, sub = ''): Shot => ({ id: l.id, source: 'ign', kind: 'ign', t, name, when, sub, credit: '© IGN – Géoplateforme', layer: l, thumb: { src: tileAt(l, at, PLACE_ZOOM) } })
   const periods = IGN_PERIODS.filter(has).map((l) => ign(l, Date.UTC(+l.id.slice(0, 4), 0), 'IGN', l.id.replace('-', '–')))
   const years = IGN_YEARS.filter(has).map((l) => ign(l, Date.UTC(+l.id, 6), 'IGN', l.id))
   const last = Math.max(Date.UTC(2020, 0), ...[...periods, ...years].map((s) => s.t))
@@ -158,6 +163,7 @@ export function buildShots({ photos, satName, place, archive }: ShotsInput, m: W
       name: 'Esri',
       when: m.day(taken ?? r.published),
       sub: taken === null ? `${published}. ${m.takenUnknown}` : published,
+      credit: 'Esri World Imagery Wayback · Esri, Vantor, Earthstar Geographics, and the GIS User Community',
       layer: r.layer,
       thumb: { src: tileAt(r.layer, at, PLACE_ZOOM) },
     }

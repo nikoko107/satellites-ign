@@ -28,7 +28,7 @@ export function Pane({ n, active, onActive, layer, bound, title, sub, place, vie
   const [centre, setCentre] = useState<TileState>('loading')
   const message = !layer ? m.pickOne : centre === 'blank' ? m.noPhoto : centre === 'failed' ? m.noAnswer : undefined
   return (
-    <div className={cx(s.pane, n !== undefined && active && s.paneOn)} onPointerDownCapture={onActive}>
+    <div data-pane={n ?? 1} className={cx(s.pane, n !== undefined && active && s.paneOn)} onPointerDownCapture={onActive}>
       {layer ? <AerialMap key={layer.picture ? layer.id : 'tiles'} layer={layer} bound={bound} place={place} view={view} onView={onView} onCentre={setCentre} label={`${title}. ${m.map}`} /> : null}
       <span className={s.pointer} aria-hidden />
       {layer ? (

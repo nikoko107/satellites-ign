@@ -782,7 +782,7 @@ function cloudedWords(p: Photo, cover: boolean): string {
  * (docs/I18N.md), word for word as each licensor asks, like the share card's (api/_lib/cardSpec.ts creditFor). Its
  * element carries lang="en", so the caption's text-transform cases it as English ("CONTAINS", never "CONTAİNS").
  */
-export function credit(c: Photo['capture']): string {
+export function credit(c: Pick<Photo['capture'], 'collection' | 'datetime'> & Partial<Pick<Photo['capture'], 'provider'>>): string {
   if (c.collection === 'sentinel-2-l2a' || c.collection === 'sentinel-1-rtc') return `Contains modified Copernicus Sentinel data ${new Date(c.datetime || Date.now()).getUTCFullYear()}`
   if (c.collection === 'landsat-c2-l2') return 'Landsat: USGS / NASA'
   if (c.collection === 'nisar-gcov') return 'NISAR: NASA / ISRO, via NASA GIBS'

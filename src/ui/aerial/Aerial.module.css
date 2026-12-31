@@ -398,3 +398,13 @@
 .mobile .panes:not([data-panes='1']) .paneSub {
   display: none;
 }
+.actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.failed {
+  font-size: var(--fs-small);
+  color: var(--bone-2);
+}
