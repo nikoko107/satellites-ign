@@ -69,8 +69,15 @@ export function useStrip(selected: boolean) {
 export function ImageStrip({ model, tabs, compact, children }: { model: ResultsModel; tabs: ReactNode; compact?: boolean; children?: ReactNode }) {
   const c = useChunk()
   return (
-    <div className={cx(s.strip, compact && s.compact)}>
-      <div className={s.head}>{tabs}</div>
+    <div className={cx(s.strip, compact && s.compact)} data-strip>
+      <div className={s.head}>
+        {tabs}
+        {c && !children ? (
+          <span className={s.decades}>
+            <c.Decades model={model} />
+          </span>
+        ) : null}
+      </div>
       <div className={cx(s.track, !!children && s.week)}>{children ?? (c ? <c.Strip model={model} /> : null)}</div>
     </div>
   )

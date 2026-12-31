@@ -9,8 +9,23 @@
 }
 .head {
   flex: none;
+  display: flex;
+  justify-content: space-between;
   height: 28px;
   border-bottom: 1px solid var(--line);
+}
+.decades {
+  display: flex;
+  height: 100%;
+  padding-inline-end: 4px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+/* A phone has the room for the switch alone, and a finger goes through the strip fast enough */
+@media (max-width: 640px) {
+  .decades {
+    display: none;
+  }
 }
 .track {
   flex: 1;
@@ -20,6 +35,7 @@
   background: transparent;
 }
 .tabs {
+  flex: none;
   display: flex;
   height: 100%;
 }

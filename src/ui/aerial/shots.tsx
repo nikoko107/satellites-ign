@@ -85,7 +85,7 @@ const NO_LAYERS: TileLayer[] = []
 
 /** "sentinel-2c" → "Sentinel-2C", "landsat-9" → "Landsat 9" */
 export function platformTitle(p: string): string {
-  const s = p.replace(/^landsat-/i, 'Landsat ').replace(/^(noaa|goes|nisar)/i, (w) => w.toUpperCase())
+  const s = p.replace(/^landsat-/i, 'Landsat ').replace(/^sentinel/i, 'Sentinel').replace(/^(noaa|goes|nisar)/i, (w) => w.toUpperCase())
   return (s[0]?.toUpperCase() ?? '') + s.slice(1).replace(/(\d)([a-d])$/, (_, d: string, l: string) => d + l.toUpperCase())
 }
 
@@ -109,7 +109,7 @@ export function buildShots({ photos, satName, place, archive }: ShotsInput, m: W
       id: p.key,
       source: 'sat',
       t: c.datetime,
-      name: satName(p) ?? platformTitle(c.platform),
+      name: platformTitle(satName(p) ?? c.platform),
       when: m.day(c.datetime),
       sub: productLabel(c),
       layer: pictureLayer(p.key, px, { at, halfKm: halfSizeKm, north: northInCropDeg(load), load, sharper: hiResUrl(c) }),
@@ -207,16 +207,11 @@ export function ArchiveLoader({ place }: { place: Pick<Place, 'lat' | 'lon' | 'c
     releasesAt({ lat, lon }, ctl.signal).then(
       (releases) => {
         set({ releases })
-        const taken: Record<number, number | null> = {}
-        // All at once: each answer would move a release along the strip.
-        void Promise.all(
-          releases.map(({ num }) =>
-            takenOn({ lat, lon }, num, ctl.signal).then(
-              (t) => (taken[num] = t ?? null),
-              () => (taken[num] = null),
-            ),
-          ),
-        ).then(() => set({ taken }))
+        // Each as it comes: some of Esri's answers take 15 s and more, others half a second.
+        for (const { num } of releases) {
+          const say = (t?: number) => set({ taken: { ...useArchive.getState().taken, [num]: t ?? null } })
+          takenOn({ lat, lon }, num, ctl.signal).then(say, () => say())
+        }
       },
       (err: unknown) => {
         if (ctl.signal.aborted) return

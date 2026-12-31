@@ -6,11 +6,11 @@
  * alone is a dozen, so a true scale would be empty on one side and unreadable on the other. Every image carries its
  * date, and a line marks each new year.
  */
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import enAerial from '@/i18n/en/aerial'
 import { useMsgs } from '@/i18n/runtime'
 import { useAerialUi } from '@/state/aerial'
-import { cx } from '@/ui/system'
+import { cx, prefersReducedMotion } from '@/ui/system'
 import { loadPhoto, decodedPhoto } from '@/ui/results/images'
 import type { ResultsModel } from '@/ui/results/model'
 import { SOURCES, useArchiveState, useShots, type Shot, type Source } from './shots'
@@ -52,10 +52,11 @@ export function ShotThumb({ shot }: { shot: Shot }) {
   )
 }
 
-function Card({ shot, label, newYear }: { shot: Shot; label: string; newYear?: boolean }) {
+function Card({ shot, label, newYear, decade }: { shot: Shot; label: string; newYear?: boolean; decade?: number }) {
   return (
     <button
       type="button"
+      data-decade={decade}
       className={cx(s.card, newYear && s.newYear)}
       title={`${shot.name}, ${shot.when}. ${shot.sub}`}
       aria-label={`${shot.name}, ${shot.when}`}
@@ -71,25 +72,24 @@ function Card({ shot, label, newYear }: { shot: Shot; label: string; newYear?: b
 /** A row that scrolls sideways, by the wheel too. */
 function Scroller({ className, children, atEnd }: { className?: string; children: ReactNode; atEnd?: unknown }) {
   const ref = useRef<HTMLDivElement>(null)
-  const moved = useRef(false)
   // The strip stays on its newest images while others arrive, until the reader moves it.
   useLayoutEffect(() => {
     const el = ref.current!
-    if (atEnd !== undefined && !moved.current) el.scrollLeft = getComputedStyle(el).direction === 'rtl' ? -el.scrollWidth : el.scrollWidth
+    if (atEnd !== undefined && !el.dataset.moved) el.scrollLeft = getComputedStyle(el).direction === 'rtl' ? -el.scrollWidth : el.scrollWidth
   }, [atEnd])
   useEffect(() => {
     const el = ref.current!
     const onWheel = (e: WheelEvent) => {
       if (atEnd === undefined || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || el.scrollWidth <= el.clientWidth) return
       e.preventDefault()
-      moved.current = true
+      el.dataset.moved = ''
       el.scrollLeft += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
     }
     el.addEventListener('wheel', onWheel, { passive: false })
     return () => el.removeEventListener('wheel', onWheel)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [atEnd === undefined])
-  const touched = () => (moved.current = true)
+  const touched = () => void (ref.current!.dataset.moved = '')
   return (
     <div ref={ref} className={cx(s.scroller, className)} onPointerDown={touched} onFocus={touched} onWheel={(e) => e.deltaX && touched()}>
       {children}
@@ -141,6 +141,24 @@ export function AllImages({ model }: { model: ResultsModel }) {
   )
 }
 
+/** The strip's way through seventy years: the decades it has images of, each a press away. In the same frame as it. */
+export function Decades({ model }: { model: ResultsModel }) {
+  const decades = [...new Set(useShots(model).map(decadeOf))]
+  const go = (d: number) => (e: MouseEvent) => {
+    const card = e.currentTarget.closest('[data-strip]')?.querySelector<HTMLElement>(`[data-decade="${d}"]`)
+    const row = card?.parentElement
+    if (!row) return
+    row.dataset.moved = ''
+    row.scrollBy({ left: card.getBoundingClientRect().left - row.getBoundingClientRect().left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  }
+  return decades.map((d) => (
+    <button key={d} type="button" className={s.decade} onClick={go(d)}>
+      {d}
+    </button>
+  ))
+}
+
+const decadeOf = (x: Shot) => Math.floor(yearOf(x.t) / 10) * 10
 const yearOf = (t: number) => new Date(t).getUTCFullYear()
 
 export function Strip({ model }: { model: ResultsModel }) {
@@ -148,7 +166,7 @@ export function Strip({ model }: { model: ResultsModel }) {
   return (
     <Scroller className={s.strip} atEnd={shots}>
       {shots.map((x, i) => (
-        <Card key={x.id} shot={x} label={x.name} newYear={i > 0 && yearOf(x.t) !== yearOf(shots[i - 1].t)} />
+        <Card key={x.id} shot={x} label={x.name} decade={decadeOf(x)} newYear={i > 0 && yearOf(x.t) !== yearOf(shots[i - 1].t)} />
       ))}
     </Scroller>
   )

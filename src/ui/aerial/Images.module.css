@@ -126,3 +126,22 @@
     color: var(--bone);
   }
 }
+.decade {
+  flex: none;
+  height: 100%;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+}
+.decade:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .decade:hover {
+    color: var(--bone);
+  }
+}

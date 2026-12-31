@@ -26,5 +26,5 @@ describe('every image of a place', () => {
 })
 
 it('names a satellite from its archive’s spelling', () => {
-  expect(['sentinel-2c', 'landsat-9', 'noaa-20', 'Landsat 5', 'terra'].map(platformTitle)).toEqual(['Sentinel-2C', 'Landsat 9', 'NOAA-20', 'Landsat 5', 'Terra'])
+  expect(['sentinel-2c', 'SENTINEL-1D', 'landsat-9', 'noaa-20', 'Landsat 5', 'terra'].map(platformTitle)).toEqual(['Sentinel-2C', 'Sentinel-1D', 'Landsat 9', 'NOAA-20', 'Landsat 5', 'Terra'])
 })
