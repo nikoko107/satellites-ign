@@ -4,13 +4,14 @@
  * the time-lapse.
  *
  * Why it works the way it does:
- *  - It opens on the image that was pressed, alone. "Compare" opens an empty view beside it, and the next image picked
- *    in the list goes there; up to four, and each can be taken away again.
+ *  - It opens on the image that was pressed, alone. Two or four views fill at once with images far apart in time
+ *    (fillViews), and the first new one is touched, so the next image picked goes there.
  *  - One view (centre and zoom) for every map: the same ground, another year, is the whole point. The mouse over one
  *    shows a cross at the same spot in the others.
  *  - The view follows the image only where it must (viewFor): a street's zoom is a blur on a satellite photo.
  *  - With several views, an image picked replaces the one last touched, which is outlined. One already on screen is only
  *    outlined.
+ *  - The reader's rectangles (./notes.ts) are on the ground, so on every view.
  *
  * It owns the keyboard while open (Esc, arrows, + and −), a back-stack layer, and the overlay contract
  * (<html data-overlay="aerial">), so the globe rests under it.
@@ -19,17 +20,21 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom'
 import enAerial from '@/i18n/en/aerial'
 import { useMsgs } from '@/i18n/runtime'
-import { clampView, IGN_HR, IGN_PCRS, MAX_PANES, maxViewZoom, mercator, PHOTO_ZOOM, viewFor, zoomAt, type MapView, type TileLayer } from '@/imagery/aerial'
+import { clampView, IGN_HR, IGN_PCRS, maxViewZoom, mercator, PHOTO_ZOOM, viewFor, zoomAt, type MapView, type TileLayer } from '@/imagery/aerial'
 import { useBackLayer } from '@/lib/backStack'
 import type { ResultsModel } from '@/ui/results/model'
 import { Button, Glyph, Kbd, cx } from '@/ui/system'
 import { ShotThumb } from './Images'
+import { NotesBar } from './Notes'
+import { useNotes } from './notes'
 import { Pane } from './Pane'
-import { KINDS, useArchiveState, useShots, type Kind, type Shot, type Source } from './shots'
+import { fillViews, KINDS, useArchiveState, useShots, type Kind, type Shot, type Source } from './shots'
 import s from './Aerial.module.css'
 
 /** An arrow key's step, CSS px */
 const STEP_PX = 120
+/** The views offered at once */
+const COUNTS = [1, 2, 4] as const
 
 export interface AerialProps {
   model: ResultsModel
@@ -56,12 +61,13 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
   const shots = useShots(model)
   const { ign, asking, none, esri, retry } = useArchiveState(place)
   const [kind, setKind] = useState<Kind>()
-  /** One per view; undefined where one waits for its image */
+  /** One per view; undefined while there is no image for it */
   const [ids, setIds] = useState<readonly (string | undefined)[]>(open.compare ? [open.id, undefined] : [open.id])
-  const [active, setActive] = useState(ids.length - 1)
+  const [active, setActive] = useState(open.compare ? 1 : 0)
   const panes = ids.map((id, i) => ({ i, id, shot: shots.find((x) => x.id === id) }))
   const several = panes.length > 1
-  const empty = ids.indexOf(undefined)
+  // A view still empty takes the first image that comes for it.
+  useEffect(() => setIds((all) => (all.includes(undefined) ? fillViews(all, all.length, shots) : all)), [shots, ids])
   const bound = panes.reduce<TileLayer>((a, { shot }) => (shot && maxViewZoom(shot.layer) > maxViewZoom(a) ? shot.layer : a), panes.find((p) => p.shot)?.shot?.layer ?? IGN_HR)
 
   const [view, setView] = useState<MapView>(() => ({ ...mercator(place), z: PHOTO_ZOOM }))
@@ -82,21 +88,25 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
   const pick = (shot: Shot) => {
     const shown = ids.indexOf(shot.id)
     if (shown >= 0) return setActive(shown)
-    const to = empty >= 0 ? empty : active
-    setIds(ids.map((id, i) => (i === to ? shot.id : id)))
-    setActive(to)
+    setIds(ids.map((id, i) => (i === active ? shot.id : id)))
     settle(shot, !several)
   }
-  const compare = () => {
-    if (empty >= 0) return setActive(empty)
-    setIds([...ids, undefined])
-    setActive(ids.length)
-    listRef.current?.scrollTo({ top: 0 })
+  const showViews = (n: number) => {
+    // Fewer views keep the one last touched first.
+    if (n < ids.length) {
+      setIds([ids[active], ...ids.filter((_, i) => i !== active)].slice(0, n))
+      setActive(0)
+    } else if (n > ids.length) {
+      setIds(fillViews(ids, n, shots))
+      setActive(ids.length)
+    }
   }
-  const remove = (i: number) => {
-    setIds(ids.filter((_, k) => k !== i))
-    setActive((a) => Math.max(0, a > i || a === ids.length - 1 ? a - 1 : a))
-  }
+
+  const { lat, lon } = place
+  useEffect(() => {
+    useNotes.getState().open({ lat, lon })
+    return () => useNotes.getState().edit(false)
+  }, [lat, lon])
 
   useBackLayer('aerial', true, () => onCloseRef.current())
 
@@ -123,11 +133,21 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
   // A modal owns the keyboard, before the app under it; the browser's own chords pass through.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'z') {
+        e.preventDefault()
+        return useNotes.getState().undo()
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return
       e.stopPropagation()
       if (e.key === 'Escape') {
         e.preventDefault()
-        onCloseRef.current()
+        // The rectangle in hand first, then the viewer.
+        const notes = useNotes.getState()
+        if (notes.drawing || notes.selected !== undefined) notes.arm(false)
+        else onCloseRef.current()
+      } else if (e.key === 'Delete' || e.key === 'Backspace') {
+        e.preventDefault()
+        useNotes.getState().remove()
       } else if (e.key === 'Tab') {
         const root = rootRef.current
         const all = [...(root?.querySelectorAll<HTMLElement>('button, [tabindex="0"]') ?? [])]
@@ -199,7 +219,6 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
                 n={several ? i + 1 : undefined}
                 active={i === active}
                 onActive={() => setActive(i)}
-                onRemove={several ? () => remove(i) : undefined}
                 layer={shot?.layer}
                 bound={bound}
                 title={shot ? titleOf(shot) : ''}
@@ -218,22 +237,23 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
               −
             </button>
           </div>
+          {mobile ? null : <NotesBar compact={false} />}
           {/* The sources' own credit lines, the same in every language */}
           <span className={s.credit} lang="en">
             {credits.join(' · ')}
           </span>
         </div>
         <aside className={s.side}>
-          {empty >= 0 ? (
-            <p className={cx(s.hint, s.ask)} role="status">
-              {m.pickOne}
-            </p>
-          ) : panes.length < MAX_PANES ? (
-            <Button variant="primary" className={s.compare} onClick={compare}>
-              {m.compare}
-            </Button>
-          ) : null}
-          {several && empty < 0 ? <p className={s.hint}>{m.goesTo(active + 1)}</p> : null}
+          <div className={s.views} role="group" aria-label={m.compare}>
+            <span className={s.viewsLabel}>{m.compare}</span>
+            {COUNTS.map((n) => (
+              <button key={n} type="button" className={s.tab} aria-pressed={n === ids.length} aria-label={m.nViews(n)} title={m.nViews(n)} onClick={() => showViews(n)}>
+                {n}
+              </button>
+            ))}
+          </div>
+          {mobile ? <NotesBar compact /> : null}
+          {several ? <p className={s.hint}>{m.goesTo(active + 1)}</p> : null}
           <div className={s.tabs} role="group" aria-label={m.sources}>
             {[{ k: undefined, n: shots.length }, ...counts].map(({ k, n }) => (
               <button key={k ?? 'all'} type="button" className={s.tab} aria-pressed={k === kind} onClick={() => (setKind(k), listRef.current?.scrollTo({ top: 0 }))}>

@@ -1,0 +1,138 @@
+/* The notes over the images and their toolbar (Notes.tsx). Tokens only (docs/DESIGN.md). */
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.drawing {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+.box {
+  fill-opacity: 0.14;
+  stroke-width: 2.5;
+}
+/* Under the colour, so it reads on a bright roof as on a dark wood */
+.halo {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 5.5;
+  stroke-opacity: 0.6;
+}
+.held {
+  pointer-events: all;
+  cursor: move;
+}
+.stalk {
+  stroke-width: 2;
+}
+.handle {
+  fill: var(--ink-0);
+  stroke-width: 2;
+  pointer-events: all;
+  cursor: nwse-resize;
+}
+.turn {
+  cursor: grab;
+}
+.drawing .held,
+.drawing .handle {
+  pointer-events: none;
+}
+.colors {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  border-inline-start: 1px solid var(--line);
+}
+.color {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+}
+.color i {
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+}
+.color[aria-pressed='true'] i {
+  outline: 2px solid var(--bone);
+  outline-offset: 2px;
+}
+.color:focus-visible {
+  outline: 1px solid var(--signal);
+}
+/* A finger's width to take hold of a handle */
+@media (pointer: coarse) {
+  .handle {
+    stroke-width: 6;
+  }
+}
+.bar {
+  position: absolute;
+  inset-inline-start: 16px;
+  bottom: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  /* Clear of the zoom buttons */
+  max-width: calc(100% - 92px);
+  border: 1px solid var(--line-strong);
+  background: var(--ink-1);
+}
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 40px;
+  height: 44px;
+  padding: 0 9px;
+  font-size: var(--fs-label);
+  white-space: nowrap;
+  color: var(--bone-2);
+}
+.tool + .tool {
+  border-inline-start: 1px solid var(--line);
+}
+.tool svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.tool[aria-pressed='true'] {
+  background: var(--ink-3);
+  color: var(--signal);
+}
+.tool:disabled {
+  opacity: 0.4;
+}
+.toggle {
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone);
+}
+.toggle[aria-expanded='true'] {
+  color: var(--signal);
+}
+.tool:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .tool:hover:not(:disabled) {
+    background: var(--ink-3);
+  }
+}
+/* A phone's: in the panel, off the images it marks */
+.inPanel {
+  position: static;
+  flex: none;
+  max-width: none;
+  margin-bottom: var(--s-3);
+}

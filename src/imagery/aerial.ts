@@ -236,10 +236,6 @@ export function tileAt(layer: TileLayer, place: LatLon, zoom: number): string {
   return layer.url(z, Math.min(2 ** z - 1, Math.floor(x * 2 ** z)), Math.min(2 ** z - 1, Math.floor(y * 2 ** z)))
 }
 
-// ── Several photos side by side ──────────────────────────────────────────────────────────────
-
-export const MAX_PANES = 4
-
 /** Whether a tile's RGBA samples hold no photo: all transparent, all white or all black, which is how the services fill
  * ground they have none of. */
 export function isBlank(rgba: ArrayLike<number>): boolean {

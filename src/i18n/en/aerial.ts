@@ -35,13 +35,19 @@ export default ns('aerial', {
   latest: 'Latest',
   noDate: 'Undated',
 
-  /** The button that opens a second view beside the first (then a third, a fourth) */
+  /** The label before 1, 2 and 4: how many images show side by side (their accessible names under it) */
   compare: 'Compare',
-  /** The empty view, and the line over the list meanwhile */
+  nViews: (n: number) => (n === 1 ? '1 view' : `${n} views`),
+  /** A view no image was found for */
   pickOne: 'Pick an image to compare',
   /** Over the list, with several views: where the next image picked goes */
   goesTo: (n: number) => `Pick an image for view ${n}, or press another view.`,
-  remove: (image: string) => (image ? `Remove ${image}` : 'Remove this view'),
+
+  /** Marking the images with rectangles: the button that opens the tools, one short word each, then the colours' names */
+  annotate: 'Annotate',
+  tools: { box: 'Rectangle', remove: 'Delete', undo: 'Undo', clear: 'Clear all' },
+  color: 'Colour',
+  colors: ['Orange', 'Yellow', 'Green', 'Blue', 'Pink', 'White'],
   /** While the layers are asked whether they have this place, then those that do not */
   asking: 'Checking which IGN photos exist here',
   noneHere: (names: string) => `Nothing here: ${names}.`,

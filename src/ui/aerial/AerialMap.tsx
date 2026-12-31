@@ -16,6 +16,8 @@ import type { LatLon } from '@/types'
 import { Reticle } from '@/ui/results/Reticle'
 import { cx } from '@/ui/system'
 import { usePhotoSrc } from './Images'
+import { NotesLayer } from './Notes'
+import { useNotes } from './notes'
 import { holdsPhoto } from './probe'
 import s from './Aerial.module.css'
 
@@ -118,6 +120,7 @@ export function AerialMap({ layer, bound, place, view, onView, onCentre, label }
       tabIndex={0}
       onPointerDown={(e) => {
         if (e.button) return
+        useNotes.getState().select(undefined)
         e.currentTarget.setPointerCapture(e.pointerId)
         if (fingers.current.size < 2) fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
       }}
@@ -153,6 +156,7 @@ export function AerialMap({ layer, bound, place, view, onView, onCentre, label }
       <span className={s.reticle} style={{ transform: `translate(${(at.x - view.x) * scale + w / 2}px, ${(at.y - view.y) * scale + h / 2}px)` }}>
         <Reticle size={56} />
       </span>
+      {w ? <NotesLayer view={view} w={w} h={h} /> : null}
     </div>
   )
 }

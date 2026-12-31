@@ -29,9 +29,14 @@ const aerial: typeof en = {
   noDate: 'Sans date',
 
   compare: 'Comparer',
+  nViews: (n: number) => (n === 1 ? '1 vue' : `${n} vues`),
   pickOne: 'Choisissez une image à comparer',
   goesTo: (n: number) => `Choisissez une image pour la vue ${n}, ou touchez une autre vue.`,
-  remove: (image: string) => (image ? `Retirer ${image}` : 'Retirer cette vue'),
+
+  annotate: 'Annoter',
+  tools: { box: 'Rectangle', remove: 'Supprimer', undo: 'Annuler', clear: 'Tout effacer' },
+  color: 'Couleur',
+  colors: ['Orange', 'Jaune', 'Vert', 'Bleu', 'Rose', 'Blanc'],
   asking: 'Recherche des photos IGN disponibles ici',
   noneHere: (names: string) => `Rien ici\u00a0: ${names}.`,
 

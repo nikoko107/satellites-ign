@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import enAerial from '@/i18n/en/aerial'
 import { waybackLayer } from '@/imagery/aerial'
-import { buildShots, platformTitle } from './shots'
+import { buildShots, fillViews, platformTitle } from './shots'
 
 const place = { lat: 46.3237, lon: -0.4588 }
 const day = (s: string) => Date.parse(`${s}T00:00:00Z`)
@@ -27,4 +27,15 @@ describe('every image of a place', () => {
 
 it('names a satellite from its archive’s spelling', () => {
   expect(['sentinel-2c', 'SENTINEL-1D', 'landsat-9', 'noaa-20', 'Landsat 5', 'terra'].map(platformTitle)).toEqual(['Sentinel-2C', 'Sentinel-1D', 'Landsat 9', 'NOAA-20', 'Landsat 5', 'Terra'])
+})
+
+describe('several views', () => {
+  it('fill with images far apart in time, the reader’s kept', () => {
+    expect(fillViews(['2023'], 4, shots)).toEqual(['2023', '1950-1965', 'hr', 'wb2'])
+    expect(fillViews(['1950-1965'], 2, shots)).toEqual(['1950-1965', 'hr'])
+  })
+  it('turn to satellites when there is nothing else, and stay empty when there is nothing', () => {
+    const sat = shots.filter((s) => s.kind === 'photo')
+    expect(fillViews(['x'], 4, sat)).toEqual(['x', 'old:LT05_X', undefined, undefined])
+  })
 })

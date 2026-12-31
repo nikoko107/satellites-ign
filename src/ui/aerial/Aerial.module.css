@@ -38,6 +38,7 @@
 .close,
 .tab,
 .rowTitle,
+.viewsLabel,
 .credit {
   font-family: var(--font-mono);
   font-stretch: 87.5%;
@@ -166,7 +167,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 8px;
-  max-width: calc(100% - 44px);
+  max-width: 100%;
   margin: 0;
   padding: 6px 10px 6px 6px;
   background: color-mix(in srgb, var(--ink-0) 82%, transparent);
@@ -191,23 +192,6 @@
 [data-on] .badge {
   border-color: var(--signal);
   color: var(--signal);
-}
-/* Over the outline and the map */
-.remove {
-  position: absolute;
-  z-index: 1;
-  inset-inline-end: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--bone);
-}
-.remove svg {
-  box-sizing: content-box;
-  padding: 7px;
-  background: color-mix(in srgb, var(--ink-0) 82%, transparent);
 }
 /* The mouse over one view, as a cross at the same ground in the others */
 .pointer {
@@ -288,10 +272,12 @@
   border-inline-start: 0;
   border-top: 1px solid var(--line);
 }
-.compare {
+.views {
   flex: none;
-  width: 100%;
-  min-height: 44px;
+  display: grid;
+  grid-template-columns: 1fr repeat(3, 48px);
+  gap: 1px;
+  align-items: center;
   margin-bottom: var(--s-3);
 }
 .hint {
@@ -303,12 +289,6 @@
 }
 .mobile .hint {
   display: none;
-}
-.hint.ask {
-  display: block;
-  padding: 11px 12px;
-  border: 1px solid var(--signal);
-  color: var(--bone);
 }
 .tabs {
   flex: none;

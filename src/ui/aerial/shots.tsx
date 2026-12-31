@@ -165,6 +165,22 @@ export function buildShots({ photos, satName, place, archive }: ShotsInput, m: W
   return [...sats, ...old, ...periods, ...years, ...now, ...esri].sort((a, b) => a.t - b.t)
 }
 
+/**
+ * As many views as asked for: those there are, then images far apart in time that read at the same zoom. The oldest and
+ * the newest from planes, Esri's newest and oldest, then its others, and satellite photos only when nothing else is left.
+ */
+export function fillViews(ids: readonly (string | undefined)[], count: number, shots: readonly Shot[]): (string | undefined)[] {
+  const of = (k: Kind) => shots.filter((x) => x.kind === k)
+  const [ign, esri, sat] = [of('ign'), of('esri'), of('photo')]
+  const best = [ign[0], ign.at(-1), esri.at(-1), esri[0], ...esri, ...ign, sat[0], ...sat.toReversed()].flatMap((x) => (x ? [x.id] : []))
+  const used = new Set(ids.slice(0, count))
+  return Array.from({ length: count }, (_, i) => {
+    const id = ids[i] ?? best.find((b) => !used.has(b))
+    used.add(id)
+    return id
+  })
+}
+
 export function useShots(model: ResultsModel): Shot[] {
   const m = useMsgs(enAerial)
   const locale = useLocale()
