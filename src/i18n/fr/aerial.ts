@@ -1,0 +1,41 @@
+/**
+ * French copy for the aerial photos (see src/i18n/en/aerial.ts for where each message shows). Buttons are infinitives,
+ * a failure is stated and never blamed on the reader, and « PCRS » stays the acronym French readers know.
+ */
+import type en from '../en/aerial'
+import { formatDate } from '../../../api/_lib/i18n/dates'
+
+const aerial: typeof en = {
+  title: 'Photos aériennes',
+  subIgn: 'IGN depuis 1950, Esri depuis 2014',
+  subWorld: 'Esri Wayback, depuis 2014',
+  dialog: (place: string) => `Photos aériennes\u00a0: ${place}`,
+  close: 'Fermer',
+  escKey: 'Échap',
+  map: 'Photo aérienne. Les flèches la déplacent, plus et moins changent le zoom.',
+  sources: 'Source',
+  zoomIn: 'Zoom avant',
+  zoomOut: 'Zoom arrière',
+
+  hr: 'Ortho HR',
+  hrSub: 'BD ORTHO, 20\u00a0cm par pixel',
+  pcrs: 'PCRS',
+  pcrsSub: 'Plan de corps de rue, 5\u00a0cm par pixel',
+  historic: 'Remonter le temps',
+  historicSub: 'Photos historiques',
+  noteIgn: 'Le PCRS ne couvre que les territoires qui l’ont publié. Une photo historique peut dater de n’importe quelle année de sa période.',
+
+  day: (ms: number) => formatDate('fr', ms, 'UTC', { day: 'numeric', month: 'short', year: 'numeric' }),
+  taken: (day: string) => `Photo prise le ${day}`,
+  takenUnknown: 'Date de prise de vue non précisée par Esri',
+  noteWayback: 'Seules les versions dont la photo a changé ici. Chacune porte sa date de publication par Esri, parfois postérieure de plusieurs années à la prise de vue.',
+
+  listing: 'Recherche des versions différentes ici',
+  listFailed: 'Les archives d’Esri n’ont pas répondu.',
+  noReleases: 'Les archives d’Esri n’ont aucune photo de ce lieu.',
+  noPhoto: 'Cette couche n’a pas de photo ici.',
+  noAnswer: 'Cette couche n’a pas de photo ici, ou son service n’a pas répondu.',
+  retry: 'Réessayer',
+}
+
+export default aerial

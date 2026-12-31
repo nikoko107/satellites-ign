@@ -44,6 +44,7 @@ import { PassList } from './PassList'
 import { Headline, MoreLine, Notes, Verdicts, countPending, enterStyle } from './Summary'
 import { Timeline } from './Timeline'
 import { TimelapseLayer, TimelapseRow } from './TimelapseEntry'
+import { AerialLayer, AerialRow } from './AerialEntry'
 import { Colophon, ColophonBar, decideBar } from './Colophon'
 import { clearPass, focusPass, quiet, startReplay, togglePlay } from './actions'
 import { crossed, onSceneFrame } from './capture'
@@ -803,6 +804,7 @@ export function ResultsView({ onBack, onRetry, onSearch, onLikely }: ResultsView
 
       {model ? <Lightbox model={model} mobile={mobile} onReplay={replayShown} onShare={shareViewed} covered={!!sharing || timelapseOpen} /> : null}
       <TimelapseLayer model={model} mobile={mobile} />
+      <AerialLayer model={model} mobile={mobile} />
       {/* On <body>, beside the photo viewer (itself a portal there): the app root is position: fixed, a stacking
           context of its own, so a sheet inside it could never paint over the viewer its Share was pressed in. */}
       {sharing && model ? createPortal(<ShareFor pass={sharing.pass} from={sharing.from} model={model} onClose={closeShare} />, document.body) : null}
@@ -890,7 +892,12 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
       <Gallery model={model} context="hero" mobile={mobile} onReplay={onSelect} onShare={onShare} />
     </div>
   ) : null
-  const timelapse = hero ? <TimelapseRow model={model} /> : null
+  const timelapse = (
+    <>
+      {hero ? <TimelapseRow model={model} /> : null}
+      <AerialRow place={report.place} />
+    </>
+  )
   // Short landscape phones: with no photo the words take the summary's whole width (open), but only when none can
   // still arrive (no partial report, no weather mosaic still being checked): a photo that came later would move the
   // headline into its column after it was read. Decided when the place's summary first shows; a photo that arrives

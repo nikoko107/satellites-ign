@@ -28,6 +28,7 @@ import lightbox from './lightbox'
 import passView from './passView'
 import share from './share'
 import timelapse from './timelapse'
+import aerial from './aerial'
 import about from './about'
 import sats from './sats'
 import places from './places'
@@ -51,6 +52,7 @@ export default {
   passView,
   share,
   timelapse,
+  aerial,
   about,
   sats,
   places,

@@ -215,6 +215,8 @@ public/         orbit catalog, place list, textures, brand
 | Landsat | Landsat imagery courtesy of the U.S. Geological Survey and NASA. |
 | NASA&nbsp;GIBS | Imagery from NASA's GIBS, part of EOSDIS. GOES via NOAA and CIRA, Himawari via JMA. |
 | Meteosat | Contains modified EUMETSAT Meteosat data, followed by the year, from [EUMETSAT's map service](https://view.eumetsat.int). |
+| IGN | © IGN – Géoplateforme (BD ORTHO, PCRS, historical orthophotos), [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). |
+| Esri&nbsp;Wayback | World Imagery Wayback: Esri, Vantor, Earthstar Geographics, and the GIS User Community. Esri's terms of use apply. |
 | Archives | [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com) and [Element 84 Earth Search](https://element84.com/earth-search/); Landsat's 15 m band from the [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu). |
 | Places | The offline place list is built from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). [Open-Meteo](https://open-meteo.com) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), [Photon](https://photon.komoot.io) by komoot and [Nominatim](https://nominatim.org) answer what the list can't. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). |
 | Textures | [Solar System Scope](https://www.solarsystemscope.com/textures/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), from NASA Blue Marble and Black Marble. Resized and repacked for this project. |

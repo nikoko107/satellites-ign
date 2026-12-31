@@ -368,6 +368,12 @@ export function AboutPage({ onClose }: { onClose: () => void }) {
                     Contains modified EUMETSAT Meteosat data {new Date().getUTCFullYear()}, from EUMETSAT’s map service.
                   </bdi>
                 </Credit>
+                <Credit who="IGN">
+                  <bdi lang="fr">© IGN – Géoplateforme, Licence Ouverte 2.0.</bdi>
+                </Credit>
+                <Credit who="Esri Wayback">
+                  <bdi lang="en">World Imagery Wayback: Esri, Vantor, Earthstar Geographics, and the GIS User Community.</bdi>
+                </Credit>
                 <Credit who={m.credits.archives.who}>{m.credits.archives.text}</Credit>
                 <Credit who={m.credits.orbits.who}>{m.credits.orbits.text}</Credit>
                 <Credit who={m.credits.placeNames.who}>{m.credits.placeNames.text}</Credit>
