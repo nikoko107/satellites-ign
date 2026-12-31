@@ -33,7 +33,7 @@ const about: typeof en = {
   /** Two display lines; the accent is 돌아간다 alone ("works", and "goes round"), the full stop outside it, touching. */
   title: [['이렇게'], [accent('돌아간다'), '.']] as Rich[],
   /** A conditional, not a command (고르면 …), with the actor named (Watched가) */
-  lede: '지구 위 한 지점을 고르면, Watched가 지난 일주일 동안 어떤 위성이 그 상공을 지나갔는지 계산하고, 그 위성들이 찍은 이미지를 찾아온다. 모든 과정은 브라우저에서, 공개 데이터로 돌아간다.',
+  lede: '지구 위 한 지점을 고르면, Survol가 지난 일주일 동안 어떤 위성이 그 상공을 지나갔는지 계산하고, 그 위성들이 찍은 이미지를 찾아온다. 모든 과정은 브라우저에서, 공개 데이터로 돌아간다.',
 
   sections: {
     short: '짧게 말하면',
@@ -61,7 +61,7 @@ const about: typeof en = {
     orbits: [
       '궤도에 있는 모든 물체에는 그 경로를 나타내는 공개된 숫자 묶음이 있다. ',
       link('CelesTrak'),
-      '이 미국 우주군의 추적 자료로 이를 공개하고, Watched는 6시간마다 새로 받아 온다.',
+      '이 미국 우주군의 추적 자료로 이를 공개하고, Survol는 6시간마다 새로 받아 온다.',
     ] as AboutPart[],
     /** After the paragraph above, past a space: the count in mono with 개 right after it, the stamp as it comes. */
     loaded: (count: number, stamp: string): AboutPart[] =>
@@ -135,11 +135,11 @@ const about: typeof en = {
     where: { term: '계산되는 곳', text: '궤도 계산은 브라우저 안에서 이뤄진다.' },
     kept: {
       term: '남기는 것',
-      text: 'Watched는 검색을 도시와 약 10 km 크기의 구역 단위로만 세고, 정확한 지점은 남기지 않는다. 무엇이 열리고 공유됐는지도 집계한다. IP 주소도, 자체 쿠키도, 한 방문과 다음 방문을 잇는 정보도 남기지 않는다.',
+      text: 'Survol는 검색을 도시와 약 10 km 크기의 구역 단위로만 세고, 정확한 지점은 남기지 않는다. 무엇이 열리고 공유됐는지도 집계한다. IP 주소도, 자체 쿠키도, 한 방문과 다음 방문을 잇는 정보도 남기지 않는다.',
     },
     others: {
       term: '다른 곳이 보는 것',
-      text: '대부분의 장소 이름은 사이트에 내장된 목록에서 나온다. 그 밖의 검색은 Open-Meteo, Photon 또는 Nominatim으로 간다. 이미지는 아카이브에서 바로 불러온다. 호스팅 업체는 쿠키 없이 페이지 조회 수와 속도를 집계하고, 사람과 봇을 구분하려고 보안 쿠키 하나를 둘 수 있다. Watched는 그 쿠키를 읽지 않는다.',
+      text: '대부분의 장소 이름은 사이트에 내장된 목록에서 나온다. 그 밖의 검색은 Open-Meteo, Photon 또는 Nominatim으로 간다. 이미지는 아카이브에서 바로 불러온다. 호스팅 업체는 쿠키 없이 페이지 조회 수와 속도를 집계하고, 사람과 봇을 구분하려고 보안 쿠키 하나를 둘 수 있다. Survol는 그 쿠키를 읽지 않는다.',
     },
     links: {
       term: '공유 링크',

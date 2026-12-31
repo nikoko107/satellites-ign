@@ -36,7 +36,7 @@ const hud: typeof en = {
   about: 'Névjegy',
   sourceLink: 'Nyílt forráskód',
   sourceLinkLabel: 'Nyílt forráskód: a kód a GitHub oldalán',
-  home: 'Watched, kezdőlap',
+  home: 'Survol, kezdőlap',
   regionTime: 'Idő',
   regionCatalog: 'Pályakatalógus',
   regionSun: 'Nap',

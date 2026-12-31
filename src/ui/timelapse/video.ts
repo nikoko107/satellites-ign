@@ -113,14 +113,14 @@ const slugOf = (label: string) =>
     .replace(/-+$/, '')
 
 /**
- * "watched-groom-lake-2015-2026.mp4". A place named in another script (東京) takes the catalog's word for a place,
- * `placeWord` (the time-lapse's `fileNamePlace` in the visitor's language: "watched-place-2015-2026.mp4").
+ * "survol-groom-lake-2015-2026.mp4". A place named in another script (東京) takes the catalog's word for a place,
+ * `placeWord` (the time-lapse's `fileNamePlace` in the visitor's language: "survol-place-2015-2026.mp4").
  */
 export function videoFileName(label: string, frames: readonly Pick<Frame, 'date'>[], placeWord: string): string {
   const slug = slugOf(label) || slugOf(placeWord)
   const a = frames[0]?.date.slice(0, 4)
   const b = frames[frames.length - 1]?.date.slice(0, 4)
-  return `watched${slug ? `-${slug}` : ''}${a ? `-${a}${b && b !== a ? `-${b}` : ''}` : ''}.mp4`
+  return `survol${slug ? `-${slug}` : ''}${a ? `-${a}${b && b !== a ? `-${b}` : ''}` : ''}.mp4`
 }
 
 const anyOf = (scripts: string[]) => `[${scripts.map((n) => `\\p{Script=${n}}`).join('')}]`

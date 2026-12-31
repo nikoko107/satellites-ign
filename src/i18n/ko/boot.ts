@@ -13,7 +13,7 @@
 import type { BootText } from '../bootText.ts'
 
 export default {
-  loading: 'Watched 불러오는 중',
+  loading: 'Survol 불러오는 중',
   slow: '연결이 느려 아직 불러오는 중',
-  title: 'Watched · 무언가 당신을 지켜봤다',
+  title: 'Survol · 무언가 당신을 지켜봤다',
 } satisfies BootText

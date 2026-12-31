@@ -28,7 +28,7 @@ const hud: typeof en = {
   about: 'À propos',
   sourceLink: 'Code source',
   sourceLinkLabel: 'Code source\u00a0: le projet sur GitHub',
-  home: 'Watched, accueil',
+  home: 'Survol, accueil',
   regionTime: 'Heure',
   regionCatalog: 'Catalogue d’orbites',
   regionSun: 'Soleil',

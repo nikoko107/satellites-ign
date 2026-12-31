@@ -107,12 +107,12 @@ describe('the video’s words', () => {
   it('names a place in another script with the visitor’s own word, read when the file is named', () => {
     const frames = [{ date: '2015-10-22' }, { date: '2026-09-04' }]
     setBundleForTests('es', { timelapse: { ...en, fileNamePlace: 'lugar' } })
-    expect(videoFileName('東京', frames, msgs(en).fileNamePlace)).toBe('watched-lugar-2015-2026.mp4')
-    expect(videoFileName('São Paulo', frames, msgs(en).fileNamePlace)).toBe('watched-sao-paulo-2015-2026.mp4')
+    expect(videoFileName('東京', frames, msgs(en).fileNamePlace)).toBe('survol-lugar-2015-2026.mp4')
+    expect(videoFileName('São Paulo', frames, msgs(en).fileNamePlace)).toBe('survol-sao-paulo-2015-2026.mp4')
     setBundleForTests('ja', { timelapse: { ...en, fileNamePlace: '場所' } })
-    expect(videoFileName('東京', frames, msgs(en).fileNamePlace)).toBe('watched-2015-2026.mp4')
+    expect(videoFileName('東京', frames, msgs(en).fileNamePlace)).toBe('survol-2015-2026.mp4')
     setBundleForTests('en', null)
-    expect(videoFileName('東京', frames, msgs(en).fileNamePlace)).toBe('watched-place-2015-2026.mp4')
+    expect(videoFileName('東京', frames, msgs(en).fileNamePlace)).toBe('survol-place-2015-2026.mp4')
   })
 
   it('shortens a Latin place name exactly as before', () => {

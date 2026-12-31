@@ -111,7 +111,7 @@ function mono(locale: Locale, text: string, size: number, color: string, style: 
  */
 const THAI_MONO_SPACE = 0.28
 
-/** The serif wordmark ("Watched." with the signal full stop): the one lockup everywhere. 22 px tall fills the header row. */
+/** The serif wordmark ("Survol." with the signal full stop): the one lockup everywhere. 22 px tall fills the header row. */
 const LOCKUP_SRC = `data:image/svg+xml;base64,${Buffer.from(wordmarkSvg(C.bone, C.signal)).toString('base64')}`
 function lockup(): ReactElement {
   const hgt = 22

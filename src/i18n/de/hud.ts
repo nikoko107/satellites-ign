@@ -30,7 +30,7 @@ const hud: typeof en = {
   about: 'Funktionsweise',
   sourceLink: 'Open Source',
   sourceLinkLabel: 'Open Source: der Code auf GitHub',
-  home: 'Watched, Startseite',
+  home: 'Survol, Startseite',
   regionTime: 'Zeit',
   regionCatalog: 'Bahnkatalog',
   regionSun: 'Sonne',

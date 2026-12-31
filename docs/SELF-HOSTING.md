@@ -1,6 +1,6 @@
 # Self-hosting
 
-How to run your own copy of Watched: a static Vite app with a few small functions on a Cloudflare Worker, an
+How to run your own copy of Survol: a static Vite app with a few small functions on a Cloudflare Worker, an
 optional Supabase backend, and a GitHub Action that keeps the orbit catalog fresh.
 
 ## What works without a backend
@@ -65,7 +65,7 @@ Copy `.env.example` to `.env.local` for local development, and set the same name
 | `VITE_SUPABASE_URL` | build + functions | `https://<ref>.supabase.co`. Unset: the backend is off. |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | build + functions | The **publishable** key (`sb_publishable_…`). It ships to every browser, so never use a secret or `service_role` key. Unset: the backend is off. |
 | `SITE_URL` | functions | Optional. The canonical origin for share pages and card URLs (`og:image`, canonical). Defaults to the request's own origin. |
-| `VITE_SITE_ORIGIN` | build | The origin written into every page's canonical link and link-preview tags, and into the sitemap. Defaults to `https://www.watched.earth`, so set it to your own domain: a copy that leaves it tells search engines the official site is the real one. |
+| `VITE_SITE_ORIGIN` | build | The origin written into every page's canonical link and link-preview tags, and into the sitemap. Defaults to `https://nikoko107.github.io/satellites-ign`, so set it to your own domain: a copy that leaves it tells search engines the official site is the real one. |
 
 The functions also accept `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, which take precedence over the `VITE_`
 names.

@@ -11,7 +11,7 @@
 import type { BootText } from '../bootText.ts'
 
 export default {
-  loading: 'Watchedを読み込み中',
+  loading: 'Survolを読み込み中',
   slow: '回線が遅い · まだ読み込み中',
-  title: 'Watched · 今週、何かがあなたを見ていた',
+  title: 'Survol · 今週、何かがあなたを見ていた',
 } satisfies BootText

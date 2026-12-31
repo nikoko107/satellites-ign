@@ -25,7 +25,7 @@
  * rounded point, not the searched one. The fallback link holds only the pass facts a stored share
  * holds. Esc closes this sheet only (it does not also deselect the pass).
  *
- * Every post ends with the credit line "via @armaangupt0", just before the link (R3-14; see links.ts).
+ * Every post ends with the credit line "via Survol", just before the link (R3-14; see links.ts).
  *
  * The overlay contract (R3-16): on stacked layouts the sheet and its scrim cover the globe, so
  * `document.documentElement.dataset.overlay = 'share'` is set while it is open and removed as it starts
@@ -46,7 +46,6 @@ import { useApp } from '@/state/store'
 import { track, type ShareFrom } from '@/lib/telemetry'
 import type { Pass, Report } from '@/types'
 import { Button, Glyph, Rule, Sheet, cx, useExitClone, useIsMobile, useMediaQuery } from '@/ui/system'
-import { ColophonLine } from '../results/Colophon'
 import { isClouded } from '../results/lib/bestLook'
 import { captureFor, slug } from '../results/lib/captures'
 import { satMeta } from '../results/sats'
@@ -60,7 +59,7 @@ import s from './ShareSheet.module.css'
 
 /**
  * A post's @handles and links as left-to-right islands (<bdi>), the way X draws them: in right-to-left text the "@"
- * is a neutral that would otherwise land after the name ("armaangupt0@"). Only right to left: left to right the text
+ * is a neutral that would otherwise land after the name ("name@"). Only right to left: left to right the text
  * stays one run (a split run is shaped apart, and shifts the handle by a fraction of a pixel).
  */
 const HANDLE_OR_LINK = /(@\w+|https?:\/\/\S+)/
@@ -435,7 +434,7 @@ function SheetBody({ pass, report, onClose, clouded, kind = 'pass', from }: Shar
   }, [tzLoaded])
   // eslint-disable-next-line react-hooks/exhaustive-deps -- tzLoaded: re-resolve once the table is in
   const tz = useMemo(() => timeZoneAt(place.lat, place.lon), [place.lat, place.lon, tzLoaded])
-  const host = typeof location !== 'undefined' ? location.host : 'www.watched.earth'
+  const host = typeof location !== 'undefined' ? location.host : 'nikoko107.github.io'
   const summary = kind === 'summary' || !pass
   const model = useMemo(
     () => (summary || !pass ? summaryModel(report, tz, host, locale) : cachedPassModel(pass, report, tz, host, clouded)),
@@ -815,9 +814,6 @@ function SheetBody({ pass, report, onClose, clouded, kind = 'pass', from }: Shar
           ) : null}
         </div>
       ) : null}
-      {/* Last, the maker's thanks: whoever is here just chose to show the site to someone, and what they post is the
-          card, never this sheet (src/ui/results/Colophon.tsx). */}
-      <ColophonLine from="share" />
     </div>
   )
 

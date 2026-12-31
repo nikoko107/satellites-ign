@@ -41,7 +41,7 @@ const hud: typeof en = {
   about: 'เกี่ยวกับ',
   sourceLink: 'โอเพนซอร์ส',
   sourceLinkLabel: 'โอเพนซอร์ส: โค้ดบน GitHub',
-  home: 'Watched หน้าแรก',
+  home: 'Survol หน้าแรก',
   regionTime: 'เวลา',
   regionCatalog: 'แค็ตตาล็อกวงโคจร',
   regionSun: 'ดวงอาทิตย์',

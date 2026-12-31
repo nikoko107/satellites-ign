@@ -34,7 +34,7 @@ const hud: typeof en = {
   about: 'Come funziona',
   sourceLink: 'Open source',
   sourceLinkLabel: 'Open source: il codice su GitHub',
-  home: 'Watched, pagina iniziale',
+  home: 'Survol, pagina iniziale',
   regionTime: 'Ora',
   regionCatalog: 'Catalogo delle orbite',
   regionSun: 'Sole',

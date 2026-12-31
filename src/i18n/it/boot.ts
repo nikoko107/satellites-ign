@@ -15,9 +15,9 @@
 import type { BootText } from '../bootText.ts'
 
 const boot: BootText = {
-  loading: 'Caricamento di Watched',
+  loading: 'Caricamento di Survol',
   slow: 'Rete lenta, ancora in caricamento',
-  title: 'Watched · Qualcosa ti ha osservato questa settimana',
+  title: 'Survol · Qualcosa ti ha osservato questa settimana',
 }
 
 export default boot

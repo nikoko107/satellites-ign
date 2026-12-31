@@ -179,13 +179,13 @@ describe('headFor: the tab title and the canonical link', () => {
   const page: PagePlace = { path: '/place/paris', label: 'Paris', lat: 48.8566, lon: 2.3522 }
   const paris = { label: 'Paris', lat: 48.8566, lon: 2.3522 }
   const tokyo = { label: 'Tokyo', lat: 35.6812, lon: 139.7671 }
-  const EN = { home: 'Watched · See every satellite that passed over you this week', english: true }
-  const DE = { home: 'Watched · Etwas hat dich diese Woche beobachtet', english: false }
+  const EN = { home: 'Survol · See every satellite that passed over you this week', english: true }
+  const DE = { home: 'Survol · Etwas hat dich diese Woche beobachtet', english: false }
   const HOME = { title: EN.home, canonical: '/' }
 
   it('names the place from the moment its search starts', () => {
     for (const phase of ['computing', 'results', 'error'] as const) {
-      expect(headFor(phase, tokyo, undefined, EN)).toEqual({ title: 'Tokyo: this week’s satellite images and passes · Watched', canonical: '/' })
+      expect(headFor(phase, tokyo, undefined, EN)).toEqual({ title: 'Tokyo: this week’s satellite images and passes · Survol', canonical: '/' })
     }
   })
 
@@ -205,22 +205,22 @@ describe('headFor: the tab title and the canonical link', () => {
   })
 
   it('keeps a place page\'s own head while the app boots on it', () => {
-    expect(headFor('boot', undefined, page, EN, page)).toEqual({ title: 'Paris: this week’s satellite images and passes · Watched', canonical: '/place/paris' })
+    expect(headFor('boot', undefined, page, EN, page)).toEqual({ title: 'Paris: this week’s satellite images and passes · Survol', canonical: '/place/paris' })
     // A ?q= link opened on a place page's address asks for another place: the landing's head until its search starts.
     expect(headFor('boot', undefined, page, EN, undefined)).toEqual(HOME)
   })
 
   it('speaks the page\'s language: the landing\'s own title, and a place by its name alone', () => {
     expect(headFor('idle', undefined, undefined, DE)).toEqual({ title: DE.home, canonical: '/' })
-    expect(headFor('results', tokyo, undefined, DE)).toEqual({ title: 'Tokyo · Watched', canonical: '/' })
-    expect(headFor('boot', undefined, page, DE, page)).toEqual({ title: 'Paris · Watched', canonical: '/place/paris' })
+    expect(headFor('results', tokyo, undefined, DE)).toEqual({ title: 'Tokyo · Survol', canonical: '/' })
+    expect(headFor('boot', undefined, page, DE, page)).toEqual({ title: 'Paris · Survol', canonical: '/place/paris' })
   })
 
   it('names a place as the page shows it in another language (München, as the headline says it)', () => {
     const munich = { label: 'Munich', lat: 48.137, lon: 11.575 }
     const name = (p: { label: string }) => (p.label === 'Munich' ? 'München' : p.label)
-    expect(headFor('results', munich, undefined, { ...DE, name }).title).toBe('München · Watched')
-    expect(headFor('results', munich, undefined, { ...EN, name }).title).toBe('Munich: this week’s satellite images and passes · Watched')
+    expect(headFor('results', munich, undefined, { ...DE, name }).title).toBe('München · Survol')
+    expect(headFor('results', munich, undefined, { ...EN, name }).title).toBe('Munich: this week’s satellite images and passes · Survol')
   })
 
   it('leaves the tab\'s title as it is while the name the page will show is not known yet', () => {
@@ -232,6 +232,6 @@ describe('headFor: the tab title and the canonical link', () => {
   it('knows a place page\'s place under the name another language gives it', () => {
     const giza: PagePlace = { path: '/place/pyramids-of-giza', label: 'Pyramids of Giza', lat: 29.979, lon: 31.134 }
     const shown = { label: 'Pyramides de Gizeh', canonicalLabel: 'Pyramids of Giza', lat: 29.979, lon: 31.134 }
-    expect(headFor('results', shown, giza, { home: 'x', english: false })).toEqual({ title: 'Pyramides de Gizeh · Watched', canonical: '/place/pyramids-of-giza' })
+    expect(headFor('results', shown, giza, { home: 'x', english: false })).toEqual({ title: 'Pyramides de Gizeh · Survol', canonical: '/place/pyramids-of-giza' })
   })
 })

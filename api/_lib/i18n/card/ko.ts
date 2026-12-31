@@ -191,7 +191,7 @@ const card: CardMessages = {
     placeTitle: (place: string) => `지난 일주일, 무엇이 ${place} 일대를 지켜봤나`,
     placeDescription: (place: string) =>
       `최근 7일 동안 ${place} 일대 상공을 지나간 모든 위성과 실제로 찍힌 이미지. 지난 일주일, 무엇이 당신을 지켜봤을까?`,
-    opening: [accent('Watched'), ' 여는 중'] as Rich,
+    opening: [accent('Survol'), ' 여는 중'] as Rich,
   },
   /**
    * "Sentinel-2C 위성이 2026년 11월 1일(일) 11:21 EST에 고도 786 km에서 Waterloo 상공을 지나갔다. 남쪽을 향해 이동

@@ -15,8 +15,8 @@
  */
 import type { BootText } from '../bootText.ts'
 
-const loading = 'Carregando o Watched'
+const loading = 'Carregando o Survol'
 const slow = 'Conexão lenta, ainda carregando'
-const title = 'Watched · Algo observou você esta semana'
+const title = 'Survol · Algo observou você esta semana'
 
 export default { loading, slow, title } satisfies BootText

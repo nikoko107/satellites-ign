@@ -196,7 +196,7 @@ function Links({ capture, pass, meta, placeLabel }: { capture: Capture; pass: Pa
       a.href = URL.createObjectURL(blob)
       // The place's English name when it has one (as links and shares are named); a name only in another script, whose
       // slug is empty, drops out rather than leave "--".
-      a.download = `${['watched', slug(meta.name), slug(placeLabel), new Date(pass.tClosest).toISOString().slice(0, 10)].filter(Boolean).join('-')}.${ext}`
+      a.download = `${['survol', slug(meta.name), slug(placeLabel), new Date(pass.tClosest).toISOString().slice(0, 10)].filter(Boolean).join('-')}.${ext}`
       document.body.appendChild(a)
       a.click()
       a.remove()

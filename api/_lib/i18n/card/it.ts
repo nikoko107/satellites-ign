@@ -210,7 +210,7 @@ const card: CardMessages = {
     placeTitle: (place: string) => `I satelliti che hanno osservato ${place} questa settimana`,
     placeDescription: (place: string) =>
       `Tutti i satelliti che hanno sorvolato ${place} negli ultimi 7 giorni, e le immagini vere che hanno ripreso. Cosa ti ha osservato questa settimana?`,
-    opening: ['Apertura di ', accent('Watched')] as Rich,
+    opening: ['Apertura di ', accent('Survol')] as Rich,
   },
   // *ha sorvolato* for all three kinds: Italian has no gender-free "crossed above [PLACE]" without a preposition before
   // the place, and both English verbs mean flying over it (§3.5).

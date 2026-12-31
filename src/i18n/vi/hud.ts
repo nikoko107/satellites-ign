@@ -27,7 +27,7 @@ const hud: typeof en = {
   about: 'Cách hoạt động',
   sourceLink: 'Mã nguồn mở',
   sourceLinkLabel: 'Mã nguồn mở: dự án trên GitHub',
-  home: 'Watched, trang chủ',
+  home: 'Survol, trang chủ',
   regionTime: 'Thời gian',
   regionCatalog: 'Danh mục quỹ đạo',
   regionSun: 'Mặt Trời',

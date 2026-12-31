@@ -45,7 +45,6 @@ import { Headline, MoreLine, Notes, Verdicts, countPending, enterStyle } from '.
 import { Timeline } from './Timeline'
 import { TimelapseLayer, TimelapseRow } from './TimelapseEntry'
 import { AerialLayer, AerialRow } from './AerialEntry'
-import { Colophon, ColophonBar, decideBar } from './Colophon'
 import { clearPass, focusPass, quiet, startReplay, togglePlay } from './actions'
 import { crossed, onSceneFrame } from './capture'
 import { useGallery } from './gallery'
@@ -921,21 +920,13 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
     </div>
   ) : null
 
-  // The maker's thanks, until it is closed (Colophon.tsx decideBar). Laptops: after the photos, never ahead of the
-  // headline. Phones: on a browser's first two results after the photos too, so the first screen carries no ask; from
-  // its third, the first thing under the headline.
-  const bar = decideBar(openKey, invite)
-  const thanks = <ColophonBar show={bar} />
-
   return (
     <>
       {inviteBar}
       {mobile ? (
         <section className={s.section} aria-label={m.sections.summary}>
-          {bar === 'late' ? thanks : null}
           {hero}
           {timelapse}
-          {bar === 'early' ? thanks : null}
           <div data-peek-end={hero ? undefined : ''}>
             <Verdicts model={model} enter={enter} />
           </div>
@@ -960,7 +951,6 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
           </div>
           {hero}
           {timelapse}
-          {thanks}
           <Verdicts model={model} enter={enter} />
           {compactTimeline ? (
             <div className={s.mTimeline}>{full ? <Timeline model={model} selectedId={selectedId} onSelect={onSelect} compact /> : null}</div>
@@ -988,8 +978,6 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
             <p className={s.footnote}>
               {m.notes.passTimes(placeName(report.place), report.catalogFetchedAt ? `${report.catalogFetchedAt.slice(0, 16).replace('T', ' ')}Z` : undefined, model.tzLabel)}
             </p>
-            {/* Last of all, once the reader has had the week: how to thank the maker (Colophon.tsx). */}
-            <Colophon />
           </section>
         </>
       ) : (

@@ -31,7 +31,7 @@ describe('a place page', () => {
 
   it('is the app\'s own page with the place\'s title, description and canonical link', () => {
     const head = headOf(html)
-    expect(head).toContain('<title>Paris: this week’s satellite images and passes · Watched</title>')
+    expect(head).toContain('<title>Paris: this week’s satellite images and passes · Survol</title>')
     expect(head).toContain(`<meta name="description" content="${placeDescription(PARIS)}" />`)
     expect(head).toContain(`<link rel="canonical" href="${ORIGIN}/place/paris" />`)
     expect(head).toContain(`<meta property="og:url" content="${ORIGIN}/place/paris" />`)
@@ -84,7 +84,7 @@ describe('a place page', () => {
     expect(page).not.toContain('<"Rock">')
     expect(page).not.toContain('<b>')
     expect(page.split('</script>').length).toBe(TEMPLATE.split('</script>').length + 1) // only the place's own script is added
-    expect(headOf(page)).toContain('<title>A&#38;B &#60;&#34;Rock&#34;&#62; &#60;/script&#62;: this week’s satellite images and passes · Watched</title>')
+    expect(headOf(page)).toContain('<title>A&#38;B &#60;&#34;Rock&#34;&#62; &#60;/script&#62;: this week’s satellite images and passes · Survol</title>')
     expect(parsePagePlace(/id="place-page">(.*?)<\/script>/.exec(page)?.[1])?.label).toBe(odd.label)
   })
 })

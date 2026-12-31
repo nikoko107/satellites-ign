@@ -36,6 +36,9 @@ const aerial: typeof en = {
   noPhoto: 'Cette couche n’a pas de photo ici.',
   noAnswer: 'Cette couche n’a pas de photo ici, ou son service n’a pas répondu.',
   retry: 'Réessayer',
+
+  basedOn: 'D’après Watched, d’Armaan Gupta',
+  originalCode: 'Code d’origine',
 }
 
 export default aerial

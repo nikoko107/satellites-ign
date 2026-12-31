@@ -127,7 +127,7 @@ const about: typeof en = {
       term: 'Posiciones exactas',
       text: 'Los datos orbitales públicos tienen un margen de error de alrededor de un kilómetro, que crece un poco cada día. Las horas pueden desviarse unos segundos.',
     },
-    secret: { term: 'Satélites secretos', text: 'Algunas de las mejores cámaras en órbita son militares. No aparecen en Watched.' },
+    secret: { term: 'Satélites secretos', text: 'Algunas de las mejores cámaras en órbita son militares. No aparecen en Survol.' },
     clouds: {
       term: 'Nubes',
       text: 'Muchas imágenes son solo nubes. Cuando el archivo lo indica, revisamos el píxel del punto exacto y te lo decimos.',

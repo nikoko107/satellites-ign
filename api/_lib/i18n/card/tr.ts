@@ -215,7 +215,7 @@ const tr: CardMessages = {
     placeDescription: (place: string) =>
       `Son 7 günde ${place} üzerinden geçen bütün uydular ve çektikleri gerçek görüntüler. Bu hafta seni ne izledi?`,
     // The brand stays a bare subject (§6.1).
-    opening: [accent('Watched'), ' açılıyor'] as Rich,
+    opening: [accent('Survol'), ' açılıyor'] as Rich,
   },
   // One verb for all three verdicts (`geçti`); every missing part drops cleanly: no dateline, no altitude, no heading.
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) => {

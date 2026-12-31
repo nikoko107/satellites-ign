@@ -14,7 +14,7 @@
 import type { BootText } from '../bootText.ts'
 
 export default {
-  loading: 'جارٍ تحميل Watched',
+  loading: 'جارٍ تحميل Survol',
   slow: 'الاتصال بطيء، والتحميل مستمر',
-  title: 'Watched · ثمّة شيء رصدك أنت هذا الأسبوع',
+  title: 'Survol · ثمّة شيء رصدك أنت هذا الأسبوع',
 } satisfies BootText

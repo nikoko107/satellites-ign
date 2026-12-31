@@ -44,7 +44,7 @@ const hud: typeof en = {
   about: 'كيف يعمل',
   sourceLink: 'مفتوح المصدر',
   sourceLinkLabel: 'مفتوح المصدر: الشيفرة على GitHub',
-  home: 'العودة إلى Watched',
+  home: 'العودة إلى Survol',
   regionTime: 'الوقت',
   regionCatalog: 'كتالوج المدارات',
   regionSun: 'الشمس',

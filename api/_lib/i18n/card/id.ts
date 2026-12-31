@@ -158,7 +158,7 @@ const card: CardMessages = {
     placeTitle: (place: string) => `Apa yang mengawasi ${place} minggu ini`,
     placeDescription: (place: string) =>
       `Setiap satelit yang melintas di atas ${place} dalam 7 hari terakhir, beserta citra aslinya. Apa yang mengawasimu minggu ini?`,
-    opening: ['Membuka ', accent('Watched')] as Rich,
+    opening: ['Membuka ', accent('Survol')] as Rich,
   },
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>
     `${named(o.sat)} melintas${o.altitudeKm !== undefined ? ` ${f.int(o.altitudeKm)} km` : ''} di atas ${o.place}${at(o.when)}${moving(o.heading)}.`,
@@ -175,8 +175,8 @@ const card: CardMessages = {
   },
   question: 'Apa yang mengawasimu minggu ini?',
   cardAlt: {
-    withPhoto: (sat: SatName) => `Kartu Watched, dengan citra paling rinci minggu ini, dari ${namedObject(sat)}.`,
-    plain: 'Kartu Watched.',
+    withPhoto: (sat: SatName) => `Kartu Survol, dengan citra paling rinci minggu ini, dari ${namedObject(sat)}.`,
+    plain: 'Kartu Survol.',
   },
 }
 

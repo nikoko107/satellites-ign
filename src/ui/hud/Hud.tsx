@@ -39,7 +39,7 @@ import s from './Hud.module.css'
 export const VERSION = 'v0.1'
 
 /** The brand: the top-left group's name, never translated (docs/I18N.md). */
-const BRAND = 'Watched'
+const BRAND = 'Survol'
 
 /** Space kept between the top readouts and what the camera frames below them. */
 const TOP_GAP = 8
@@ -54,7 +54,7 @@ const TOP_GAP = 8
 const MIN_ROW_GAP = 14
 
 /** The project's code on GitHub (the top-left row's last link, wide screens). */
-const SOURCE_URL = 'https://github.com/dev-Armaan/satellites'
+const SOURCE_URL = 'https://github.com/nikoko107/satellites-ign'
 
 /**
  * Least clear space between the language's name and a panel's edge before the language steps down (useLanguageRoom).

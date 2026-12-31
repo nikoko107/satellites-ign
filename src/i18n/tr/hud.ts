@@ -33,7 +33,7 @@ const hud: typeof en = {
   about: 'Nasıl çalışır',
   sourceLink: 'Açık kaynak',
   sourceLinkLabel: 'Açık kaynak: kodu GitHub’da',
-  home: 'Watched, ana sayfa',
+  home: 'Survol, ana sayfa',
   regionTime: 'Zaman',
   regionCatalog: 'Yörünge kataloğu',
   regionSun: 'Güneş',

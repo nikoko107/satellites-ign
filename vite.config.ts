@@ -14,7 +14,7 @@ import { blockerNames } from './scripts/blockerNames.ts'
  * preview never presents itself as the site. A fork sets its own (docs/SELF-HOSTING.md).
  */
 function siteOrigin(env: Record<string, string>): string {
-  return (env.VITE_SITE_ORIGIN || 'https://www.watched.earth').replace(/\/+$/, '')
+  return (env.VITE_SITE_ORIGIN || 'https://nikoko107.github.io/satellites-ign').replace(/\/+$/, '')
 }
 
 /** SGP4 and the engine modules over it: needed by the globe and the report engine, never by the first screen. */

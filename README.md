@@ -1,31 +1,27 @@
 <p align="center">
-  <a href="https://www.watched.earth">
+  <a href="https://nikoko107.github.io/satellites-ign/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="public/brand/wordmark.svg">
-      <img src="public/brand/wordmark-ink.svg" alt="Watched." width="200">
+      <img src="public/brand/wordmark-ink.svg" alt="Survol." width="170">
     </picture>
   </a>
 </p>
 
-<h3 align="center">Something watched you this&nbsp;week.</h3>
-
 <p align="center">
-  Pick any place on Earth. Watched shows every satellite that passed over it in the last 7 days, and the real images they took.<br>
-  Free, no sign-up. The orbit maths runs in your browser.
+  Pick any place on Earth. Survol shows every satellite that passed over it in the last 7 days, the real images they
+  took, and the aerial photos of the place: IGN since 1950 in France, Esri Wayback since 2014 everywhere.<br>
+  Free, no sign-up. Everything runs in your browser.
 </p>
 
 <p align="center">
-  <a href="https://www.watched.earth"><b>www.watched.earth</b></a>
-  <br>
-  <sub>1,000,000+ users in its first week · 500+ points on <a href="https://news.ycombinator.com/item?id=50428907">Hacker News</a> · MIT licensed</sub>
+  <a href="https://nikoko107.github.io/satellites-ign/"><b>nikoko107.github.io/satellites-ign</b></a>
 </p>
 
+> Survol is a modified copy of [Watched](https://github.com/dev-Armaan/satellites), by Armaan Gupta (MIT License). It
+> is not the official site, which is [www.watched.earth](https://www.watched.earth). The screenshots below are from Watched.
+
 <p align="center">
-  <a href="https://www.watched.earth/?q=25.1124,55.139&n=Palm%20Jumeirah">
-    <img src="docs/readme/hero.jpg" width="100%" alt="Watched on a laptop. A night-side globe centred on the Gulf, city lights across Arabia and India, an orange reticle on Palm Jumeirah. The panel on the right reads 'In the last 7 days, 262 satellites watched Palm Jumeirah. 1,713 images were made public.' above a Sentinel-2B photo of the island tagged Closest look, a Time-lapse row and four pass counts. A timeline of the week runs along the bottom.">
-  </a>
-  <br>
-  <sub>Palm Jumeirah, Dubai, 14 November 2026. <a href="https://www.watched.earth/?q=25.1124,55.139&n=Palm%20Jumeirah">Open it live</a>.</sub>
+  <img src="docs/readme/hero.jpg" width="100%" alt="Watched on a laptop: the globe on the left, the satellites and photos of Palm Jumeirah on the right.">
 </p>
 
 ## What it does
@@ -233,8 +229,4 @@ security issues privately, as [SECURITY.md](SECURITY.md) describes.
 Code under the [MIT License](LICENSE), © 2026 Armaan Gupta. Imagery, orbital data, textures and fonts keep their own
 terms. The Watched name and wordmark identify the official site, so please don't present a fork as it.
 
-<br>
-
-<p align="center">
-  <sub>Made by Armaan Gupta · <a href="https://x.com/armaangupt0">@armaangupt0</a> on X</sub>
-</p>
+Watched was made by Armaan Gupta ([@armaangupt0](https://x.com/armaangupt0) on X). Survol adds the IGN and Esri Wayback photos.

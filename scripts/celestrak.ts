@@ -64,7 +64,7 @@ export interface AskOptions {
   log?: (line: string) => void
 }
 
-export const USER_AGENT = 'overflight-catalog-bot/1.0 (+https://github.com/dev-Armaan/satellites)'
+export const USER_AGENT = 'overflight-catalog-bot/1.0 (+https://github.com/nikoko107/satellites-ign)'
 
 const reason = (e: unknown) => (e instanceof Error ? (e.name === 'TimeoutError' || e.name === 'AbortError' ? 'no answer in time' : e.message) : String(e))
 

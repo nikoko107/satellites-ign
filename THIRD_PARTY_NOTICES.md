@@ -1,6 +1,6 @@
 # Third-party notices
 
-Watched's own source code is MIT-licensed (see [`LICENSE`](LICENSE)). This repository also contains, or ships at
+Survol is a modified copy of [Watched](https://github.com/dev-Armaan/satellites), © 2026 Armaan Gupta. Its source code is MIT-licensed (see [`LICENSE`](LICENSE)). This repository also contains, or ships at
 run time, the third-party material below. Each keeps its own license; the attribution each one requires is given
 here. npm dependencies are not vendored: their licenses travel with them in `node_modules` (see `package-lock.json`).
 
@@ -62,6 +62,5 @@ Meteosat data" and the year. Credit for each appears in the app and README.
 
 ## Brand
 
-`public/brand/*.svg`, `public/favicon.svg` (and the icons `scripts/build-icons.ts` draws from it) and the wordmark in `api/_lib/wordmark.ts` are original to this project.
-They are covered by the MIT license as code, but the "Watched" name and wordmark identify the official site at
-www.watched.earth: please don't use them to present a fork as the official site.
+`public/brand/*.svg`, `public/favicon.svg` (and the icons `scripts/build-icons.ts` draws from it) the reticle, come from Watched (MIT). The Survol wordmark in `api/_lib/wordmark.ts` is set in Instrument Serif (SIL OFL). The "Watched" name and
+wordmark identify the official site at www.watched.earth, and this copy does not use them as its own.

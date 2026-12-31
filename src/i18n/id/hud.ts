@@ -26,7 +26,7 @@ const hud: typeof en = {
   about: 'Cara kerja',
   sourceLink: 'Sumber terbuka',
   sourceLinkLabel: 'Sumber terbuka: kodenya di GitHub',
-  home: 'Watched, beranda',
+  home: 'Survol, beranda',
   regionTime: 'Waktu',
   regionCatalog: 'Katalog orbit',
   regionSun: 'Matahari',

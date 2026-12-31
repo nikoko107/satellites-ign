@@ -17,8 +17,8 @@
  */
 import type { BootText } from '../bootText.ts'
 
-const loading = 'Watched yükleniyor'
+const loading = 'Survol yükleniyor'
 const slow = 'Bağlantı yavaş, hâlâ yükleniyor'
-const title = 'Watched · Bu hafta bir şey seni izledi'
+const title = 'Survol · Bu hafta bir şey seni izledi'
 
 export default { loading, slow, title } satisfies BootText

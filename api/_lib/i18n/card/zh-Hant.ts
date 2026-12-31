@@ -250,7 +250,7 @@ const card: CardMessages = {
     placeTitle: (place: string) => withName('這星期，是什麼注視過', place, ''),
     placeDescription: (place: string) =>
       withName('過去 7 天從', place, '上空飛過的每一顆衛星，以及它們實際拍下的影像。這星期，是什麼注視過你？'),
-    opening: ['正在開啟 ', accent('Watched')] as Rich,
+    opening: ['正在開啟 ', accent('Survol')] as Rich,
   },
   /**
    * "Sentinel-2C 於 2026年11月1日（週日）11:21 EST 從 Waterloo 上空 795 km 處飛過，向南移動。" (overhead: 經過). A part

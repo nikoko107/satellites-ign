@@ -13,7 +13,7 @@
 import type { BootText } from '../bootText.ts'
 
 export default {
-  loading: 'Wczytywanie aplikacji Watched',
+  loading: 'Wczytywanie aplikacji Survol',
   slow: 'Powolne wczytywanie',
-  title: 'Watched · Coś cię obserwowało w tym tygodniu',
+  title: 'Survol · Coś cię obserwowało w tym tygodniu',
 } satisfies BootText

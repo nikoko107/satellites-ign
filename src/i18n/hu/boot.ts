@@ -13,7 +13,7 @@
 import type { BootText } from '../bootText.ts'
 
 export default {
-  loading: 'A Watched betöltése',
+  loading: 'A Survol betöltése',
   slow: 'Lassú kapcsolat, a betöltés még tart',
-  title: 'Watched · Valami figyelt téged a héten',
+  title: 'Survol · Valami figyelt téged a héten',
 } satisfies BootText

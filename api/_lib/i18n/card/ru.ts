@@ -213,7 +213,7 @@ const ru: CardMessages = {
     placeTitle: (place: string) => `${place}: что смотрело сюда на этой неделе`,
     placeDescription: (place: string) =>
       `${place}: все спутники, пролетавшие здесь за последние 7\u00a0дней, и настоящие снимки, которые они сделали. Что смотрело на тебя на этой неделе?`,
-    opening: ['Открываем ', accent('Watched')] as Rich,
+    opening: ['Открываем ', accent('Survol')] as Rich,
   },
   crossed: (p: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) => {
     const alt = p.altitudeKm !== undefined ? ` на высоте ${f.int(p.altitudeKm)}\u00a0км` : ''

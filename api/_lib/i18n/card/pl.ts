@@ -209,7 +209,7 @@ const pl: CardMessages = {
     placeDescription: (place: string) =>
       `${place}: wszystkie satelity, które przeleciały tu w\u00a0ostatnich 7\u00a0dniach, i\u00a0ich prawdziwe zdjęcia. Co cię obserwowało w\u00a0tym tygodniu?`,
     // «aplikacji» carries the case, so the brand stays as it is.
-    opening: ['Otwieranie aplikacji ', accent('Watched')] as Rich,
+    opening: ['Otwieranie aplikacji ', accent('Survol')] as Rich,
   },
   // «[PLACE]: satelita [SAT] przeleciał tu 1 listopada 2026 o 11:21 EST na wysokości 795 km, lecąc na południe.»
   // The time comes before the height, as in the pass sentence (§3.4): «795 km 1 listopada» would run two numbers

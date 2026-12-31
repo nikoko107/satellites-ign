@@ -203,7 +203,7 @@ function Shell({ children, right }: { children?: ReactNode; right?: ReactNode })
   return (
     <div className="a-page">
       <header className="a-head">
-        <a href="/" className="a-brand" aria-label="Watched">
+        <a href="/" className="a-brand" aria-label="Survol">
           <Wordmark height={22} />
           <span className="a-label">ADMIN</span>
         </a>

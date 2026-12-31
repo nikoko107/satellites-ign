@@ -28,7 +28,7 @@ const hud: typeof en = {
   about: '仕組み',
   sourceLink: 'オープンソース',
   sourceLinkLabel: 'オープンソース：GitHubのコード',
-  home: 'Watched、ホーム',
+  home: 'Survol、ホーム',
   regionTime: '時刻',
   regionCatalog: '軌道カタログ',
   regionSun: '太陽',

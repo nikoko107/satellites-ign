@@ -238,7 +238,7 @@ const th: CardMessages = {
     placeTitle: (place: string) => `สิ่งที่เฝ้ามอง ${place} สัปดาห์นี้`,
     placeDescription: (place: string) =>
       `ดาวเทียมทุกดวงที่โคจรผ่านเหนือ ${place} ใน 7\u00a0วันที่ผ่านมา พร้อมภาพจริงที่ดาวเทียมถ่ายไว้ สัปดาห์นี้มีอะไรเฝ้ามองคุณบ้าง?`,
-    opening: ['กำลังเปิด ', accent('Watched')] as Rich,
+    opening: ['กำลังเปิด ', accent('Survol')] as Rich,
   },
   // «อาทิตย์ 1 พ.ย. 2026 11:21 EST Sentinel-2C โคจรผ่านเหนือ Waterloo ที่ความสูง 795 km มุ่งหน้าไปทางทิศใต้» (§3.5)
   // The dateline opens, so the verb follows the satellite's name at once and a name that ends in a number never runs

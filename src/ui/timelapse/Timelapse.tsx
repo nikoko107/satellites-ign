@@ -42,7 +42,6 @@ import { ARCHIVE_START, MIN_FRAMES, type Frame } from '@/imagery/timelapse'
 import { useBackLayer } from '@/lib/backStack'
 import { track } from '@/lib/telemetry'
 import type { TimelapseFrom, TimelapseVersion } from '@/state/timelapse'
-import { ColophonText } from '@/ui/results/Colophon'
 import { Reticle } from '@/ui/results/Reticle'
 import { Button, Glyph, Kbd, cx, useReducedMotion } from '@/ui/system'
 import { WORDMARK_BOX, WORDMARK_DOT, WORDMARK_PATH } from '../../../api/_lib/wordmark'
@@ -117,7 +116,6 @@ function Player({ place, from, version: wanted, mobile, onClose }: TimelapseProp
   const [playing, setPlaying] = useState(!reduced)
   const [scrubbing, setScrubbing] = useState(false)
   // A video is being made or waits to be saved (VideoButton): the note gives way to the maker's thanks
-  const [exporting, setExporting] = useState(false)
   const i = Math.min(at.i, Math.max(0, n - 1))
 
   const go = useCallback((to: number | ((cur: number) => number)) => {
@@ -235,20 +233,14 @@ function Player({ place, from, version: wanted, mobile, onClose }: TimelapseProp
     <div className={s.tools}>
       <CopyLink place={place} version={version} ready={!!data} />
       {frames && canEncodeVideo() ? (
-        <VideoButton key={frames[0].src} frames={frames} place={place} mobile={mobile} onStart={() => setPlaying(false)} onExporting={setExporting} />
+        <VideoButton key={frames[0].src} frames={frames} place={place} mobile={mobile} onStart={() => setPlaying(false)} />
       ) : null}
     </div>
   )
   const note = (
     <p className={s.note}>
       {/* A single-season loop (war zones, glaciers) must not say the years turn through the seasons. */}
-      {/* While its video is made and saved, the maker's thanks stands in: a file is being exported then, not the screen
-          recorded (src/ui/results/Colophon.tsx). */}
-      {frame && exporting ? (
-        <span className={s.noteText}>
-          <ColophonText from="timelapse" />
-        </span>
-      ) : frame ? (
+      {frame ? (
         <span className={s.noteText}>{version === 'long' ? m.noteLong(data!.halfKm * 2) : data?.season ? m.noteOneSeason(data.halfKm * 2) : m.note(data!.halfKm * 2)}</span>
       ) : null}
       <span className={s.credit} lang={frames?.length ? 'en' : undefined}>
@@ -636,22 +628,14 @@ function VideoButton({
   place,
   mobile,
   onStart,
-  onExporting,
 }: {
   frames: Frame[]
   place: TimelapseProps['place']
   mobile: boolean
   onStart: () => void
-  /** True while a video is made or waits to be saved */
-  onExporting: (on: boolean) => void
 }) {
   const m = useMsgs(enTimelapse)
   const [state, setState] = useState<VideoState>({ phase: 'idle' })
-  const exporting = state.phase === 'busy' || state.phase === 'ready'
-  useEffect(() => {
-    onExporting(exporting)
-    return () => onExporting(false)
-  }, [exporting, onExporting])
   const abort = useRef<AbortController | null>(null)
   useEffect(() => () => abort.current?.abort(), [])
   useEffect(() => {

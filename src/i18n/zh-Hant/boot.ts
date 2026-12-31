@@ -10,7 +10,7 @@
 import type { BootText } from '../bootText.ts'
 
 export default {
-  loading: '正在載入 Watched',
+  loading: '正在載入 Survol',
   slow: '網速較慢，仍在載入',
-  title: 'Watched · 這星期，有東西注視過你',
+  title: 'Survol · 這星期，有東西注視過你',
 } satisfies BootText

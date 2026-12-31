@@ -227,7 +227,7 @@ const card: CardMessages = {
     placeTitle: (place: string) => withName('这一周，是什么注视过', place, '？'),
     placeDescription: (place: string) =>
       `${withName(`过去 7${NB}天里飞过`, place, '的每一颗卫星')}，以及它们拍下的真实图像。这一周，是什么注视过你？`,
-    opening: ['正在打开 ', accent('Watched')] as Rich,
+    opening: ['正在打开 ', accent('Survol')] as Rich,
   },
   /**
    * "Sentinel-2C 于2026年11月1日（周日）11:21 EST 在 795 km 高空飞越 Waterloo，正向南飞行。" A part that is missing (the

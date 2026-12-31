@@ -28,7 +28,7 @@ const hud: typeof en = {
   about: 'Как это работает',
   sourceLink: 'Открытый код',
   sourceLinkLabel: 'Открытый код: проект на GitHub',
-  home: 'Watched, на главную',
+  home: 'Survol, на главную',
   regionTime: 'Время',
   regionCatalog: 'Каталог орбит',
   regionSun: 'Солнце',

@@ -207,7 +207,7 @@ const card: CardMessages = {
     placeTitle: (place: string) => `Ce qui a observé ${place} cette semaine`,
     placeDescription: (place: string) =>
       `Tous les satellites qui ont survolé ${place} ces 7\u00a0derniers jours, et les images qu’ils ont réellement prises. Qu’est-ce qui vous observait cette semaine\u202f?`,
-    opening: ['Ouverture de ', accent('Watched')] as Rich,
+    opening: ['Ouverture de ', accent('Survol')] as Rich,
   },
   // Every verdict *a survolé* the place; the altitude, the moment and the heading join only when known.
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>

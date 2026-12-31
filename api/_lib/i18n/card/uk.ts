@@ -205,7 +205,7 @@ const uk: CardMessages = {
     placeTitle: (place: string) => `${place}: що дивилося сюди цього тижня`,
     placeDescription: (place: string) =>
       `${place}: усі супутники, що пролітали тут за останні 7\u00a0днів, і справжні знімки, які вони зробили. Що дивилося на тебе цього тижня?`,
-    opening: ['Відкриваємо ', accent('Watched')] as Rich,
+    opening: ['Відкриваємо ', accent('Survol')] as Rich,
   },
   crossed: (p: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) => {
     const alt = p.altitudeKm !== undefined ? ` на висоті ${f.int(p.altitudeKm)}\u00a0км` : ''

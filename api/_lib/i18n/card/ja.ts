@@ -189,7 +189,7 @@ const card: CardMessages = {
     placeTitle: (place: string) => `この1週間、${place}を見ていたもの`,
     placeDescription: (place: string) =>
       `過去7日間に${place}の上空を通ったすべての衛星と、実際に撮られた画像。今週、あなたを見ていたのは？`,
-    opening: [accent('Watched'), 'へ移動中…'] as Rich,
+    opening: [accent('Survol'), 'へ移動中…'] as Rich,
   },
   /**
    * "Sentinel-2Cは2026年11月1日（日）11:21 EST、Waterlooの上空795 kmを通り、南へ向かっていた。" The satellite is the

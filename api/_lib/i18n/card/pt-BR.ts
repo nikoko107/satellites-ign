@@ -207,7 +207,7 @@ const ptBR: CardMessages = {
     placeTitle: (place: string) => `Quais satélites observaram ${place} esta semana`,
     placeDescription: (place: string) =>
       `Todos os satélites que passaram sobre ${place} nos últimos 7 dias, e as imagens reais que captaram. Quais satélites observaram você esta semana?`,
-    opening: ['Abrindo o ', accent('Watched')] as Rich,
+    opening: ['Abrindo o ', accent('Survol')] as Rich,
   },
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>
     `${subject(o.sat)} passou${o.altitudeKm !== undefined ? ` a ${f.int(o.altitudeKm)} km de altitude` : ''} sobre ${o.place}${at(o.when)}${moving(o.heading)}.`,

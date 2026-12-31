@@ -12,7 +12,7 @@
 import type { BootText } from '../bootText.ts'
 
 export default {
-  loading: 'Загрузка Watched',
+  loading: 'Загрузка Survol',
   slow: 'Медленное соединение, ещё загружаем',
-  title: 'Watched · На этой неделе что-то смотрело на тебя',
+  title: 'Survol · На этой неделе что-то смотрело на тебя',
 } satisfies BootText

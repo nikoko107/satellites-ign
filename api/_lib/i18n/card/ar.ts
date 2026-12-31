@@ -221,7 +221,7 @@ const ar: CardMessages = {
     placeTitle: (place: string) => `ما الذي رصد ${place} هذا الأسبوع`,
     placeDescription: (place: string) =>
       `كل قمر صناعي مرّ فوق ${place} خلال آخر 7${nb}أيام، والصور الحقيقية التي التقطها. ما الذي رصدك هذا الأسبوع؟`,
-    opening: ['جارٍ فتح ', accent('Watched')] as Rich,
+    opening: ['جارٍ فتح ', accent('Survol')] as Rich,
   },
   // Imaged, likely and overhead all «مرّ … فوق» (never «عبر» or «حلّق», ar.md §3.4); the altitude, the moment and the
   // heading each drop out cleanly when unknown.

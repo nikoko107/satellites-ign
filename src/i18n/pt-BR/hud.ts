@@ -29,7 +29,7 @@ const hud: typeof en = {
   about: 'Como funciona',
   sourceLink: 'Código aberto',
   sourceLinkLabel: 'Código aberto: o projeto no GitHub',
-  home: 'Watched, início',
+  home: 'Survol, início',
   regionTime: 'Hora',
   regionCatalog: 'Catálogo de órbitas',
   regionSun: 'Sol',

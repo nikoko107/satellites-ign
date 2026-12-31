@@ -42,4 +42,8 @@ export default ns('aerial', {
   noPhoto: 'This layer has no photo here.',
   noAnswer: 'This layer has no photo here, or its service did not answer.',
   retry: 'Try again',
+
+  /** The project this site comes from: the landing's foot and About's, a link; then the label of its row in About's credits */
+  basedOn: 'Based on Watched, by Armaan Gupta',
+  originalCode: 'Original code',
 })

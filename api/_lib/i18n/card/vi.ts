@@ -202,7 +202,7 @@ const card: CardMessages = {
     placeTitle: (place: string) => `Những gì đã quan sát ${place} tuần này`,
     placeDescription: (place: string) =>
       `Mọi vệ tinh đã bay qua ${place} trong 7\u00a0ngày qua, cùng những hình ảnh thật mà chúng đã ghi lại. Tuần này, thứ gì đã quan sát bạn?`,
-    opening: ['Đang mở ', accent('Watched')] as Rich,
+    opening: ['Đang mở ', accent('Survol')] as Rich,
   },
   /** "Sentinel-2C đã bay qua Waterloo ở độ cao 795 km lúc 11:21 EST, Chủ Nhật 1/11/2026, di chuyển về hướng nam." */
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>
@@ -225,8 +225,8 @@ const card: CardMessages = {
   },
   question: 'Tuần này, thứ gì đã quan sát bạn?',
   cardAlt: {
-    withPhoto: (sat: SatName) => `Thẻ chia sẻ của Watched, với ảnh chi tiết nhất trong tuần, do ${namedObject(sat)} ghi lại.`,
-    plain: 'Thẻ chia sẻ của Watched.',
+    withPhoto: (sat: SatName) => `Thẻ chia sẻ của Survol, với ảnh chi tiết nhất trong tuần, do ${namedObject(sat)} ghi lại.`,
+    plain: 'Thẻ chia sẻ của Survol.',
   },
 }
 

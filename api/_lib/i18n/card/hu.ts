@@ -249,7 +249,7 @@ const hu: CardMessages = {
     placeDescription: (place: string) =>
       `${place}: az összes műhold, amely az elmúlt 7\u00a0napban elhaladt fölötte, és a róla készült valódi felvételek. Téged mi figyelt a héten?`,
     // The brand is the subject, so it stays bare (§2.3).
-    opening: ['Megnyílik a ', accent('Watched')] as Rich,
+    opening: ['Megnyílik a ', accent('Survol')] as Rich,
   },
   // «2026. nov. 1., V, 11:21 EST. Waterloo fölött a Sentinel-2C haladt át, 795 km magasan, dél felé tartva.» (§3.5)
   // The place opens the sentence, bare before *fölött* (§5.1). The satellite stands in the focus before the verb, so

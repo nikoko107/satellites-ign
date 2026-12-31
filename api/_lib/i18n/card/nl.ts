@@ -196,7 +196,7 @@ const nl: CardMessages = {
     placeTitle: (place: string) => `Wat keek er deze week naar ${place}`,
     placeDescription: (place: string) =>
       `Alle satellieten die de afgelopen 7 dagen over ${place} vlogen, en de echte beelden die ze maakten. Wat keek er deze week naar jou?`,
-    opening: [accent('Watched'), ' wordt geopend'] as Rich,
+    opening: [accent('Survol'), ' wordt geopend'] as Rich,
   },
   // `vloog … over [PLACE]` for all three verdicts: when, then how high, then the place, then the heading.
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) => {

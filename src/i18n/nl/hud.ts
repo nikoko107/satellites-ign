@@ -29,7 +29,7 @@ const hud: typeof en = {
   about: 'Hoe het werkt',
   sourceLink: 'Open source',
   sourceLinkLabel: 'Open source: de code op GitHub',
-  home: 'Watched, beginpagina',
+  home: 'Survol, beginpagina',
   regionTime: 'Tijd',
   regionCatalog: 'Baancatalogus',
   regionSun: 'Zon',

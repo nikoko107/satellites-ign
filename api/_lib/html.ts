@@ -68,7 +68,7 @@ export function sharePageHtml(m: SharePageMeta): string {
 <meta name="theme-color" content="#07080A">
 <meta name="robots" content="noindex, follow">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Watched">
+<meta property="og:site_name" content="Survol">
 <meta property="og:title" content="${t}">
 <meta property="og:description" content="${d}">
 <meta property="og:url" content="${esc(m.canonical)}">

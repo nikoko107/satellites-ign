@@ -21,10 +21,11 @@ import { LOCALE_INFO } from '../../../api/_lib/i18n/locales'
 import { isAccent, isNum, isStrong, numText } from '../../../api/_lib/i18n/parts'
 import { Rich } from '@/i18n/Rich'
 import enAbout, { type AboutPart, type LinkPart } from '@/i18n/en/about'
+import enAerial from '@/i18n/en/aerial'
 import enVerdicts from '@/i18n/en/verdicts'
 import { useLocale, useMsgs } from '@/i18n/runtime'
 import { useBackLayer } from '@/lib/backStack'
-import { SUPPORT_URL } from '@/lib/maker'
+import { ORIGINAL_URL, SUPPORT_URL } from '@/lib/maker'
 import { track } from '@/lib/telemetry'
 import { DUR, EASE } from '@/lib/ease'
 import { useApp } from '@/state/store'
@@ -48,8 +49,8 @@ const SECTIONS = [
 ] as const
 
 /** The maker (credits and footer). */
-const MAKER_HANDLE = '@armaangupt0'
-const MAKER_URL = 'https://x.com/armaangupt0'
+
+
 const CELESTRAK_URL = 'https://celestrak.org/NORAD/elements/'
 
 type SectionId = (typeof SECTIONS)[number]['id']
@@ -105,6 +106,7 @@ function copernicusYears(now = Date.now()): string {
 
 export function AboutPage({ onClose }: { onClose: () => void }) {
   const m = useMsgs(enAbout)
+  const aerial = useMsgs(enAerial)
   const rootRef = useRef<HTMLDivElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -304,14 +306,6 @@ export function AboutPage({ onClose }: { onClose: () => void }) {
               <Reveal as="p" className={s.lede} delay={500} duration={720}>
                 {m.lede}
               </Reveal>
-              {/* The maker's thanks under the intro, where everyone who opens this page reads (owner, 2026-11-23); the
-                  same words as the Support credit below. */}
-              <Reveal as="p" className={s.support} delay={560} duration={720}>
-                <Glyph name="cup" size={14} className={s.supportMark} />
-                <span>
-                  <AboutText parts={m.credits.support.text} href={SUPPORT_URL} onLink={() => track('support_click', { from: 'about_top' })} />
-                </span>
-              </Reveal>
             </header>
 
             <Section id="short" index="00" title={m.sections.short}>
@@ -348,8 +342,8 @@ export function AboutPage({ onClose }: { onClose: () => void }) {
 
             <Section id="credits" index="05" title={m.sections.credits}>
               <ul className={s.credits}>
-                <Credit who={m.credits.madeBy.who}>
-                  <AboutText parts={m.credits.madeBy.text(MAKER_HANDLE)} href={MAKER_URL} />
+                <Credit who={aerial.originalCode}>
+                  <AboutText parts={[{ link: ['Watched'] }, ', © 2026 Armaan Gupta (MIT)']} href={ORIGINAL_URL} />
                 </Credit>
                 <Credit who={m.credits.support.who}>
                   <AboutText parts={m.credits.support.text} href={SUPPORT_URL} onLink={() => track('support_click', { from: 'about' })} />
@@ -405,7 +399,7 @@ export function AboutPage({ onClose }: { onClose: () => void }) {
                 <span className={s.bySep} aria-hidden>
                   ·
                 </span>
-                <AboutText parts={m.builtBy(MAKER_HANDLE)} href={MAKER_URL} />
+                <AboutText parts={[{ link: [aerial.basedOn] }]} href={ORIGINAL_URL} />
               </span>
               <span className={s.dim}>{m.footerNote}</span>
             </footer>

@@ -202,7 +202,7 @@ const de: CardMessages = {
     placeTitle: (place: string) => `Welche Satelliten haben ${accDe(place)}${place} diese Woche beobachtet`,
     placeDescription: (place: string) =>
       `Alle Satelliten, die ${accDe(place)}${place} in den letzten 7\u00a0Tagen überflogen haben, und ihre echten Bilder. Was hat dich diese Woche beobachtet?`,
-    opening: [accent('Watched'), ' wird geöffnet\u00a0…'] as Rich,
+    opening: [accent('Survol'), ' wird geöffnet\u00a0…'] as Rich,
   },
   // Every verdict *überflog* the place, its accusative object; the moment, the altitude and the heading join when known.
   crossed: (o: PassFacts & { verdict: 'imaged' | 'likely' | 'overhead'; altitudeKm?: number }) =>
