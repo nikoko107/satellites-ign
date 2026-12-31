@@ -20,7 +20,7 @@
  * A day label shows only where it fits before the next: a Latin or Cyrillic one is counted in mono cells, any other
  * is measured as drawn (useLabelWidth).
  */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject, type ReactNode } from 'react'
 import { fmt } from '../../../api/_lib/i18n/format'
 import { LOCALE_INFO, type Locale } from '../../../api/_lib/i18n/locales'
 import { Rich, withUnits } from '@/i18n/Rich'
@@ -56,6 +56,8 @@ interface Props {
   compact?: boolean
   /** The strip's notch index ("04"; "03" where the summary has no notch of its own) */
   index?: string
+  /** The strip's switch between its two scales (AerialEntry.tsx), in place of its title */
+  tabs?: ReactNode
   className?: string
 }
 
@@ -139,7 +141,7 @@ function dayLabel(d: DayMark, tz: string, dayW: number): string {
   return String(d.day)
 }
 
-export function Timeline({ model, selectedId, onSelect, compact = false, index = '04', className }: Props) {
+export function Timeline({ model, selectedId, onSelect, compact = false, index = '04', tabs, className }: Props) {
   const { report, tz, lanes, sun, days, hours, meta } = model
   const t0 = report.windowStart
   const t1 = report.windowEnd
@@ -435,11 +437,16 @@ export function Timeline({ model, selectedId, onSelect, compact = false, index =
   return (
     <div className={cx(s.timeline, compact && s.compact, className)} role="group" aria-label={m.keysHint(summary)}>
       {!compact ? (
-        <div className={s.head}>
+        <div className={cx(s.head, !!tabs && s.tabbed)}>
+          {tabs}
           <span className={s.title}>
-            <span className={s.idx}>{index}</span>
-            <span className={s.sep}>/</span>
-            {m.title}
+            {tabs ? null : (
+              <>
+                <span className={s.idx}>{index}</span>
+                <span className={s.sep}>/</span>
+                {m.title}
+              </>
+            )}
             <span className={s.meta}>{metaText}</span>
           </span>
           <span className={s.legend} aria-hidden>

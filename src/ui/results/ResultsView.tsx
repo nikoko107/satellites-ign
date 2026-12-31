@@ -30,6 +30,7 @@ import { SHORT_LANDSCAPE_QUERY } from '@/lib/layout'
 import { announceUiEntrance } from '@/lib/uiEvents'
 import type { ShareFrom } from '@/lib/telemetry'
 import { useApp } from '@/state/store'
+import { useAerialUi } from '@/state/aerial'
 import { useTimelapseUi } from '@/state/timelapse'
 import type { Pass, Place } from '@/types'
 import { ShareSheet, usePrefetchCardMeasure } from '@/ui/share'
@@ -44,7 +45,7 @@ import { PassList } from './PassList'
 import { Headline, MoreLine, Notes, Verdicts, countPending, enterStyle } from './Summary'
 import { Timeline } from './Timeline'
 import { TimelapseLayer, TimelapseRow } from './TimelapseEntry'
-import { AerialLayer, AerialRow } from './AerialEntry'
+import { AerialLayer, AllImagesSection, ImageStrip, useStrip } from './AerialEntry'
 import { clearPass, focusPass, quiet, startReplay, togglePlay } from './actions'
 import { crossed, onSceneFrame } from './capture'
 import { useGallery } from './gallery'
@@ -317,6 +318,8 @@ export function ResultsView({ onBack, onRetry, onSearch, onLikely }: ResultsView
   useDeselectCleanup()
   useKeys(model, selected, select, !!sharing || searching)
   const timelapseOpen = useTimelapseUi((t) => !!t.open)
+  const aerialOpen = useAerialUi((a) => !!a.open)
+  const strip = useStrip(!!selectedId)
   const closeShare = useCallback(() => setSharing(null), [])
   const shareWeek = useCallback(() => setSharing({ from: 'headline' }), [])
   const shareHero = useCallback((pass: Pass) => setSharing({ pass, from: 'hero' }), [])
@@ -797,11 +800,15 @@ export function ResultsView({ onBack, onRetry, onSearch, onLikely }: ResultsView
 
       {!mobile && !shortLandscape && model && dockFull ? (
         <TimelineDock dockRef={timelineRef} className={cx(s.vars, s.timelineDock, dockEnter && s.dockEnter)}>
-          <Timeline model={model} selectedId={selectedId} onSelect={select} index={shortDesk ? '03' : '04'} />
+          {strip.shown === 'images' ? (
+            <ImageStrip model={model} tabs={strip.tabs} />
+          ) : (
+            <Timeline model={model} selectedId={selectedId} onSelect={select} tabs={strip.tabs} />
+          )}
         </TimelineDock>
       ) : null}
 
-      {model ? <Lightbox model={model} mobile={mobile} onReplay={replayShown} onShare={shareViewed} covered={!!sharing || timelapseOpen} /> : null}
+      {model ? <Lightbox model={model} mobile={mobile} onReplay={replayShown} onShare={shareViewed} covered={!!sharing || timelapseOpen || aerialOpen} /> : null}
       <TimelapseLayer model={model} mobile={mobile} />
       <AerialLayer model={model} mobile={mobile} />
       {/* On <body>, beside the photo viewer (itself a portal there): the app root is position: fixed, a stacking
@@ -893,8 +900,8 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
   ) : null
   const timelapse = (
     <>
+      <AllImagesSection model={model} />
       {hero ? <TimelapseRow model={model} /> : null}
-      <AerialRow place={report.place} />
     </>
   )
   // Short landscape phones: with no photo the words take the summary's whole width (open), but only when none can
@@ -931,9 +938,7 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
             <Verdicts model={model} enter={enter} />
           </div>
           {full ? (
-            <div className={s.mTimeline}>
-              <Timeline model={model} selectedId={selectedId} onSelect={onSelect} compact />
-            </div>
+            <CompactStrip model={model} selectedId={selectedId} onSelect={onSelect} />
           ) : (
             <div className={s.mTimeline} />
           )}
@@ -953,7 +958,7 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
           {timelapse}
           <Verdicts model={model} enter={enter} />
           {compactTimeline ? (
-            <div className={s.mTimeline}>{full ? <Timeline model={model} selectedId={selectedId} onSelect={onSelect} compact /> : null}</div>
+            full ? <CompactStrip model={model} selectedId={selectedId} onSelect={onSelect} /> : <div className={s.mTimeline} />
           ) : null}
         </section>
       )}
@@ -997,6 +1002,18 @@ function Overview({ model, mobile, compactTimeline, noSummaryRule = false, wide 
         </section>
       )}
     </>
+  )
+}
+
+/** The strip inside the panel: phones, and short landscape ones. */
+function CompactStrip({ model, selectedId, onSelect }: { model: ResultsModel; selectedId?: string; onSelect: (p: Pass) => void }) {
+  const { shown, tabs } = useStrip(!!selectedId)
+  return (
+    <div className={s.mTimeline}>
+      <ImageStrip model={model} tabs={tabs} compact>
+        {shown === 'week' ? <Timeline model={model} selectedId={selectedId} onSelect={onSelect} compact /> : undefined}
+      </ImageStrip>
+    </div>
   )
 }
 

@@ -27,10 +27,27 @@ export interface TileLayer {
   /** A tile's side on screen, CSS px */
   side: 256 | 512
   url: (z: number, x: number, y: number) => string
+  /** A satellite photo is one picture around the place, not tiles: `url` is never called then */
+  picture?: Picture
+}
+
+/** A square picture centred on `at`, `halfKm` from its centre to its sides. */
+export interface Picture {
+  at: LatLon
+  halfKm: number
+  /** Which way north points in it, degrees clockwise from its up (a crop on the place's UTM grid is turned a little) */
+  north: number
+  /** Where to load it from (images.ts loadPhoto), or it is here already */
+  load?: string
+  src?: string
+  /** The same square with more pixels, for a close look */
+  sharper?: string
 }
 
 const EQUATOR_M = 40_075_016.685578488
 const DEG = Math.PI / 180
+/** What the map's whole width is on the ground at a place's latitude, m */
+const groundM = ({ lat }: LatLon) => EQUATOR_M * Math.cos(Math.max(-85.05, Math.min(85.05, lat)) * DEG)
 
 function wmts(layer: string, style: string, format: string, matrixSet: string): TileLayer['url'] {
   return (z, x, y) =>
@@ -95,6 +112,16 @@ export const waybackLayer = (releaseNum: number, template: string): TileLayer =>
   url: (z, x, y) => template.replace('{level}', String(z)).replace('{row}', String(y)).replace('{col}', String(x)),
 })
 
+/** A satellite photo as a layer of the same map, `px` pixels wide. It may be enlarged some six times. */
+export const pictureLayer = (id: string, px: number, picture: Picture): TileLayer => ({
+  id,
+  minZoom: 0,
+  maxZoom: Math.log2((px / 256) * (groundM(picture.at) / (picture.halfKm * 2000))) + 1.6,
+  side: 256,
+  url: () => '',
+  picture,
+})
+
 // ── Where IGN has photos ─────────────────────────────────────────────────────────────────────
 
 /** France and its overseas parts, by the country code the place list gives them */
@@ -136,7 +163,7 @@ export interface MapTile {
   centre: boolean
 }
 
-export const MIN_VIEW_ZOOM = 6
+export const MIN_VIEW_ZOOM = 5
 /** One step past the layer's own pixels. */
 export const maxViewZoom = (l: TileLayer) => l.maxZoom + Math.log2(l.side / 256) + 1
 
@@ -154,6 +181,31 @@ export function zoomAt(v: MapView, dz: number, px: number, py: number, layer: Ti
   const z = clampView({ ...v, z: v.z + dz }, layer).z
   const d = 1 / (256 * 2 ** v.z) - 1 / (256 * 2 ** z)
   return clampView({ x: v.x + px * d, y: v.y + py * d, z }, layer)
+}
+
+/** Where a picture lies on a `w` × `h` map: its side and its centre, CSS px from the map's top left corner. */
+export function pictureBox({ at, halfKm }: Picture, v: MapView, w: number, h: number) {
+  const k = 256 * 2 ** v.z
+  const c = mercator(at)
+  return { side: (halfKm * 2000 * k) / groundM(at), x: (c.x - v.x) * k + w / 2, y: (c.y - v.y) * k + h / 2 }
+}
+
+/** The zoom an aerial photo opens at: some 800 m of ground on a laptop */
+export const PHOTO_ZOOM = 17
+/** Farther out than this, an aerial photo opened alone comes closer */
+const FAR_ZOOM = 14
+
+/**
+ * The view for a photo that has just been picked, on a map whose short side is `px`: where the reader was, if the photo can be read
+ * there. A street's zoom is a blur on a satellite photo, and a region's hides what a plane saw. Compared with others
+ * (`alone` false) an aerial photo keeps their view, however far out.
+ */
+export function viewFor(layer: TileLayer, v: MapView, place: LatLon, px: number, alone: boolean): MapView {
+  const home = mercator(place)
+  if (!layer.picture) return alone && v.z < FAR_ZOOM ? { ...home, z: PHOTO_ZOOM } : v
+  const whole = Math.log2((px / 256) * (groundM(layer.picture.at) / (layer.picture.halfKm * 2000)))
+  if (v.z > layer.maxZoom) return clampView({ ...home, z: alone ? whole : layer.maxZoom }, layer)
+  return v.z < whole - 0.5 ? clampView({ ...home, z: whole }, layer) : v
 }
 
 /** The tiles that cover a `w` × `h` map. `coarser` asks for that many zooms less: the blurred ground under them. */
@@ -187,26 +239,6 @@ export function tileAt(layer: TileLayer, place: LatLon, zoom: number): string {
 // ── Several photos side by side ──────────────────────────────────────────────────────────────
 
 export const MAX_PANES = 4
-
-/** What each of the `count` views opens on, first choice first, until the reader picks: the newest photo, the oldest, one from the
- * 2000s and Esri's latest in France; elsewhere the releases, from the newest to the oldest. `releases` newest first. */
-export function paneChoices(ign: boolean, releases: readonly string[], count: number): string[][] {
-  const periods = IGN_PERIODS.map((l) => l.id)
-  const last = releases.length - 1
-  if (ign) return [[IGN_HR.id, ...periods.toReversed()], periods, periods.slice(3), [...releases]]
-  return Array.from({ length: count }, (_, i) => [...releases.slice(Math.round((Math.max(0, last) * i) / Math.max(1, count - 1))), ...releases])
-}
-
-/** The layer of each of the first `count` views: the reader's pick, else the first choice that has a photo here and is
- * in no other view. Undefined where nothing is left. */
-export function fillPanes(picks: readonly (string | undefined)[], count: number, choices: readonly (readonly string[])[], gone: (id: string) => boolean) {
-  const used = new Set(picks.slice(0, count))
-  return Array.from({ length: count }, (_, i) => {
-    const id = picks[i] ?? choices[i]?.find((c) => !used.has(c) && !gone(c))
-    used.add(id)
-    return id
-  })
-}
 
 /** Whether a tile's RGBA samples hold no photo: all transparent, all white or all black, which is how the services fill
  * ground they have none of. */

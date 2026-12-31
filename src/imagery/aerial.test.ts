@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampView, fillPanes, hasIgn, IGN_HR, IGN_PCRS, IGN_PERIODS, IGN_YEARS, isBlank, maxViewZoom, mercator, paneChoices, tileAt, tilesFor, waybackLayer, zoomAt } from './aerial'
+import { clampView, hasIgn, IGN_HR, IGN_PCRS, IGN_PERIODS, IGN_YEARS, isBlank, maxViewZoom, mercator, PHOTO_ZOOM, pictureBox, pictureLayer, tileAt, tilesFor, viewFor, waybackLayer, zoomAt } from './aerial'
 
 const PARIS = { lat: 48.8584, lon: 2.2945 }
 
@@ -75,26 +75,32 @@ it('tells a tile with no photo from a dark or a bright one', () => {
   expect(isBlank([255, 255, 255, 255, 200, 210, 190, 255])).toBe(false)
 })
 
-describe('several photos side by side', () => {
-  const none = (...ids: string[]) => (id: string) => ids.includes(id)
+describe('a satellite photo on the same map', () => {
+  const home = mercator(PARIS)
+  const s2 = pictureLayer('s2', 1000, { at: PARIS, halfKm: 5, north: 0 })
 
-  it('opens in France on the newest, the oldest, the 2000s and Esri, each on the next best where it has no photo', () => {
-    const choices = paneChoices(true, ['wb9', 'wb5'], 4)
-    expect(fillPanes([], 4, choices, none())).toEqual(['hr', '1950-1965', '2000-2005', 'wb9'])
-    expect(fillPanes([], 4, choices, none('hr', '1950-1965', '2000-2005'))).toEqual(['2021-2023', '1965-1980', '2006-2010', 'wb9'])
-    expect(fillPanes([], 4, paneChoices(true, [], 4), none())).toEqual(['hr', '1950-1965', '2000-2005', undefined])
+  it('covers its own ground: 10 km is as wide as 10 km of tiles', () => {
+    const { side, x, y } = pictureBox(s2.picture!, { ...home, z: 13 }, 800, 600)
+    // 156543 m/px at zoom 0, shrunk by the latitude
+    expect(side).toBeCloseTo(10_000 / ((156_543.034 * Math.cos((PARIS.lat * Math.PI) / 180)) / 2 ** 13), 1)
+    expect([x, y]).toEqual([400, 300])
   })
 
-  it('spreads the releases over the archive elsewhere, and leaves views empty when there are too few', () => {
-    expect(fillPanes([], 4, paneChoices(false, ['a', 'b', 'c', 'd', 'e', 'f', 'g'], 4), none())).toEqual(['a', 'c', 'e', 'g'])
-    expect(fillPanes([], 4, paneChoices(false, ['a', 'b'], 4), none())).toEqual(['a', 'b', undefined, undefined])
-    expect(fillPanes([], 2, paneChoices(false, [], 2), none())).toEqual([undefined, undefined])
+  it('is shown whole when a street was on screen, and leaves a view it can be read in alone', () => {
+    const v = viewFor(s2, { ...home, z: 17 }, PARIS, 700, true)
+    expect(pictureBox(s2.picture!, v, 700, 700).side).toBeCloseTo(700)
+    const near = { x: home.x + 1e-6, y: home.y, z: 13.5 }
+    expect(viewFor(s2, near, PARIS, 700, true)).toEqual(near)
+    expect(viewFor(s2, { ...home, z: 17 }, PARIS, 700, false).z).toBeCloseTo(s2.maxZoom)
   })
 
-  it('keeps what the reader picked, and never shows it twice', () => {
-    expect(fillPanes([undefined, 'hr'], 2, paneChoices(true, [], 4), none())).toEqual(['2021-2023', 'hr'])
+  it('gives way to a street again for an aerial photo opened alone, not for one beside it', () => {
+    expect(viewFor(IGN_HR, { ...home, z: 12.8 }, PARIS, 700, true).z).toBe(PHOTO_ZOOM)
+    expect(viewFor(IGN_HR, { ...home, z: 12.8 }, PARIS, 700, false).z).toBe(12.8)
   })
+})
 
+describe('the list’s small photos', () => {
   it('names the tile the place is in, within the layer’s own zooms', () => {
     expect(tileAt(IGN_HR, PARIS, 17)).toContain('TILEMATRIX=17&TILEROW=45091&TILECOL=66371')
     expect(tileAt(IGN_PERIODS[0], PARIS, 30)).toContain('TILEMATRIX=18&')

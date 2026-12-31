@@ -25,6 +25,7 @@ import type { Pass } from '@/types'
 import { Button, Glyph, cx, prefersReducedMotion, useMediaQuery } from '@/ui/system'
 import { msgs, useLocale, useMsgs } from '@/i18n/runtime'
 import enGallery from '@/i18n/en/gallery'
+import enAerial from '@/i18n/en/aerial'
 import enLightbox from '@/i18n/en/lightbox'
 import enSystem from '@/i18n/en/system'
 import { withUnits, writeUnits } from '@/i18n/Rich'
@@ -38,6 +39,7 @@ import { selectQuietly } from './actions'
 import { hasTimelapse, loadTimelapse } from './TimelapseEntry'
 import { useBackLayer } from '@/lib/backStack'
 import { useApp } from '@/state/store'
+import { useAerialUi } from '@/state/aerial'
 import { useTimelapseUi } from '@/state/timelapse'
 import { coverPinKey, pinnedOrder, useGallery } from './gallery'
 import { decodedPhoto, hasPhotoElement, loadPhoto } from './images'
@@ -126,6 +128,7 @@ interface ViewerProps {
 
 function Viewer({ id, model, mobile, startKey, from, onReplay, onShare, covered }: ViewerProps) {
   const lm = useMsgs(enLightbox)
+  const am = useMsgs(enAerial)
   const gm = useMsgs(enGallery)
   const sys = useMsgs(enSystem)
   const coveredRef = useRef(covered)
@@ -645,6 +648,9 @@ function Viewer({ id, model, mobile, startKey, from, onReplay, onShare, covered 
             {lm.timelapse}
           </Button>
         ) : null}
+        <Button size="sm" className={s.lapse} onClick={() => useAerialUi.getState().show(photo.key, true)}>
+          {am.compare}
+        </Button>
         {!mobile ? (
           <span className={s.zoomCtl}>
             <button type="button" className={s.ctl} onClick={() => tweenZoom(z.current.s / 1.6)} aria-label={lm.zoomOut} title={lm.zoomOutTitle}>

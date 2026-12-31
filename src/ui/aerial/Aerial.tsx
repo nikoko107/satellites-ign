@@ -1,66 +1,41 @@
 /**
- * Aerial photos of the place: IGN's in France (BD ORTHO at 20 cm, the PCRS at 5 cm, and the mosaics of its Remonter le
- * temps since 1950, by period and by year), and everywhere the past releases of Esri's World Imagery (Wayback). One, two
- * or four of them side by side over the same ground. A full-viewport ink layer over the results, a portal on <body>,
- * like the time-lapse.
+ * One image of the place, large, and beside it any other for comparison: the satellites', IGN's from planes since 1950,
+ * and Esri's releases (./shots.tsx has the list). A full-viewport ink layer over the results, a portal on <body>, like
+ * the time-lapse.
  *
  * Why it works the way it does:
+ *  - It opens on the image that was pressed, alone. "Compare" opens an empty view beside it, and the next image picked
+ *    in the list goes there; up to four, and each can be taken away again.
  *  - One view (centre and zoom) for every map: the same ground, another year, is the whole point. The mouse over one
  *    shows a cross at the same spot in the others.
- *  - It opens on several photos far apart in time (paneChoices), not on one and a list to try.
- *  - The list has only what exists at the place, each with its own photo of it (./probe.ts); what has none is named
- *    under it. Away from the place a map can still run out of photos, and says so.
- *  - A photo picked in the list goes to the view last touched, which is outlined. One already on screen is only outlined.
- *  - A Wayback release is named by the day it was published; the day its photo was taken is said apart (./wayback.ts).
+ *  - The view follows the image only where it must (viewFor): a street's zoom is a blur on a satellite photo.
+ *  - With several views, an image picked replaces the one last touched, which is outlined. One already on screen is only
+ *    outlined.
  *
  * It owns the keyboard while open (Esc, arrows, + and −), a back-stack layer, and the overlay contract
  * (<html data-overlay="aerial">), so the globe rests under it.
  */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import enAerial from '@/i18n/en/aerial'
 import { useMsgs } from '@/i18n/runtime'
-import {
-  clampView,
-  fillPanes,
-  hasIgn,
-  IGN_HR,
-  IGN_PCRS,
-  IGN_PERIODS,
-  IGN_YEARS,
-  MAX_PANES,
-  maxViewZoom,
-  mercator,
-  paneChoices,
-  tileAt,
-  zoomAt,
-  type MapView,
-  type TileLayer,
-} from '@/imagery/aerial'
+import { clampView, IGN_HR, IGN_PCRS, MAX_PANES, maxViewZoom, mercator, PHOTO_ZOOM, viewFor, zoomAt, type MapView, type TileLayer } from '@/imagery/aerial'
 import { useBackLayer } from '@/lib/backStack'
-import type { Place } from '@/types'
+import type { ResultsModel } from '@/ui/results/model'
 import { Button, Glyph, Kbd, cx } from '@/ui/system'
+import { ShotThumb } from './Images'
 import { Pane } from './Pane'
-import { PLACE_ZOOM, useHere } from './probe'
-import { releasesAt, takenOn, type Release } from './wayback'
+import { SOURCES, useArchiveState, useShots, type Shot, type Source } from './shots'
 import s from './Aerial.module.css'
 
-const START_ZOOM = 17
 /** An arrow key's step, CSS px */
 const STEP_PX = 120
 
-/** The views offered at once */
-const COUNTS = [1, 2, MAX_PANES] as const
-/** In the order they are asked: what the views open on first */
-const IGN_LAYERS = [IGN_HR, ...IGN_PERIODS, IGN_PCRS, ...IGN_YEARS]
-const NO_LAYERS: TileLayer[] = []
-
-type Source = 'ign' | 'wayback'
-type Releases = Release[] | 'loading' | 'failed'
-
 export interface AerialProps {
-  /** `label` as shown */
-  place: Pick<Place, 'label' | 'lat' | 'lon' | 'countryCode'>
+  model: ResultsModel
+  /** The place's name as shown */
+  label: string
+  open: { id: string; compare: boolean }
   mobile: boolean
   onClose: () => void
 }
@@ -69,74 +44,59 @@ export function Aerial(props: AerialProps) {
   return createPortal(<Viewer {...props} />, document.body)
 }
 
-function Viewer({ place, mobile, onClose }: AerialProps) {
+function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
   const m = useMsgs(enAerial)
+  const { place } = model.report
   const rootRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
 
-  const ign = hasIgn(place)
-  const [source, setSource] = useState<Source>(ign ? 'ign' : 'wayback')
-  const [releases, setReleases] = useState<Releases>('loading')
-  const [attempt, setAttempt] = useState(0)
-  const [count, setCount] = useState<number>(mobile ? 2 : MAX_PANES)
-  const [active, setActive] = useState(0)
-  const [picks, setPicks] = useState<readonly (string | undefined)[]>([])
+  const shots = useShots(model)
+  const { ign, asking, none, esri, retry } = useArchiveState(place)
+  const [source, setSource] = useState<Source>()
+  /** One per view; undefined where one waits for its image */
+  const [ids, setIds] = useState<readonly (string | undefined)[]>(open.compare ? [open.id, undefined] : [open.id])
+  const [active, setActive] = useState(ids.length - 1)
+  const panes = ids.map((id, i) => ({ i, id, shot: shots.find((x) => x.id === id) }))
+  const several = panes.length > 1
+  const empty = ids.indexOf(undefined)
+  const bound = panes.reduce<TileLayer>((a, { shot }) => (shot && maxViewZoom(shot.layer) > maxViewZoom(a) ? shot.layer : a), panes.find((p) => p.shot)?.shot?.layer ?? IGN_HR)
 
-  const list = Array.isArray(releases) ? releases : undefined
-  const here = useHere(ign ? IGN_LAYERS : NO_LAYERS, place)
-  const choices = useMemo(() => paneChoices(ign, list?.map((r) => r.layer.id) ?? [], count), [ign, list, count])
-  const ids = fillPanes(picks, count, choices, (id) => here[id] === 'none')
-  const layerOf = (id: string | undefined) => IGN_LAYERS.find((l) => l.id === id) ?? list?.find((r) => r.layer.id === id)?.layer
-  // A view with nothing for it waits for the releases, one at a time; once they are known it is not drawn.
-  const waiting = releases === 'loading' ? ids.indexOf(undefined) : -1
-  const panes = ids.map((id, i) => ({ i, layer: layerOf(id) })).filter((p) => p.layer || p.i === waiting)
-  const on = panes.some((p) => p.i === active) ? active : (panes[0]?.i ?? 0)
-  const bound = panes.reduce<TileLayer>((a, { layer }) => (layer && maxViewZoom(layer) > maxViewZoom(a) ? layer : a), panes.find((p) => p.layer)?.layer ?? IGN_HR)
-
-  const pick = (id: string) => {
-    const shown = ids.indexOf(id)
-    if (shown >= 0) setActive(shown)
-    else setPicks(Object.assign([...ids], { [on]: id }))
-  }
-  const showViews = (n: number) => {
-    // Fewer views keep the one last touched, and the others behind it for when there is room again.
-    if (n < count) setPicks([ids[on], ...ids.filter((id, i) => i !== on && id), ...picks.slice(count)])
-    setCount(n)
-    setActive(n < count ? 0 : on)
-  }
-
-  const [view, setView] = useState<MapView>(() => ({ ...mercator(place), z: START_ZOOM }))
+  const [view, setView] = useState<MapView>(() => ({ ...mercator(place), z: PHOTO_ZOOM }))
   const move = useCallback((next: (v: MapView) => MapView) => setView(next), [])
+  const settle = (shot: Shot, alone: boolean) => {
+    const box = stageRef.current?.getBoundingClientRect()
+    setView((v) => viewFor(shot.layer, v, place, box ? Math.min(box.width, box.height) : 600, alone))
+  }
+  // Before the first paint: the image it opens on, whole or close as its kind asks.
+  useLayoutEffect(() => {
+    const shot = panes[0].shot
+    if (shot) settle(shot, true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // Layers with coarser pixels than the last end sooner.
   useEffect(() => setView((v) => clampView(v, bound)), [bound])
 
-  const { lat, lon } = place
-  useEffect(() => {
-    const ctl = new AbortController()
-    setReleases('loading')
-    releasesAt({ lat, lon }, ctl.signal).then(
-      (r) => !ctl.signal.aborted && setReleases(r),
-      (err: unknown) => {
-        if (ctl.signal.aborted) return
-        console.error(err)
-        setReleases('failed')
-      },
-    )
-    return () => ctl.abort()
-  }, [lat, lon, attempt])
-
-  // When each release's photo was taken: null when Esri does not say.
-  const [taken, setTaken] = useState<Record<number, number | null>>({})
-  useEffect(() => {
-    if (!list) return
-    const ctl = new AbortController()
-    for (const { num } of list) {
-      const set = (t?: number) => !ctl.signal.aborted && setTaken((all) => ({ ...all, [num]: t ?? null }))
-      takenOn({ lat, lon }, num, ctl.signal).then(set, () => set())
-    }
-    return () => ctl.abort()
-  }, [list, lat, lon])
+  const pick = (shot: Shot) => {
+    const shown = ids.indexOf(shot.id)
+    if (shown >= 0) return setActive(shown)
+    const to = empty >= 0 ? empty : active
+    setIds(ids.map((id, i) => (i === to ? shot.id : id)))
+    setActive(to)
+    settle(shot, !several)
+  }
+  const compare = () => {
+    if (empty >= 0) return setActive(empty)
+    setIds([...ids, undefined])
+    setActive(ids.length)
+    listRef.current?.scrollTo({ top: 0 })
+  }
+  const remove = (i: number) => {
+    setIds(ids.filter((_, k) => k !== i))
+    setActive((a) => Math.max(0, a > i || a === ids.length - 1 ? a - 1 : a))
+  }
 
   useBackLayer('aerial', true, () => onCloseRef.current())
 
@@ -194,48 +154,25 @@ function Viewer({ place, mobile, onClose }: AerialProps) {
   }, [bound])
 
   const zoomBy = (dz: number) => () => setView((v) => zoomAt(v, dz, 0, 0, bound))
-  const titleOf = (id: string) => {
-    if (id === IGN_HR.id) return m.hr
-    if (id === IGN_PCRS.id) return m.pcrs
-    const r = list?.find((x) => x.layer.id === id)
-    return r ? m.day(r.published) : id.replace('-', '–')
-  }
-  const takenLine = (r: Release) => (taken[r.num] === undefined ? '…' : taken[r.num] ? m.taken(m.day(taken[r.num]!)) : m.takenUnknown)
-
-  /** A photo in the list: itself, small, its name, and the view it is in. */
-  const item = (l: TileLayer, sub?: string, small?: boolean) => {
-    const at = ids.indexOf(l.id)
-    return (
-      <button key={l.id} type="button" className={small ? s.year : s.row} aria-pressed={at >= 0} data-on={at === on ? '' : undefined} onClick={() => pick(l.id)}>
-        <span className={s.thumb}>
-          {here[l.id] === 'photo' || l.id.startsWith('wb') ? <img src={tileAt(l, place, PLACE_ZOOM)} crossOrigin="anonymous" alt="" loading="lazy" draggable={false} /> : null}
-          {at >= 0 && panes.length > 1 ? <span className={s.badge}>{at + 1}</span> : null}
-        </span>
-        <span className={s.rowText}>
-          <span className={s.rowTitle}>{titleOf(l.id)}</span>
-          {sub ? <span className={s.rowSub}>{sub}</span> : null}
-        </span>
-      </button>
-    )
-  }
-  const kept = (all: readonly TileLayer[]) => all.filter((l) => here[l.id] && here[l.id] !== 'none').reverse()
-  const periods = kept(IGN_PERIODS)
-  const years = kept(IGN_YEARS)
-  const asking = IGN_LAYERS.some((l) => !here[l.id])
-  const none = [IGN_PCRS, ...IGN_PERIODS, ...IGN_YEARS].filter((l) => here[l.id] === 'none').map((l) => titleOf(l.id))
+  const titleOf = (x: Shot) => `${x.name} · ${x.when}`
+  const listed = shots.filter((x) => !source || x.source === source).reverse()
+  const sources = SOURCES.filter((k) => (k === 'ign' ? ign : k === 'esri' || shots.some((x) => x.source === k)))
+  const about = (k: Source) => source === k || !source
+  const on = (k: Source) => panes.some((p) => p.shot?.source === k)
   const credits = [
-    panes.some((p) => p.layer && !p.layer.id.startsWith('wb')) && '© IGN – Géoplateforme',
-    panes.some((p) => p.layer?.id.startsWith('wb')) && 'Esri World Imagery Wayback · Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    on('ign') && '© IGN – Géoplateforme',
+    on('esri') && 'Esri World Imagery Wayback · Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    on('sat') && 'Copernicus Sentinel, USGS/NASA Landsat, NASA GIBS, EUMETSAT',
   ].filter(Boolean)
 
   return (
-    <div ref={rootRef} className={cx(s.overlay, mobile && s.mobile)} role="dialog" aria-modal="true" aria-label={m.dialog(place.label)} tabIndex={-1}>
+    <div ref={rootRef} className={cx(s.overlay, mobile && s.mobile)} role="dialog" aria-modal="true" aria-label={m.dialog(label)} tabIndex={-1}>
       <header className={s.bar}>
         <span className={s.barLabel}>
           {`${m.title} `}
           <span className={s.dim}>/ </span>
           <span className={s.place}>
-            <bdi>{place.label}</bdi>
+            <bdi>{label}</bdi>
           </span>
         </span>
         <button type="button" className={s.close} onClick={onClose} aria-label={m.close} aria-keyshortcuts="Escape">
@@ -245,7 +182,7 @@ function Viewer({ place, mobile, onClose }: AerialProps) {
         </button>
       </header>
       <div className={s.body}>
-        <div className={s.stage}>
+        <div ref={stageRef} className={s.stage}>
           <div
             className={s.panes}
             data-panes={panes.length}
@@ -257,33 +194,23 @@ function Viewer({ place, mobile, onClose }: AerialProps) {
               e.currentTarget.style.setProperty('--py', `${e.clientY - box.top - box.height / 2}px`)
             }}
           >
-            {panes.map(({ i, layer }) => {
-              const r = list?.find((x) => x.layer === layer)
-              return (
-                <Pane
-                  key={i}
-                  n={panes.length > 1 ? i + 1 : undefined}
-                  active={i === on}
-                  onActive={() => {
-                    setActive(i)
-                    if (layer && ign) setSource(r ? 'wayback' : 'ign')
-                  }}
-                  layer={layer}
-                  bound={bound}
-                  title={layer ? (r ? `Esri ${titleOf(layer.id)}` : `IGN ${titleOf(layer.id)}`) : ''}
-                  sub={r ? takenLine(r) : undefined}
-                  place={place}
-                  view={view}
-                  onView={move}
-                />
-              )
-            })}
+            {panes.map(({ i, shot }) => (
+              <Pane
+                key={i}
+                n={several ? i + 1 : undefined}
+                active={i === active}
+                onActive={() => setActive(i)}
+                onRemove={several ? () => remove(i) : undefined}
+                layer={shot?.layer}
+                bound={bound}
+                title={shot ? titleOf(shot) : ''}
+                sub={shot?.sub}
+                place={place}
+                view={view}
+                onView={move}
+              />
+            ))}
           </div>
-          {!panes.length ? (
-            <p className={s.message} role="status">
-              {releases === 'failed' ? m.listFailed : m.noReleases}
-            </p>
-          ) : null}
           <div className={s.zoom}>
             <button type="button" onClick={zoomBy(1)} aria-label={m.zoomIn}>
               +
@@ -298,55 +225,58 @@ function Viewer({ place, mobile, onClose }: AerialProps) {
           </span>
         </div>
         <aside className={s.side}>
-          <div className={s.views} role="group" aria-label={m.views}>
-            <span className={s.viewsLabel}>{m.views}</span>
-            {COUNTS.map((n) => (
-              <button key={n} type="button" className={s.tab} aria-pressed={n === count} aria-label={m.nViews(n)} onClick={() => showViews(n)}>
-                {n}
+          {empty >= 0 ? (
+            <p className={cx(s.hint, s.ask)} role="status">
+              {m.pickOne}
+            </p>
+          ) : panes.length < MAX_PANES ? (
+            <Button variant="primary" className={s.compare} onClick={compare}>
+              {m.compare}
+            </Button>
+          ) : null}
+          {several && empty < 0 ? <p className={s.hint}>{m.goesTo(active + 1)}</p> : null}
+          <div className={s.tabs} role="group" aria-label={m.sources}>
+            {[undefined, ...sources].map((k) => (
+              <button key={k ?? 'all'} type="button" className={s.tab} aria-pressed={k === source} onClick={() => setSource(k)}>
+                {k ? m.short[k] : m.every}
               </button>
             ))}
           </div>
-          {panes.length > 1 ? <p className={s.hint}>{m.goesTo(on + 1)}</p> : null}
-          {ign ? (
-            <div className={s.tabs} role="group" aria-label={m.sources}>
-              {(['ign', 'wayback'] as const).map((k) => (
-                <button key={k} type="button" className={s.tab} aria-pressed={k === source} onClick={() => setSource(k)}>
-                  {k === 'ign' ? 'IGN' : 'Esri Wayback'}
+          <div ref={listRef} className={s.list}>
+            {listed.map((x) => {
+              const at = ids.indexOf(x.id)
+              return (
+                <button key={x.id} type="button" className={s.row} aria-pressed={at >= 0} data-on={at >= 0 && at === active ? '' : undefined} onClick={() => pick(x)}>
+                  <span className={s.thumb}>
+                    <ShotThumb shot={x} />
+                    {at >= 0 && several ? <span className={s.badge}>{at + 1}</span> : null}
+                  </span>
+                  <span className={s.rowText}>
+                    <span className={s.rowTitle}>{x.when}</span>
+                    <span className={s.rowSub}>{x.name}</span>
+                    {x.sub ? <span className={s.rowSub}>{x.sub}</span> : null}
+                  </span>
                 </button>
-              ))}
-            </div>
-          ) : null}
-          <div className={s.list}>
-            {source === 'ign' ? (
-              <>
-                {here[IGN_HR.id] === 'none' ? null : item(IGN_HR, m.hrSub)}
-                {here[IGN_PCRS.id] && here[IGN_PCRS.id] !== 'none' ? item(IGN_PCRS, m.pcrsSub) : null}
-                {periods.length ? <h3 className={s.group}>{m.historic}</h3> : null}
-                {periods.map((l) => item(l))}
-                {years.length ? <h3 className={s.group}>{m.byYear}</h3> : null}
-                <div className={s.years}>{years.map((l) => item(l, undefined, true))}</div>
-                {asking ? (
-                  <p className={s.listNote} role="status">
-                    {m.asking}
-                  </p>
-                ) : none.length ? (
-                  <p className={s.listNote}>{m.noneHere(none.join(', '))}</p>
-                ) : null}
-              </>
-            ) : list?.length ? (
-              list.map((r) => item(r.layer, takenLine(r)))
-            ) : (
+              )
+            })}
+            {about('esri') && esri !== 'listed' ? (
               <div className={s.listNote} role="status">
-                <p>{list ? m.noReleases : releases === 'failed' ? m.listFailed : m.listing}</p>
-                {releases === 'failed' ? (
-                  <Button size="sm" onClick={() => setAttempt((a) => a + 1)}>
+                <p>{esri === 'failed' ? m.listFailed : m.listing}</p>
+                {esri === 'failed' ? (
+                  <Button size="sm" onClick={retry}>
                     {m.retry}
                   </Button>
                 ) : null}
               </div>
-            )}
+            ) : null}
+            {source === 'ign' && asking ? (
+              <p className={s.listNote} role="status">
+                {m.asking}
+              </p>
+            ) : source === 'ign' && none.length ? (
+              <p className={s.listNote}>{m.noneHere(none.map((l) => (l === IGN_HR ? m.hr : l === IGN_PCRS ? m.pcrs : l.id.replace('-', '–'))).join(', '))}</p>
+            ) : null}
           </div>
-          <p className={s.note}>{source === 'ign' ? m.noteIgn : m.noteWayback}</p>
         </aside>
       </div>
     </div>

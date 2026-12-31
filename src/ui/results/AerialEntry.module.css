@@ -1,0 +1,57 @@
+/* The strip of images along time and its switch (AerialEntry.tsx): the same frame as the week's (Timeline.module.css). */
+.strip {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: var(--ink-1);
+  border: 1px solid var(--line-strong);
+}
+.head {
+  flex: none;
+  height: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.track {
+  flex: 1;
+  min-height: 0;
+}
+.compact {
+  background: transparent;
+}
+.tabs {
+  display: flex;
+  height: 100%;
+}
+.tab {
+  position: relative;
+  height: 100%;
+  padding: 0 14px;
+  border-inline-end: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--bone-3);
+}
+.tab[aria-pressed='true'] {
+  background: var(--ink-3);
+  color: var(--bone);
+}
+.tab:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--bone);
+  }
+}
+.compact .head {
+  height: 40px;
+}
+.compact .week {
+  padding: 16px 8px 8px;
+}

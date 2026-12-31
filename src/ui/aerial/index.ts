@@ -1,2 +1,4 @@
-/** The aerial photos' chunk: the map, its layers' tiles and Esri's release list. Loaded when they are opened. */
+/** The place's images, all sources together: their list, the strip along time and the viewer. Loaded with the results. */
 export { Aerial, type AerialProps } from './Aerial'
+export { AllImages, Strip } from './Images'
+export { ArchiveLoader } from './shots'

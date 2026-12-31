@@ -25,7 +25,8 @@ countries and landmarks that ships with the site, so most searches, and any spot
 browser. A search the list can't answer goes to [Open-Meteo](https://open-meteo.com/en/docs/geocoding-api), and to
 [Photon](https://photon.komoot.io) if Open-Meteo has nothing; a spot far from any town goes to Photon, and to
 [Nominatim](https://nominatim.openstreetmap.org) if Photon is slow.
-If you open the aerial photos, IGN (in France) or Esri sees the ground you look at.
+Esri, and IGN in France, see the place with every search, because its results list their photos of it, and then the
+ground you look at in the viewer.
 Planetary Computer and NASA GIBS see the point and the area around it, to send the photos. While suggestions are
 showing, Planetary Computer is also asked for the first place on the list (or the one you highlight), so that its photo
 is ready sooner: it can see a place you typed but did not open. A browser set to save data skips this.

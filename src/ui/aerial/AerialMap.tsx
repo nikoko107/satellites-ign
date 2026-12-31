@@ -1,6 +1,6 @@
 /**
- * One zoomable picture of the aerial photos: one tile layer, a drag to move, the wheel or two fingers to zoom, and
- * the place's reticle, which stays on the ground.
+ * One zoomable map of one image: a tile layer, or a satellite photo laid where it was taken; a drag to move, the wheel
+ * or two fingers to zoom, and the place's reticle, which stays on the ground.
  *
  * Why it is written here and not a map library: it shows one layer of square pictures and nothing else, and the whole
  * of it is smaller than any library's first import. The arithmetic is src/imagery/aerial.ts, tested there.
@@ -11,10 +11,11 @@
  * screen can say it in words.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type SyntheticEvent } from 'react'
-import { mercator, tilesFor, zoomAt, clampView, type MapView, type TileLayer } from '@/imagery/aerial'
+import { mercator, pictureBox, tilesFor, zoomAt, clampView, type MapView, type Picture, type TileLayer } from '@/imagery/aerial'
 import type { LatLon } from '@/types'
 import { Reticle } from '@/ui/results/Reticle'
 import { cx } from '@/ui/system'
+import { usePhotoSrc } from './Images'
 import { holdsPhoto } from './probe'
 import s from './Aerial.module.css'
 
@@ -22,6 +23,8 @@ export type TileState = 'loading' | 'photo' | 'blank' | 'failed'
 
 /** The wait before a failed tile is asked for once more, ms */
 const AGAIN_MS = 800
+/** A satellite photo wider than this on screen, in the screen's own pixels, asks for its sharper copy */
+const SHARPER_PX = 1100
 /** The same tile under another address: a bad answer can sit in the browser's cache, and would only be read again. */
 const again = (url: string) => `${url}${url.includes('?') ? '&' : '?'}again=1`
 
@@ -57,16 +60,20 @@ export function AerialMap({ layer, bound, place, view, onView, onCentre, label }
   }, [layer])
 
   const { w, h } = size
-  const sharp = useMemo(() => (w ? tilesFor(layer, view, w, h) : []), [layer, view, w, h])
-  const under = useMemo(() => (w ? tilesFor(layer, view, w, h, 3) : []), [layer, view, w, h])
+  const sharp = useMemo(() => (w && !layer.picture ? tilesFor(layer, view, w, h) : []), [layer, view, w, h])
+  const under = useMemo(() => (w && !layer.picture ? tilesFor(layer, view, w, h, 3) : []), [layer, view, w, h])
 
   // The zooms just above and below, what is already here of them: the last zoom's photo stays until the next one's comes.
-  const beside = useMemo(() => (w ? [1, -1].flatMap((d) => tilesFor(layer, view, w, h, d)) : []), [layer, view, w, h])
+  const beside = useMemo(() => (w && !layer.picture ? [1, -1].flatMap((d) => tilesFor(layer, view, w, h, d)) : []), [layer, view, w, h])
   const tiles = [...new Map([...under, ...beside.filter((t) => states[t.url] === 'photo'), ...sharp].map((t) => [t.url, t])).values()]
 
   const centre = sharp.find((t) => t.centre)
   const state = (centre && states[centre.url]) ?? 'loading'
-  useEffect(() => onCentre(state), [state, onCentre])
+  // A satellite photo says it for itself (Photo).
+  const tiled = !layer.picture
+  useEffect(() => {
+    if (tiled) onCentre(state)
+  }, [tiled, state, onCentre])
 
   // The wheel is not React's: its listener is passive, and the page would zoom or scroll with the map.
   useEffect(() => {
@@ -142,9 +149,35 @@ export function AerialMap({ layer, bound, place, view, onView, onCentre, label }
           onError={failed(t.url)}
         />
       ))}
+      {layer.picture && w ? <Photo key={layer.id} picture={layer.picture} view={view} w={w} h={h} onState={onCentre} /> : null}
       <span className={s.reticle} style={{ transform: `translate(${(at.x - view.x) * scale + w / 2}px, ${(at.y - view.y) * scale + h / 2}px)` }}>
         <Reticle size={56} />
       </span>
     </div>
   )
+}
+
+/** A satellite photo at its place on the map, north up, and with more pixels once it is shown larger than it is. */
+function Photo({ picture, view, w, h, onState }: { picture: Picture; view: MapView; w: number; h: number; onState: (state: TileState) => void }) {
+  const { side, x, y } = pictureBox(picture, view, w, h)
+  const first = usePhotoSrc(picture.load)
+  const src = picture.src ?? first.src
+  const [close, setClose] = useState(false)
+  const wants = !!src && side * devicePixelRatio > SHARPER_PX
+  useEffect(() => {
+    if (wants) setClose(true)
+  }, [wants])
+  const sharp = usePhotoSrc(close ? picture.sharper : undefined)
+  const covers = Math.max(Math.abs(x - w / 2), Math.abs(y - h / 2)) < side / 2
+  const state: TileState = first.failed ? 'failed' : !src ? 'loading' : covers ? 'photo' : 'blank'
+  useEffect(() => onState(state), [state, onState])
+  return src ? (
+    <img
+      className={cx(s.tile, s.tileOn)}
+      style={{ transform: `translate(${x - side / 2}px, ${y - side / 2}px) rotate(${-picture.north}deg)`, width: side, height: side }}
+      src={sharp.src ?? src}
+      alt=""
+      draggable={false}
+    />
+  ) : null
 }

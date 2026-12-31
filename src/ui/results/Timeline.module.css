@@ -33,6 +33,13 @@
   white-space: nowrap;
   overflow: hidden;
 }
+.tabbed {
+  gap: 0;
+  padding-inline-start: 0;
+}
+.tabbed .title {
+  flex: 1;
+}
 .title {
   display: inline-flex;
   align-items: center;

@@ -26,6 +26,10 @@
 
 ## What it does
 
+- **Gathers every image of the place.** Satellite photos of the week and since the 1980s, IGN's aerial photos since 1950
+  (France) and Esri's archive since 2014, all in the results window and on one timeline.
+- **Compares them.** Press an image to see it alone, then *Compare* to set any other beside it, up to four, whatever took
+  them. Every view moves and zooms together.
 - **Finds the passes.** Your browser replays the week's orbits for about 500 imaging, weather, radar and crewed
   satellites and notes every time one could see your spot.
 - **Finds the images.** It searches the Sentinel-2, Landsat, and Sentinel-1 and NISAR radar archives and NASA's and EUMETSAT's
@@ -50,6 +54,21 @@
   <sub>On a phone, and the card a shared pass unfurls into.</sub>
 </p>
 
+## The images, and what their dates mean
+
+| Source | Where | Images | Date shown |
+|:--|:--|:--|:--|
+| **Satellites** | Everywhere | The week's Sentinel, Landsat, radar and weather images, and a clear look about every three years since the 1980s | The day it was taken |
+| **IGN** | France and its overseas parts | BD ORTHO at 20 cm, the PCRS at 5 cm where a local authority published it, the *Remonter le temps* mosaics by period since 1950, and the yearly ones from 2000 to 2024 | The period or the year. The newest BD ORTHO and the PCRS don't say theirs |
+| **Esri Wayback** | Everywhere | The releases whose photo of this place changed, since 2014 | The day it was taken when Esri says it, else the day it was published |
+
+Only images that exist at the place are listed: IGN photographs part of France each year. On the timeline they are in
+order, one after the other, not to scale; a second tab shows the 7 days of passes. Aerial photos are never counted
+among the week's satellite images.
+
+A satellite photo has 10 m pixels at best and an aerial one 20 cm, so setting them side by side zooms out until both can
+be read. [`src/ui/aerial/`](src/ui/aerial/), [`src/imagery/aerial.ts`](src/imagery/aerial.ts)
+
 ## What *watched* means
 
 Every pass gets one of four labels. Only the first comes with an image.
@@ -65,7 +84,7 @@ Geostationary weather satellites never pass; they watch all week, so their image
 app says *watched*, never *photographed*. The exact rules behind each label and number are in
 [`docs/ACCURACY.md`](docs/ACCURACY.md).
 
-**What it can't see.** Photos are 10 m a pixel at best, so no one can be made out in them. Commercial satellites
+**What it can't see.** Satellite photos are 10 m a pixel at best, so no one can be made out in them. Commercial satellites
 that see down to 30 cm don't publish where they pointed, and military ones mostly aren't in public catalogs. Public
 orbits drift by about a kilometre, so pass times can be off by a few seconds. Archives publish hours to days after
 capture, so the newest passes may not have an image yet.
@@ -82,7 +101,9 @@ capture, so the newest passes may not have an image yet.
 </p>
 
 TypeScript, React 19, three.js through React Three Fiber, zustand and Vite. The pass search and the photo toning run
-in Web Workers in your browser. The server side is a few small functions on a Cloudflare Worker, the Worker's
+in Web Workers in your browser, and the IGN and Esri tiles come straight from their services, with no key. This copy is
+hosted on GitHub Pages, which has no server side: it goes without the rendered share cards, the Meteosat frames and
+Landsat's 15 m band. Where it is deployed with one, the server side is a few small functions on a Cloudflare Worker, the Worker's
 hour-long cache of EUMETSAT's newest Meteosat frames, and an optional Supabase database.
 
 ### A pass search that can't miss
@@ -145,8 +166,8 @@ The full account, including which services see a place you look up, is in [`docs
 Node 22.12+, 24 or 26+.
 
 ```bash
-git clone https://github.com/dev-Armaan/satellites.git
-cd satellites
+git clone https://github.com/nikoko107/satellites-ign.git
+cd satellites-ign
 npm install
 npm run dev
 ```
@@ -175,7 +196,10 @@ npm run data:celestrak    # refresh the orbit catalog (CelesTrak asks for 2 h be
 
 ## Self-hosting
 
-A fork runs as is, with no backend: deploy it to Cloudflare Workers and turn on GitHub Actions so the orbit
+This copy is published by [`.github/workflows/pages.yml`](.github/workflows/pages.yml): on a fork, choose
+**Settings > Pages > Source: GitHub Actions**, and every push to `main` puts the site online.
+
+A fork also runs on Cloudflare Workers, with no backend: deploy it to Cloudflare Workers and turn on GitHub Actions so the orbit
 catalog refreshes. Supabase (shares, usage stats) is optional. Step by step:
 [`docs/SELF-HOSTING.md`](docs/SELF-HOSTING.md).
 
@@ -187,9 +211,10 @@ src/
   engine/       catalog, satellite profiles, SGP4, pass search and worker pool, matching,
                 weather, radar and geostationary legs, GPU elements, the report
   imagery/      STAC and GIBS search, crops, the pixels worker, cloud at your spot,
-                radar tone, time-lapse, place names
+                radar tone, time-lapse, place names, IGN and Esri tiles
   globe/        the three.js scene: Earth, atmosphere, clouds, satellites, swath, camera
-  ui/           design system, landing, results, share, time-lapse, About
+  ui/           design system, landing, results, all images and their comparison, share,
+                time-lapse, About
   app/          phase controller, boot screen, telemetry wiring
   seo/          the place pages, their list, the sitemap: what search engines read
   admin/        the /admin stats page
@@ -229,4 +254,5 @@ security issues privately, as [SECURITY.md](SECURITY.md) describes.
 Code under the [MIT License](LICENSE), © 2026 Armaan Gupta. Imagery, orbital data, textures and fonts keep their own
 terms. The Watched name and wordmark identify the official site, so please don't present a fork as it.
 
-Watched was made by Armaan Gupta ([@armaangupt0](https://x.com/armaangupt0) on X). Survol adds the IGN and Esri Wayback photos.
+Watched was made by Armaan Gupta ([@armaangupt0](https://x.com/armaangupt0) on X). Survol adds the IGN and Esri Wayback photos, the timeline
+of all images and their side-by-side comparison.
