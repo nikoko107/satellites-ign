@@ -16,6 +16,7 @@
  */
 
 /** Where place pages live: `/place` is the list of them, `/place/<slug>` a page. */
+import { BASE } from './base'
 export const PLACE_PREFIX = '/place'
 /** The id of a place page's `<script type="application/json">`. */
 export const PLACE_PAGE_ID = 'place-page'
@@ -115,7 +116,7 @@ export function isPagePlace(place: NamedSpot, page: PagePlace | undefined): page
  * The path a search or the landing is written onto: the one the visitor is on, except a place page's, which names
  * one place only.
  */
-export const homePath = (pathname: string) => (isPlacePath(pathname) ? '/' : pathname)
+export const homePath = (pathname: string) => (isPlacePath(pathname) ? BASE : pathname)
 
 /**
  * The query that names `place` (with `passId` open): `q=<lat>,<lon>&n=<label>[&p=<passId>]`. Coordinates are rounded
@@ -139,6 +140,6 @@ export function addressOf(place: NamedSpot, passId: string | undefined, page: Pa
 
 /** Whether a load of this address opens straight onto results: a `?q=` or `?s=` link, or a place page. */
 export function opensOnResults(pathname: string, search: string): boolean {
-  if (/[?&](q|s)=/.test(search)) return pathname === '/' || isPlacePath(pathname)
+  if (/[?&](q|s)=/.test(search)) return pathname === BASE || isPlacePath(pathname)
   return !!bootPlace(pathname)
 }

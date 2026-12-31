@@ -1,0 +1,47 @@
+name: GitHub Pages
+# The app alone, built for https://<owner>.github.io/<repository>/. Pages has no server, so what the Worker does is
+# missing there: Meteosat frames, Landsat's 15 m band, share cards. Needs Settings → Pages → Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  # The catalog bot's commits start no push run, so its refreshed orbits are published when it finishes.
+  workflow_run:
+    workflows: [Refresh orbit catalog]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -b && npx vite build --base "/${{ github.event.repository.name }}/"
+        env:
+          VITE_SITE_ORIGIN: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -9,6 +9,7 @@
  * split, so a request for a file that doesn't exist is rare (a typo) and its 404 is remembered. Each file is fetched
  * once per page and kept in memory (a small LRU), shared by every caller: an abort only stops that caller waiting.
  */
+import { BASE } from '@/lib/base'
 import { haversineKm } from '@/lib/geo'
 import { LOCALE_INFO, type Locale } from '../../api/_lib/i18n/locales'
 import type { Alternate } from './exonymSearch'
@@ -38,7 +39,7 @@ export interface LocalPlace {
   exact?: boolean
 }
 
-const BASE = `/places/${PLACES_VERSION}`
+const PLACES = `${BASE}places/${PLACES_VERSION}`
 const LANDMARKS = 'l.txt'
 const GROUPS = new Set(PLACE_GROUPS.match(/../g) ?? [])
 const SPLIT = new Set(PLACE_SPLIT.split(','))
@@ -119,7 +120,7 @@ const files = /* @__PURE__ */ new Lru<string, Promise<LocalPlace[] | null>>(48)
 function load(path: string, signal?: AbortSignal): Promise<LocalPlace[] | null> {
   let p = files.get(path)
   if (!p) {
-    p = fetch(`${BASE}/${path}`).then(async (res) => {
+    p = fetch(`${PLACES}/${path}`).then(async (res) => {
       if (res.status === 404) return null // no such file: remembered, not asked again
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`)
       const text = await res.text()

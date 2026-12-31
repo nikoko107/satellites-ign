@@ -17,6 +17,7 @@
  * counted in `skipped`; a row whose SGP4 initialisation still fails is flagged the first time it is used
  * (sgp4.ts, which holds the satellite.js side so this module stays light for the first bundle).
  */
+import { BASE } from '@/lib/base'
 import type { CatalogFile, CatalogRow, SatCategory, SatInfo, SatProfile } from '@/types'
 import { displayNameFor, PROFILES, resolveProfile } from './profiles'
 
@@ -461,7 +462,7 @@ let namesLoad: Promise<number> | undefined
  * catalog still names nearly everything. Resolves with how many names were filled in (0 for a v1 catalog).
  * Never rejects.
  */
-export function loadCatalogNames(url = '/data/catalog-names.json'): Promise<number> {
+export function loadCatalogNames(url = `${BASE}data/catalog-names.json`): Promise<number> {
   const st = store
   if (!st || !st.missingNames()) return Promise.resolve(0)
   namesLoad ??= (async () => {
@@ -615,7 +616,7 @@ async function loadWithRetries(url: string): Promise<LoadedCatalog> {
  * `signal` only stops this caller's wait (rejecting with AbortError): the shared download carries on
  * for everyone else (the globe, the HUD, the next report), so one cancelled report can't break them.
  */
-export function loadCatalog(url = '/data/catalog.json', signal?: AbortSignal): Promise<LoadedCatalog> {
+export function loadCatalog(url = `${BASE}data/catalog.json`, signal?: AbortSignal): Promise<LoadedCatalog> {
   if (!pending) {
     const p = loadWithRetries(url)
     pending = p

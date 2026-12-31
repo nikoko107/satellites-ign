@@ -36,6 +36,7 @@
  * strip, and only then is the finished texture swapped in (a batch's maps all in the same frame). The texture it
  * replaces is disposed a few frames later. Colour maps are sRGB; the cloud and data maps are data (no conversion).
  */
+import { BASE } from '@/lib/base'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -68,8 +69,7 @@ export type TextureStatus =
   | { state: 'ready'; textures: EarthTextures }
   | { state: 'error'; error: Error }
 
-const BASE = '/textures/'
-export const textureUrl = (map: EarthMap, res: TextureLevel) => `${BASE}earth-${map}-${res}.webp`
+export const textureUrl = (map: EarthMap, res: TextureLevel) => `${BASE}textures/earth-${map}-${res}.webp`
 const SIZE: Record<TextureLevel, [number, number]> = { '1k': [1024, 512], '2k': [2048, 1024], '4k': [4096, 2048], '8k': [8192, 4096] }
 /** Rows per uploaded strip: 2 MB per 2k strip on desktops; half that on phones (≤ 8 ms of upload work per frame). */
 export const STRIP_ROWS = 256

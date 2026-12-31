@@ -35,6 +35,7 @@
  * name), and the links carry it (`l=`, not for English) so the unfurl matches the post. The models are keyed by the
  * language, so switching it while the sheet is open rebuilds everything in the new one.
  */
+import { siteUrl } from '@/lib/base'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import enShare from '@/i18n/en/share'
 import { currentLocale, msgs, useLocale, useMsgs } from '@/i18n/runtime'
@@ -146,7 +147,7 @@ interface ShareModel {
   fallbackUrl: string
 }
 
-const origin = () => (typeof location !== 'undefined' ? location.origin : '')
+const origin = () => siteUrl()
 
 /**
  * A pass's share model, in the app's language (`locale` is the active one: the messages come from it, read now).

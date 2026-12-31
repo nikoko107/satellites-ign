@@ -31,6 +31,7 @@
  * Its words are the `timelapse` namespace (src/i18n/en/timelapse.ts), dates passed to it as numbers so each language
  * writes its own; only the archives' credits stay English (./credit.ts).
  */
+import { siteUrl } from '@/lib/base'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import enTimelapse from '@/i18n/en/timelapse'
@@ -599,7 +600,7 @@ function CopyLink({ place, version, ready }: { place: TimelapseProps['place']; v
     return () => clearTimeout(timer)
   }, [copied])
   const press = () => {
-    const url = timelapseLink(location.origin, place, version)
+    const url = timelapseLink(siteUrl(), place, version)
     track('timelapse_share', { action: 'link' })
     // A phone's own share sheet when it has one (called inside the press, as Safari requires); else the clipboard.
     const coarse = window.matchMedia?.('(pointer: coarse)').matches

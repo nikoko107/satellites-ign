@@ -214,3 +214,10 @@ To regenerate them:
 - `scripts/backend-fonts.py` needs `fonttools` and `node_modules`.
 
 Licenses and the attribution each asset needs are listed in [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` publishes the app alone at `https://<owner>.github.io/<repository>/` after every push to
+`main` and every catalog refresh. In **Settings → Pages**, set **Source** to **GitHub Actions**: publishing the branch
+itself serves the uncompiled sources, which stop at the loading screen. Pages runs no server code, so Meteosat frames,
+Landsat's 15 m band, share cards and the `/place` pages are missing there.
