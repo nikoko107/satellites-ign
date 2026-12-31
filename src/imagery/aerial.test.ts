@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampView, hasIgn, IGN_HISTORIC, IGN_HR, IGN_PCRS, isBlank, maxViewZoom, mercator, tilesFor, waybackLayer, zoomAt } from './aerial'
+import { clampView, hasIgn, IGN_HR, IGN_PCRS, IGN_PERIODS, IGN_YEARS, isBlank, maxViewZoom, mercator, tilesFor, waybackLayer, zoomAt } from './aerial'
 
 const PARIS = { lat: 48.8584, lon: 2.2945 }
 
@@ -7,8 +7,16 @@ describe('IGN tile URLs', () => {
   it('ask the WMTS for the layer, style, format and matrix set its capabilities name', () => {
     const hr = new URL(IGN_HR.url(17, 66371, 45091)).searchParams
     expect(Object.fromEntries(hr)).toMatchObject({ LAYER: 'HR.ORTHOIMAGERY.ORTHOPHOTOS', STYLE: 'normal', FORMAT: 'image/jpeg', TILEMATRIXSET: 'PM_6_19', TILEMATRIX: '17', TILEROW: '45091', TILECOL: '66371' })
-    const old = new URL(IGN_HISTORIC[0].url(5, 1, 2)).searchParams
+    const old = new URL(IGN_PERIODS[0].url(5, 1, 2)).searchParams
     expect(Object.fromEntries(old)).toMatchObject({ LAYER: 'ORTHOIMAGERY.ORTHOPHOTOS.1950-1965', STYLE: 'BDORTHOHISTORIQUE', FORMAT: 'image/png', TILEMATRIXSET: 'PM_0_18' })
+  })
+  it('name the BD ORTHO of a period or a year, each on its own matrix set', () => {
+    const q = (l: (typeof IGN_YEARS)[number]) => new URL(l.url(17, 1, 2)).searchParams
+    expect(IGN_PERIODS.map((l) => l.id)).toEqual(['1950-1965', '1965-1980', '1980-1995', '2000-2005', '2006-2010', '2011-2015', '2016-2020', '2021-2023'])
+    expect(Object.fromEntries(q(IGN_PERIODS[3]))).toMatchObject({ LAYER: 'ORTHOIMAGERY.ORTHOPHOTOS2000-2005', STYLE: 'normal', FORMAT: 'image/jpeg', TILEMATRIXSET: 'PM_6_18' })
+    const sets = Object.fromEntries(IGN_YEARS.map((l) => [l.id, [q(l).get('TILEMATRIXSET'), l.minZoom, l.maxZoom]]))
+    expect(Object.keys(sets)).toHaveLength(25)
+    expect(sets).toMatchObject({ 2000: ['PM_6_18', 6, 18], 2012: ['PM_6_18', 6, 18], 2013: ['PM_0_18', 0, 18], 2018: ['PM_0_18', 0, 18], 2019: ['PM_6_18', 6, 18], 2020: ['PM_6_19', 6, 19], 2024: ['PM_6_19', 6, 19] })
   })
   it('ask the WMS for the PCRS over exactly the ground of the tile', () => {
     const q = new URL(IGN_PCRS.url(1, 1, 0)).searchParams
@@ -47,7 +55,7 @@ describe('the map', () => {
     }
   })
   it('enlarges the last tiles past the layer’s own zoom', () => {
-    const [t] = tilesFor(IGN_HISTORIC[0], { ...view, z: 19 }, 10, 10)
+    const [t] = tilesFor(IGN_PERIODS[0], { ...view, z: 19 }, 10, 10)
     expect(t.url).toContain('TILEMATRIX=18')
     expect(t.side).toBe(512)
   })
@@ -56,7 +64,7 @@ describe('the map', () => {
     expect(at(zoomAt(view, 1.3, 200, 0, IGN_HR))).toBeCloseTo(at(view), 12)
     expect(zoomAt(view, 9, 200, 0, IGN_HR).z).toBe(20)
     expect(maxViewZoom(IGN_PCRS)).toBe(22)
-    expect(clampView({ x: 1.25, y: 2, z: 30 }, IGN_HISTORIC[0])).toEqual({ x: 0.25, y: 1, z: 19 })
+    expect(clampView({ x: 1.25, y: 2, z: 30 }, IGN_PERIODS[0])).toEqual({ x: 0.25, y: 1, z: 19 })
   })
 })
 

@@ -22,8 +22,8 @@ const aerial: typeof en = {
   pcrs: 'PCRS',
   pcrsSub: 'Plan de corps de rue, 5\u00a0cm par pixel',
   historic: 'Remonter le temps',
-  historicSub: 'Photos historiques',
-  noteIgn: 'Le PCRS ne couvre que les territoires qui l’ont publié. Une photo historique peut dater de n’importe quelle année de sa période.',
+  byYear: 'Année par année',
+  noteIgn: 'Le PCRS ne couvre que les territoires qui l’ont publié. L’IGN ne photographie qu’une partie de la France chaque année\u202f: une année peut être vide ici.',
 
   day: (ms: number) => formatDate('fr', ms, 'UTC', { day: 'numeric', month: 'short', year: 'numeric' }),
   taken: (day: string) => `Photo prise le ${day}`,

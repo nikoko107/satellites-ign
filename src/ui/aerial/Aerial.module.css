@@ -39,6 +39,7 @@
 .tab,
 .rowTitle,
 .group,
+.year,
 .credit {
   font-family: var(--font-mono);
   font-stretch: 87.5%;
@@ -232,6 +233,22 @@
   background: var(--ink-2);
   color: var(--bone);
 }
+.years {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.year {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-2);
+}
+.year[aria-pressed='true'] {
+  border-color: var(--signal);
+  background: var(--ink-2);
+  color: var(--bone);
+}
 .rowTitle,
 .rowSub {
   display: block;
@@ -254,6 +271,7 @@
 @media (hover: hover) {
   .close:hover,
   .tab:hover,
+  .year:hover,
   .row:hover {
     color: var(--bone);
   }
@@ -264,6 +282,7 @@
 .close:focus-visible,
 .tab:focus-visible,
 .row:focus-visible,
+.year:focus-visible,
 .zoom button:focus-visible,
 .map:focus-visible {
   outline: 1px solid var(--signal);

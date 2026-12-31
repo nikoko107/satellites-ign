@@ -1,6 +1,6 @@
 /**
  * Aerial photos of the place, on a map: IGN's in France (BD ORTHO at 20 cm, the PCRS at 5 cm, and the mosaics of its
- * Remonter le temps since 1950), and everywhere the past releases of Esri's World Imagery (Wayback). A full-viewport
+ * Remonter le temps since 1950, by period and by year), and everywhere the past releases of Esri's World Imagery (Wayback). A full-viewport
  * ink layer over the results, a portal on <body>, like the time-lapse.
  *
  * Why it works the way it does:
@@ -17,7 +17,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom'
 import enAerial from '@/i18n/en/aerial'
 import { useMsgs } from '@/i18n/runtime'
-import { clampView, hasIgn, IGN_HISTORIC, IGN_HR, IGN_PCRS, mercator, zoomAt, type MapView, type TileLayer } from '@/imagery/aerial'
+import { clampView, hasIgn, IGN_HR, IGN_PCRS, IGN_PERIODS, IGN_YEARS, mercator, zoomAt, type MapView, type TileLayer } from '@/imagery/aerial'
 import { useBackLayer } from '@/lib/backStack'
 import type { Place } from '@/types'
 import { Button, Glyph, Kbd, cx } from '@/ui/system'
@@ -151,10 +151,10 @@ function Viewer({ place, mobile, onClose }: AerialProps) {
     return () => window.removeEventListener('keydown', onKey, true)
   }, [layer])
 
-  const row = (l: TileLayer, title: string, sub: string) => (
+  const row = (l: TileLayer, title: string, sub?: string) => (
     <button key={l.id} type="button" className={s.row} aria-pressed={ignLayer.id === l.id} onClick={() => setIgnLayer(l)}>
       <span className={s.rowTitle}>{title}</span>
-      <span className={s.rowSub}>{sub}</span>
+      {sub ? <span className={s.rowSub}>{sub}</span> : null}
     </button>
   )
   const zoomBy = (dz: number) => () => layer && setView((v) => zoomAt(v, dz, 0, 0, layer))
@@ -228,7 +228,15 @@ function Viewer({ place, mobile, onClose }: AerialProps) {
                 {row(IGN_HR, m.hr, m.hrSub)}
                 {row(IGN_PCRS, m.pcrs, m.pcrsSub)}
                 <h3 className={s.group}>{m.historic}</h3>
-                {[...IGN_HISTORIC].reverse().map((l) => row(l, l.id.replace('-', '–'), m.historicSub))}
+                {[...IGN_PERIODS].reverse().map((l) => row(l, l.id.replace('-', '–')))}
+                <h3 className={s.group}>{m.byYear}</h3>
+                <div className={s.years}>
+                  {[...IGN_YEARS].reverse().map((l) => (
+                    <button key={l.id} type="button" className={s.year} aria-pressed={ignLayer.id === l.id} onClick={() => setIgnLayer(l)}>
+                      {l.id}
+                    </button>
+                  ))}
+                </div>
               </>
             ) : (
               list?.map((r) => (

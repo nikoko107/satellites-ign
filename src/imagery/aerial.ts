@@ -6,7 +6,8 @@
  * belong to no pass: they are never captures in a report, and nothing here touches its counts.
  *
  * IGN's names, matrix sets and zooms are the ones its capabilities documents give (read 2026-12-31:
- * data.geopf.fr/annexes/ressources/wmts/ortho.xml and orthohisto.xml, …/wms-r/ortho.xml):
+ * data.geopf.fr/annexes/ressources/wmts/ortho.xml and orthohisto.xml, …/wms-r/ortho.xml), and for 2000 to 2024 the
+ * layer list of its own map (github.com/IGNF/cartes.gouv.fr-entree-carto, public/data/entreeCarto.json):
  *  - The PCRS's pre-cut tiles exist only on a Lambert-93 grid, so it is asked of the WMS instead, which projects it to
  *    web mercator like the others (EPSG:3857 is in the service's list, inherited by every layer). A WMS picture is
  *    rendered on demand, so its tiles are twice as wide, for a quarter of the requests.
@@ -62,8 +63,28 @@ const historic = (id: string, minZoom: number, matrixSet: string): TileLayer => 
 export const IGN_HR: TileLayer = { id: 'hr', minZoom: 6, maxZoom: 19, side: 256, url: wmts('HR.ORTHOIMAGERY.ORTHOPHOTOS', 'normal', 'image/jpeg', 'PM_6_19') }
 /** The street-level reference plan's photos, 5 cm a pixel, where a local authority has published them */
 export const IGN_PCRS: TileLayer = { id: 'pcrs', minZoom: 6, maxZoom: 20, side: 512, url: wms('PCRS.LAMB93', 512) }
-/** The mosaics IGN's Remonter le temps shows, oldest first */
-export const IGN_HISTORIC: readonly TileLayer[] = [historic('1950-1965', 0, 'PM_0_18'), historic('1965-1980', 3, 'PM_3_18'), historic('1980-1995', 3, 'PM_3_18')]
+
+/** A BD ORTHO of the past, a period's or a year's. The matrix set names its own zooms ("PM_6_18"). */
+const dated = (id: string, matrixSet: 'PM_0_18' | 'PM_6_18' | 'PM_6_19'): TileLayer => {
+  const [minZoom, maxZoom] = matrixSet.split('_').slice(1).map(Number)
+  return { id, minZoom, maxZoom, side: 256, url: wmts(`ORTHOIMAGERY.ORTHOPHOTOS${id}`, 'normal', 'image/jpeg', matrixSet) }
+}
+
+/** IGN's mosaics by period, oldest first */
+export const IGN_PERIODS: readonly TileLayer[] = [
+  historic('1950-1965', 0, 'PM_0_18'),
+  historic('1965-1980', 3, 'PM_3_18'),
+  historic('1980-1995', 3, 'PM_3_18'),
+  dated('2000-2005', 'PM_6_18'),
+  dated('2006-2010', 'PM_6_18'),
+  dated('2011-2015', 'PM_6_18'),
+  dated('2016-2020', 'PM_6_19'),
+  dated('2021-2023', 'PM_6_19'),
+]
+
+const yearSet = (y: number) => (y >= 2020 ? 'PM_6_19' : y >= 2013 && y <= 2018 ? 'PM_0_18' : 'PM_6_18')
+/** …and year by year, 2000 to 2024. IGN flies part of the départements each year, so none covers all of France. */
+export const IGN_YEARS: readonly TileLayer[] = Array.from({ length: 25 }, (_, i) => dated(String(2000 + i), yearSet(2000 + i)))
 
 /** A Wayback release, from the URL template its configuration gives. Zoom 19 is the last with photos nearly everywhere. */
 export const waybackLayer = (releaseNum: number, template: string): TileLayer => ({

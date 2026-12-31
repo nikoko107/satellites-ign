@@ -26,10 +26,10 @@ export default ns('aerial', {
   hrSub: 'BD ORTHO, 20 cm a pixel',
   pcrs: 'PCRS',
   pcrsSub: 'Street-level photos, 5 cm a pixel',
-  /** The heading over the periods ("1950–1965") */
+  /** The headings over the periods ("1950–1965") and over the years ("2024") */
   historic: 'Remonter le temps',
-  historicSub: 'Historical photos',
-  noteIgn: 'The PCRS covers only the areas whose authority has published it. A historical photo can date from any year of its period.',
+  byYear: 'Year by year',
+  noteIgn: 'The PCRS covers only the areas whose authority has published it. IGN photographs part of France each year, so a year may have nothing here.',
 
   day: (ms: number) => formatDate('en', ms, 'UTC', { day: 'numeric', month: 'short', year: 'numeric' }),
   taken: (day: string) => `Photo taken ${day}`,
