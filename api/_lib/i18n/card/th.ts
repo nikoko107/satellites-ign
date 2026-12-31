@@ -217,20 +217,20 @@ const th: CardMessages = {
 
   // The landing hero, line for line (§3.1): «คุณ» touches its verb, as Thai writes a verb and its object, and no full
   // stop closes it.
-  hero: [['มีบางสิ่ง'], ['เฝ้ามอง', accent('คุณ')], ['สัปดาห์นี้']] as Rich[],
+  hero: [['สถานที่ของ', accent('คุณ')], ['มองจากฟ้า'], ['และอวกาศ']] as Rich[],
   // «เลือก» covers every way in (typing, a chip, a pin), as the sub line has it (§3.2).
   enterAnyPlace: 'เลือกสถานที่ใดก็ได้บนโลก',
   // Thai has no settled name for it: it keeps its Latin letters (§4.4).
   defaultPlace: 'Palm Jumeirah',
   // «ภาพถ่าย»: a Sentinel-2 optical picture (§0). The alt quotes the card's own two lines.
   defaultAlt:
-    'ภาพถ่ายจริงจากดาวเทียม Sentinel-2 ของ Palm Jumeirah ในดูไบ ข้างข้อความ: มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้ เลือกสถานที่ใดก็ได้บนโลก',
+    'ภาพถ่ายจริงจากดาวเทียม Sentinel-2 ของ Palm Jumeirah ในดูไบ ข้างข้อความ: สถานที่ของคุณ มองจากฟ้า และอวกาศ เลือกสถานที่ใดก็ได้บนโลก',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
     // The hero in one line (§3.1).
-    title: 'มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้',
+    title: 'สถานที่ของคุณ มองจากฟ้า และอวกาศ',
     // The landing's sub line, word for word (§3.2).
     description:
       'เลือกสถานที่ใดก็ได้บนโลก แล้วดูดาวเทียมทุกดวงที่โคจรผ่านเหนือที่นั่นใน 7\u00a0วันที่ผ่านมา พร้อมภาพจริงที่ดาวเทียมถ่ายไว้',

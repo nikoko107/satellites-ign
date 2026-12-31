@@ -47,7 +47,7 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Iets keek'], ['deze week'], ['naar ', accent('jou'), '.']] as Rich[],
+  hero: [['Jouw ', accent('plek'), ','], ['vanuit de lucht'], ['en de ruimte.']] as Rich[],
   sub: (days: number): Rich => [
     `Kies een plek op aarde. Je ziet welke satellieten er de afgelopen ${span(days)} overheen vlogen, en de echte beelden die ze maakten.`,
   ],

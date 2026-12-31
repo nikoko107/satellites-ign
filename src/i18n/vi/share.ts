@@ -74,7 +74,7 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} đã bay qua ${place} ở độ cao ${km(altitudeKm)} ${when(w)}.`,
   },
   /** *cũng có*: "too" on the event (you as well as the place), never on "something" */
-  hookWatched: 'Tuần này, cũng có thứ gì đó quan sát bạn.',
+  hookWatched: 'Nơi của bạn, từ bầu trời và vũ trụ.',
   hookPassed: 'Tuần này, thứ gì đã bay qua trên đầu bạn?',
   credit: (handle: string) => `via ${handle}`,
 

@@ -11,7 +11,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Survol · ثمّة شيء رصدك أنت هذا الأسبوع',
+  documentTitle: 'Survol · مكانك، كما يُرى من السماء ومن الفضاء',
 
   notice: {
     label: 'عطل',

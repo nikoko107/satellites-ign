@@ -182,15 +182,15 @@ const es: CardMessages = {
   invite: 'Mira qué te observó',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
-  hero: [['Algo'], ['te observó ', accent('a ti')], ['esta semana.']] as Rich[],
+  hero: [['Tu ', accent('lugar'), ','], ['desde el cielo'], ['y el espacio.']] as Rich[],
   enterAnyPlace: 'Busca cualquier lugar',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Una foto real del satélite Sentinel-2 de Palm Jumeirah, Dubái, junto a la frase: Algo te observó esta semana. Busca cualquier lugar de la Tierra.',
+    'Una foto real del satélite Sentinel-2 de Palm Jumeirah, Dubái, junto a la frase: Tu lugar, desde el cielo y el espacio. Busca cualquier lugar de la Tierra.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
   page: {
-    title: 'Algo te observó esta semana.',
+    title: 'Tu lugar, desde el cielo y el espacio.',
     description:
       'Busca cualquier lugar de la Tierra. Mira todos los satélites que lo sobrevolaron en los últimos 7 días y las imágenes reales que tomaron.',
     placeTitle: (place: string) => `Qué satélites observaron ${place} esta semana`,

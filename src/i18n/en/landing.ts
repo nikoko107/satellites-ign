@@ -38,12 +38,12 @@ export default ns('landing', {
     return `${start} → ${end} UTC`
   },
   /**
-   * The headline, one sentence set as display lines (each wipes in on its own, 60 ms apart): "Something / watched you /
-   * this week." Split it into 2–4 short lines that read naturally in your language; the accent (the serif, in signal
-   * orange) goes on the word that means "you", and nothing else. Keep the full stop. The share post ends with the same
-   * sentence ("…this week too."), so keep them in step.
+   * The headline, one sentence set as display lines (each wipes in on its own, 60 ms apart): "Your place, / seen from
+   * sky / and space." Split it into 2–4 short lines that read naturally in your language; the accent (the serif, in
+   * signal orange) goes on one word of "your place", and nothing else. Keep the full stop. The tab title, the share
+   * post's invitation and the shared link's bar say the same sentence, so keep them in step.
    */
-  hero: [['Something'], ['watched ', accent('you')], ['this week.']] as Rich[],
+  hero: [['Your ', accent('place'), ','], ['seen from sky'], ['and space.']] as Rich[],
   /**
    * Under the headline, 2–3 lines. `days` is the window (7); keep the number and its unit together (no-break space).
    * Plain text in pieces (English keeps the page's text nodes as they were); a translation can return one piece.

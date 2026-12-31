@@ -43,7 +43,7 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Algo'], ['te\u00a0observó ', accent('a\u00a0ti')], ['esta semana.']] as Rich[],
+  hero: [['Tu ', accent('lugar'), ','], ['desde el cielo'], ['y el espacio.']] as Rich[],
   sub: (days: number): Rich => [
     `Busca cualquier lugar de la Tierra. Mira todos los satélites que lo sobrevolaron en ${lastWindow(days)} y las imágenes reales que tomaron.`,
   ],

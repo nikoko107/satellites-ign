@@ -68,7 +68,7 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) =>
       `${withName(lead(sat, `${when(w)} 從`), place, `上空 ${km(altitudeKm)} 處經過。`)}`,
   },
-  hookWatched: '這星期，也有東西注視過你。',
+  hookWatched: '從天空和太空看你的地方。',
   hookPassed: '這星期，有什麼從你頭上飛過？',
   /** "via" reads on X in both regions; the handle is never translated */
   credit: (handle: string) => `via ${handle}`,

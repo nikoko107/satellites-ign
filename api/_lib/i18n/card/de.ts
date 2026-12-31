@@ -185,16 +185,16 @@ const de: CardMessages = {
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // 464 / 377 / 359 of the 466 px column (de.md §3.1): never lengthen the first line.
-  hero: [['Etwas hat ', accent('dich')], ['diese Woche'], ['beobachtet.']] as Rich[],
+  hero: [['Dein ', accent('Ort'), ','], ['aus der Luft'], ['und aus dem All.']] as Rich[],
   enterAnyPlace: 'Suche dir einen Ort aus',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Ein echtes Satellitenfoto von Sentinel-2 zeigt Palm Jumeirah in Dubai, daneben die Zeile: Etwas hat dich diese Woche beobachtet. Suche dir einen Ort aus.',
+    'Ein echtes Satellitenfoto von Sentinel-2 zeigt Palm Jumeirah in Dubai, daneben die Zeile: Dein Ort, aus der Luft und aus dem All. Suche dir einen Ort aus.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Etwas hat dich diese Woche beobachtet.',
+    title: 'Dein Ort, aus der Luft und aus dem All.',
     // The landing's sub line, verbatim (de.md §3.2).
     description:
       'Gib einen beliebigen Ort auf der Erde ein. Du siehst alle Satelliten, die ihn in den letzten 7\u00a0Tagen überflogen haben, und ihre echten Bilder.',

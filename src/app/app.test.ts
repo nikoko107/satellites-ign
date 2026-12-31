@@ -180,7 +180,7 @@ describe('headFor: the tab title and the canonical link', () => {
   const paris = { label: 'Paris', lat: 48.8566, lon: 2.3522 }
   const tokyo = { label: 'Tokyo', lat: 35.6812, lon: 139.7671 }
   const EN = { home: 'Survol · See every satellite that passed over you this week', english: true }
-  const DE = { home: 'Survol · Etwas hat dich diese Woche beobachtet', english: false }
+  const DE = { home: 'Survol · Dein Ort, aus der Luft und aus dem All', english: false }
   const HOME = { title: EN.home, canonical: '/' }
 
   it('names the place from the moment its search starts', () => {

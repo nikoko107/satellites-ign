@@ -199,16 +199,16 @@ const tr: CardMessages = {
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Unmarked order (time, subject, object, verb): the accent `seni` sits in the focus slot before the verb (§3.1).
-  hero: [['Bu hafta'], ['bir şey'], [accent('seni'), ' izledi.']] as Rich[],
+  hero: [['Senin ', accent('yerin'), ','], ['gökten'], ['ve uzaydan.']] as Rich[],
   enterAnyPlace: 'Yeryüzünde bir yer seç',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Dubai’deki Palm Jumeirah’nın gerçek bir Sentinel-2 uydu fotoğrafı; yanında şu satır: Bu hafta bir şey seni izledi. Yeryüzünde bir yer seç.',
+    'Dubai’deki Palm Jumeirah’nın gerçek bir Sentinel-2 uydu fotoğrafı; yanında şu satır: Senin yerin, gökten ve uzaydan. Yeryüzünde bir yer seç.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Bu hafta bir şey seni izledi.',
+    title: 'Senin yerin, gökten ve uzaydan.',
     description:
       'Yeryüzünde herhangi bir yer seç. Son 7 günde üzerinden geçen bütün uyduları ve çektikleri gerçek görüntüleri gör.',
     placeTitle: (place: string) => `${place} bu hafta neler tarafından izlendi`,

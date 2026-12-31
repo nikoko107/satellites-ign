@@ -15,5 +15,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'Survol 불러오는 중',
   slow: '연결이 느려 아직 불러오는 중',
-  title: 'Survol · 무언가 당신을 지켜봤다',
+  title: 'Survol · 하늘과 우주에서 본 당신의 장소',
 } satisfies BootText

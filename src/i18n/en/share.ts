@@ -109,7 +109,7 @@ export default ns('share', {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} passed ${km(altitudeKm)} over ${place} on ${when(w)}.`,
   },
   /** The invitation after a satellite took a picture (or a week a satellite watched): its own paragraph, dropped first when the post runs long */
-  hookWatched: 'Something watched you this week too.',
+  hookWatched: 'Your place, seen from sky and space.',
   /** …after any other pass (or a week nothing watched) */
   hookPassed: 'What passed over you this week?',
   /** The post's last line, the creator's credit: `handle` is an X handle (never translated). Usually kept as is */

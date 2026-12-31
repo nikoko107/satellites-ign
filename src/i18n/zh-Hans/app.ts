@@ -5,12 +5,12 @@
  * Why it reads this way: a fault says what happened, then what still works, with no apology and no ！. 请 appears once,
  * in the catalog fault, because checking the connection is something the reader does outside the app; "Try again" is
  * the app's own button (重试), so it takes none. The tab title is the brand, then the hero's plain-text sentence
- * without its 。 (这一周，有东西注视过你). The stats log the ENGLISH fault sentences, never these.
+ * without its 。 (从天空和太空看你的地方). The stats log the ENGLISH fault sentences, never these.
  */
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Survol · 这一周，有东西注视过你',
+  documentTitle: 'Survol · 从天空和太空看你的地方',
 
   notice: {
     label: '故障',

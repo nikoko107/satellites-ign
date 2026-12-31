@@ -175,16 +175,16 @@ const card: CardMessages = {
    * The poster without its time (§3.1): 지난 일주일, would overflow the 466 px column at 88 px, and the card's stamp
    * already says 최근 7일. 당신 and 을 touch (no space at the boundary).
    */
-  hero: [['무언가'], [accent('당신'), '을'], ['지켜봤다.']] as Rich[],
+  hero: [['하늘과'], ['우주에서 본'], [accent('당신'), '의 장소.']] as Rich[],
   enterAnyPlace: '지구 어디든 입력',
   defaultPlace: '팜 주메이라',
   /** It quotes the card's hero: keep the two in step */
-  defaultAlt: 'Sentinel-2 위성이 실제로 찍은 두바이 팜 주메이라 사진. 옆에 ‘무언가 당신을 지켜봤다. 지구 어디든 입력’이라는 문구가 있다.',
+  defaultAlt: 'Sentinel-2 위성이 실제로 찍은 두바이 팜 주메이라 사진. 옆에 ‘하늘과 우주에서 본 당신의 장소. 지구 어디든 입력’이라는 문구가 있다.',
 
   // ── The share page ───────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: '지난 일주일, 무언가 당신을 지켜봤다.',
+    title: '지난 일주일, 하늘과 우주에서 본 당신의 장소.',
     /** The landing's sub line (§3.2): a conditional, never a command */
     description: '지구 어디든 입력하면, 최근 7일 동안 그 상공을 지나간 모든 위성과 실제로 찍힌 이미지가 보인다.',
     /** The news-headline question in -나, natural without a question mark (the English wants none) */

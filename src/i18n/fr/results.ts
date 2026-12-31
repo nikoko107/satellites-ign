@@ -220,7 +220,7 @@ const results: typeof en = {
   checkingArchives: 'Vérification des archives',
   invite: {
     // fr.md §3.5 `hookWatched`: *aussi* alone would read as "also this week".
-    text: 'Quelque chose vous observait, vous aussi, cette semaine.',
+    text: 'Votre lieu, vu du ciel et de l’espace.',
     checkPlace: 'Voir chez vous',
     dismiss: 'Fermer',
   },

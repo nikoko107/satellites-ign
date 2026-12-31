@@ -73,7 +73,7 @@ const share: typeof en = {
       `${sat} tuvo ${place} a su alcance ${when(w)}. Pudo haber apuntado aquí. Su operador no dice si lo hizo.`,
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} pasó a ${km(altitudeKm)} de altura sobre ${place} ${when(w)}.`,
   },
-  hookWatched: 'Algo te observó a ti también esta semana.',
+  hookWatched: 'Tu lugar, desde el cielo y el espacio.',
   hookPassed: '¿Qué te sobrevoló esta semana?',
   credit: (handle: string) => `vía ${handle}`,
 

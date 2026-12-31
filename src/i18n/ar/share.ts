@@ -100,7 +100,7 @@ const share: typeof en = {
       `${passed(sat)} على ارتفاع ${km(altitudeKm)} فوق ${place} ${when(w)}.`,
   },
   // «أيضًا» echoes the hero, «ثمّة شيء رصدك أنت»; the second hook is a question, never an imperative.
-  hookWatched: 'ثمّة شيء رصدك أنت أيضًا هذا الأسبوع.',
+  hookWatched: 'مكانك، كما يُرى من السماء ومن الفضاء.',
   hookPassed: 'ما الذي مرّ فوقك هذا الأسبوع؟',
   credit: (handle: string) => `عبر ${handle}`,
 

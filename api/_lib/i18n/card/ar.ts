@@ -205,16 +205,16 @@ const ar: CardMessages = {
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // "There is something / that watched *you* / this week." (ar.md §3.1): the accent is «أنت», never vocalised.
-  hero: [['ثمّة شيء'], ['رصدك ', accent('أنت')], ['هذا الأسبوع.']] as Rich[],
+  hero: [[accent('مكانك'), '،'], ['كما يُرى من السماء'], ['ومن الفضاء.']] as Rich[],
   enterAnyPlace: 'أي مكان على الأرض',
   defaultPlace: 'نخلة جميرا',
   defaultAlt:
-    `صورة حقيقية من القمر الصناعي${nb}Sentinel-2 لنخلة جميرا في دبي، بجانب العبارة: ثمّة شيء رصدك أنت هذا الأسبوع. أي مكان على الأرض.`,
+    `صورة حقيقية من القمر الصناعي${nb}Sentinel-2 لنخلة جميرا في دبي، بجانب العبارة: مكانك، كما يُرى من السماء ومن الفضاء. أي مكان على الأرض.`,
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'ثمّة شيء رصدك أنت هذا الأسبوع.',
+    title: 'مكانك، كما يُرى من السماء ومن الفضاء.',
     // The sub line (ar.md §3.2): «نريك» replaces the English imperatives with the product's "we".
     description: `أي مكان على الأرض، نريك كل قمر صناعي مرّ فوقه خلال آخر 7${nb}أيام، والصور الحقيقية التي التقطها.`,
     // «الذي» is the subject and comes first, so the place can only be the object.

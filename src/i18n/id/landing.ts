@@ -38,7 +38,7 @@ const landing: typeof en = {
           : String(a.getUTCDate())
     return `${start} → ${dmy(endMs)} UTC`
   },
-  hero: [['Sesuatu'], ['mengawasi ', accent('kamu')], ['minggu ini.']] as Rich[],
+  hero: [[accent('Tempatmu'), ','], ['dari langit'], ['dan antariksa.']] as Rich[],
   /** §3.2: *mana pun* two words, *Bumi* capitalised, *citra* (the pictures include radar and mosaics), *asli* for "actual" */
   sub: (days: number): Rich => [
     `Pilih tempat mana pun di Bumi. Lihat setiap satelit yang melintas di atasnya dalam ${f.int(days)} hari terakhir, beserta citra aslinya.`,

@@ -71,7 +71,7 @@ const share: typeof en = {
       `${sat}は${when(w)}、高度${km(altitudeKm)}で${place}の上空を通った。`,
   },
   /** The hero's words and order, with も for "too", so the post echoes the landing */
-  hookWatched: '今週、何かがあなたも見ていた。',
+  hookWatched: '空と宇宙から見たあなたの場所。',
   /** 頭上 is the idiom for "over you" (あなたの上 would step over the reader) */
   hookPassed: '今週、あなたの頭上を通ったのは？',
   credit: (handle: string) => `via ${handle}`,

@@ -19,6 +19,6 @@ import type { BootText } from '../bootText.ts'
 
 const loading = 'Survol wird geladen\u00a0…'
 const slow = 'Langsame Verbindung, lädt noch'
-const title = 'Survol · Etwas hat dich diese Woche beobachtet'
+const title = 'Survol · Dein Ort, aus der Luft und aus dem All'
 
 export default { loading, slow, title } satisfies BootText

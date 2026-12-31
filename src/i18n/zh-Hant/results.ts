@@ -175,7 +175,7 @@ const results: typeof en = {
   checkingArchives: '正在檢查影像庫',
   invite: {
     /** The share hook, kept in step with the hero (§3.1) */
-    text: '這星期，也有東西注視過你。',
+    text: '從天空和太空看你的地方。',
     checkPlace: '看看你的地點',
     dismiss: '關閉',
   },

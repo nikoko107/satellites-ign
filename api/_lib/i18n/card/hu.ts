@@ -226,18 +226,18 @@ const hu: CardMessages = {
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // English's own order, which is also neutral Hungarian; the accent is «téged» alone (§3.1).
-  hero: [['Valami'], ['figyelt ', accent('téged')], ['a héten.']] as Rich[],
+  hero: [['A ', accent('helyed')], ['az égből'], ['és az űrből.']] as Rich[],
   // «Válassz» covers every way in (typing, a chip, a pin); the sub line's «bárhol» has no room here.
   enterAnyPlace: 'Válassz egy helyet a Földön',
   defaultPlace: 'Palm Jumeirah',
   // «szigetről» carries the case, so the name stays as it is; the alt quotes the card's own two lines.
   defaultAlt:
-    'Valódi Sentinel-2 műholdfotó a dubaji Palm Jumeirah szigetről, mellette a felirat: Valami figyelt téged a héten. Válassz egy helyet a Földön.',
+    'Valódi Sentinel-2 műholdfotó a dubaji Palm Jumeirah szigetről, mellette a felirat: A helyed az égből és az űrből. Válassz egy helyet a Földön.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Valami figyelt téged a héten.',
+    title: 'A helyed az égből és az űrből.',
     // The landing's sub line (§3.2): «fölötte» and «róla» are the place, «felvételeket» because the pictures include
     // mosaics and radar images.
     description:

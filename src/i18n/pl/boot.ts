@@ -15,5 +15,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'Wczytywanie aplikacji Survol',
   slow: 'Powolne wczytywanie',
-  title: 'Survol · Coś cię obserwowało w tym tygodniu',
+  title: 'Survol · Twoje miejsce z nieba i z kosmosu',
 } satisfies BootText

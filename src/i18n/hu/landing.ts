@@ -66,7 +66,7 @@ const landing: typeof en = {
     const end = a.year !== b.year ? `${b.year}. ${b.month} ${b.day}.` : a.month !== b.month ? `${b.month} ${b.day}.` : `${b.day}.`
     return `${start} → ${end} UTC`
   },
-  hero: [['Valami'], ['figyelt ', accent('téged')], ['a héten.']] as Rich[],
+  hero: [['A ', accent('helyed')], ['az égből'], ['és az űrből.']] as Rich[],
   sub: (days: number): Rich =>
     f.plural<Rich>(days, {
       one: [SUB_HEAD, '24', `\u00a0órában${SUB_TAIL}`],

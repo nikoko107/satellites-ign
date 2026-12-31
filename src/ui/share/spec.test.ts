@@ -107,7 +107,7 @@ describe('share card spec', () => {
     expect(client.plate.kind === 'image' && client.plate.chip.segs[0].text).toMatch(/^Closest look · Sentinel-2C · 10 m$/)
     expect(client.readouts.map((r) => r.label)).toEqual(['Image', 'Likely', 'Could', 'Overhead'])
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 7, photos: 12 })).toBe(
-      '7 satellites watched Waterloo this week. 12 images were made public.\n\nSomething watched you this week too.\nvia Survol',
+      '7 satellites watched Waterloo this week. 12 images were made public.\n\nYour place, seen from sky and space.\nvia Survol',
     )
   })
 
@@ -116,7 +116,7 @@ describe('share card spec', () => {
     const s2 = report.passes.find((p) => p.captureId?.startsWith('S2C_MSIL2A_20261101'))!
     const spec = cardSpec(s2, report, metaFor(s2), 'America/Toronto', 'www.watched.earth')
     expect(spec.stamp).toBe(`${fmtLocalDay(s2.tClosest, 'America/Toronto')} 2026 · ${fmtLocalTime(s2.tClosest, 'America/Toronto')} EST`)
-    expect(spec.footLeft).toBe('See what watched you')
+    expect(spec.footLeft).toBe('See your place from above')
     expect(spec.plate.kind).toBe('image')
     if (spec.plate.kind === 'image') {
       expect(spec.plate.credit.segs[0].text).toBe('Contains modified Copernicus Sentinel data 2026')

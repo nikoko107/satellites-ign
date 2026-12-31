@@ -178,7 +178,7 @@ const results: typeof en = {
   sections: { summary: 'Підсумок', passes: 'Прольоти', watchedContinuously: 'Дивляться постійно' },
   checkingArchives: 'Перевірка архівів',
   invite: {
-    text: 'Цього тижня щось дивилося й на тебе.',
+    text: 'Твоє місце з\u00a0неба та з\u00a0космосу.',
     checkPlace: 'Перевірити своє місце',
     dismiss: 'Закрити',
   },

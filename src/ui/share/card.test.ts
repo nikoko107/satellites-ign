@@ -204,7 +204,7 @@ describe('summary copy matches the results headline: N watched, K made public (R
     const photos = photosLine(f.counts.imaged)
     // The post, the card, the og:title and the og:description all say it.
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: f.satellites, photos: f.counts.imaged })).toBe(
-      `${lead} ${photos}\n\nSomething watched you this week too.\nvia Survol`,
+      `${lead} ${photos}\n\nYour place, seen from sky and space.\nvia Survol`,
     )
     const spec = summaryCardSpec(report, 'Waterloo', meta, 'America/Toronto', 'www.watched.earth')
     expect(`${spec.lead} ${spec.place}${spec.tail}`).toBe(lead)

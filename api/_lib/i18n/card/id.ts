@@ -144,16 +144,16 @@ const card: CardMessages = {
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Four lines: "mengawasi kamu" (538 px at 88 px) does not fit the 466 px column on one line (id.md §3.1).
-  hero: [['Sesuatu'], ['mengawasi'], [accent('kamu')], ['minggu ini.']] as Rich[],
+  hero: [[accent('Tempatmu'), ','], ['dari langit'], ['dan antariksa.']] as Rich[],
   enterAnyPlace: 'Pilih tempat di Bumi',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Foto satelit Sentinel-2 asli dari Palm Jumeirah, Dubai, di samping kalimat: Sesuatu mengawasi kamu minggu ini. Pilih tempat di Bumi.',
+    'Foto satelit Sentinel-2 asli dari Palm Jumeirah, Dubai, di samping kalimat: Tempatmu, dari langit dan antariksa. Pilih tempat di Bumi.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Sesuatu mengawasi kamu minggu ini.',
+    title: 'Tempatmu, dari langit dan antariksa.',
     description: 'Pilih tempat mana pun di Bumi. Lihat setiap satelit yang melintas di atasnya dalam 7 hari terakhir, beserta citra aslinya.',
     placeTitle: (place: string) => `Apa yang mengawasi ${place} minggu ini`,
     placeDescription: (place: string) =>

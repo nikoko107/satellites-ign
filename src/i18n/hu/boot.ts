@@ -15,5 +15,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'A Survol betöltése',
   slow: 'Lassú kapcsolat, a betöltés még tart',
-  title: 'Survol · Valami figyelt téged a héten',
+  title: 'Survol · A helyed az égből és az űrből',
 } satisfies BootText

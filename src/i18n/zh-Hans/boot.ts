@@ -13,6 +13,6 @@ import type { BootText } from '../bootText.ts'
 
 const loading = '正在加载 Survol'
 const slow = '网络较慢，仍在加载'
-const title = 'Survol · 这一周，有东西注视过你'
+const title = 'Survol · 从天空和太空看你的地方'
 
 export default { loading, slow, title } satisfies BootText

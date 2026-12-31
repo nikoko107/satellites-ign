@@ -189,18 +189,18 @@ const pl: CardMessages = {
 
   // Four lines: «w tym tygodniu.» measures 477–490 px against the 466 px column; the widest line here, «obserwowało»,
   // is 402 px. «w tym» is one part, so it stays on one line (§3.1).
-  hero: [['Coś ', accent('cię')], ['obserwowało'], ['w tym'], ['tygodniu.']] as Rich[],
+  hero: [['Twoje ', accent('miejsce')], ['z\u00a0nieba'], ['i\u00a0z\u00a0kosmosu.']] as Rich[],
   // The full «…na Ziemi» (329 px) overflows the footer row beside the host (§3.1).
   enterAnyPlace: 'Wpisz dowolne miejsce',
   defaultPlace: 'Palm Jumeirah',
   // «wyspy» carries the case, so the curated name stays as it is; the alt quotes the card's shortened footer exactly.
   defaultAlt:
-    'Prawdziwe zdjęcie wyspy Palm Jumeirah w Dubaju z satelity Sentinel-2, obok napis: Coś cię obserwowało w tym tygodniu. Wpisz dowolne miejsce.',
+    'Prawdziwe zdjęcie wyspy Palm Jumeirah w Dubaju z satelity Sentinel-2, obok napis: Twoje miejsce z\u00a0nieba i\u00a0z\u00a0kosmosu. Wpisz dowolne miejsce.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Coś cię obserwowało w\u00a0tym tygodniu.',
+    title: 'Twoje miejsce z\u00a0nieba i\u00a0z\u00a0kosmosu.',
     // The landing's sub line with 7 days; «nad nim» is «miejsce» (n.), never a place's name.
     description:
       'Wpisz dowolne miejsce na Ziemi. Zobacz wszystkie satelity, które przeleciały nad nim w\u00a0ostatnich 7\u00a0dniach, i\u00a0ich prawdziwe zdjęcia.',

@@ -47,7 +47,7 @@ describe('a reader\'s page', () => {
   it('is made of the landing too', () => {
     const page = readerPage(home)!
     expect(isReaderPage(page)).toBe(true)
-    expect(page).toContain('<h1>Something watched you this week.</h1>')
+    expect(page).toContain('<h1>Your place, seen from sky and space.</h1>')
     expect(page).toContain(`<link rel="canonical" href="${ORIGIN}/" />`)
   })
 

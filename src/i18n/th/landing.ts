@@ -48,7 +48,7 @@ const landing: typeof en = {
   /** «1 → 8 พ.ย. 2026 UTC», «29 ต.ค. → 5 พ.ย. 2026 UTC», «29 ธ.ค. 2026 → 5 ม.ค. 2027 UTC» */
   windowRange: (startMs: number, endMs: number) =>
     `${dateFormat('th', 'UTC', UTC_DAY).formatRange(startMs, endMs).replace(/\s*[–—-]\s*/, ' → ')} UTC`,
-  hero: [['มีบางสิ่ง'], ['เฝ้ามอง', accent('คุณ')], ['สัปดาห์นี้']] as Rich[],
+  hero: [['สถานที่ของ', accent('คุณ')], ['มองจากฟ้า'], ['และอวกาศ']] as Rich[],
   sub: (days: number): Rich =>
     days === 1 ? [SUB_HEAD, '24', `\u00a0ชั่วโมง${SUB_TAIL}`] : [SUB_HEAD, f.int(days), `\u00a0วัน${SUB_TAIL}`],
   builtBy: (handle: string) => `สร้างโดย ${handle}`,

@@ -32,7 +32,7 @@ const landing: typeof en = {
     return `${utcDay(a, true)} → ${utcDay(b, a.getUTCFullYear() !== b.getUTCFullYear())} UTC`
   },
   /** Two long lines and a short third, each whole 어절; nothing breaks inside a word. */
-  hero: [['지난 일주일,'], ['무언가 ', accent('당신'), '을'], ['지켜봤다.']] as Rich[],
+  hero: [['하늘과'], ['우주에서 본'], [accent('당신'), '의 장소.']] as Rich[],
   /** One piece: the day count is plain text attached to its counter (7일), so the two never part. */
   sub: (days: number): Rich => [
     `지구 어디든 입력하면, 최근 ${f.int(days)}일 동안 그 상공을 지나간 모든 위성과 실제로 찍힌 이미지가 보인다.`,

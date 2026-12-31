@@ -201,7 +201,7 @@ const results: typeof en = {
   checkingArchives: 'Sprawdzanie archiwów',
   invite: {
     // «Ciebie też» is "you too", stressed; the hero's own verb.
-    text: 'Ciebie też coś obserwowało w\u00a0tym tygodniu.',
+    text: 'Twoje miejsce z\u00a0nieba i\u00a0z\u00a0kosmosu.',
     checkPlace: 'Sprawdź swoje miejsce',
     dismiss: 'Zamknij',
   },

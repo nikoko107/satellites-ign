@@ -96,7 +96,7 @@ describe('the landing', () => {
     expect(html).not.toContain('id="place-page"')
     const text = homeFallback([PARIS, EIFFEL])
     expect(html).toContain(text)
-    expect(text).toContain('<h1>Something watched you this week.</h1>')
+    expect(text).toContain('<h1>Your place, seen from sky and space.</h1>')
     expect(text).toContain('<a href="/place/paris">Paris</a>')
     expect(text).toContain('<a href="/place">Every place with a page</a>')
   })

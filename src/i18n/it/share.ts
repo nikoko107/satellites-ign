@@ -71,7 +71,7 @@ const share: typeof en = {
       `${sat} ha sorvolato ${place} a ${km(altitudeKm)} di quota ${when(w)}.`,
   },
   // *anche te*: the stressed pronoun is why the hero ends on *te* (§3.1).
-  hookWatched: 'Qualcosa, questa settimana, ha osservato anche te.',
+  hookWatched: 'Il tuo luogo, dal cielo e dallo spazio.',
   // Never *Cosa ti è passato sopra* ("what ran you over", §3.5).
   hookPassed: 'Cosa ti ha sorvolato questa settimana?',
   credit: (handle: string) => `via ${handle}`,

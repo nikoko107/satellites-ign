@@ -11,7 +11,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Survol · Quelque chose vous observait cette semaine',
+  documentTitle: 'Survol · Votre lieu, vu du ciel et de l’espace',
 
   notice: {
     label: 'Anomalie',

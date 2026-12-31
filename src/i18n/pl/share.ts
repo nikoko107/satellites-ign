@@ -77,7 +77,7 @@ const share: typeof en = {
       `${place}: przelot ${CREWED.test(sat) ? 'stacji' : 'satelity'} ${sat} na wysokości ${km(altitudeKm)}, ${when(w)}.`,
   },
   // The stressed «Ciebie też» is "you too"; the reader is the object, so nothing shows a gender.
-  hookWatched: 'Ciebie też coś obserwowało w\u00a0tym tygodniu.',
+  hookWatched: 'Twoje miejsce z\u00a0nieba i\u00a0z\u00a0kosmosu.',
   hookPassed: 'Co przeleciało nad tobą w\u00a0tym tygodniu?',
   // «via» is normal on Polish X.
   credit: (handle: string) => `via ${handle}`,

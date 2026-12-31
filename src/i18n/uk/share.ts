@@ -77,7 +77,7 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) =>
       `${title(place)} Над цим місцем на висоті ${km(altitudeKm)} пролетів супутник ${sat}, ${when(w)}.`,
   },
-  hookWatched: 'Цього тижня щось дивилося й на тебе.',
+  hookWatched: 'Твоє місце з\u00a0неба та з\u00a0космосу.',
   hookPassed: 'Що пролітало над тобою цього тижня?',
   credit: (handle: string) => `via ${handle}`,
 

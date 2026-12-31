@@ -48,7 +48,7 @@ const landing: typeof en = {
     const parts = dateFormat('ar', 'UTC', UTC_RANGE).formatRangeToParts(startMs, endMs)
     return `${parts.map((p) => (isSeparator(p) ? ' ← ' : p.value)).join('')} UTC`
   },
-  hero: [['ثمّة شيء'], ['رصدك ', accent('أنت')], ['هذا الأسبوع.']] as Rich[],
+  hero: [[accent('مكانك'), '،'], ['كما يُرى من السماء'], ['ومن الفضاء.']] as Rich[],
   sub: (days: number): Rich => [
     `أي مكان على الأرض، نريك كل قمر صناعي مرّ فوقه خلال ${lastDays(days)}، والصور الحقيقية التي التقطها.`,
   ],

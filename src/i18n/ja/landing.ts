@@ -32,7 +32,7 @@ const landing: typeof en = {
     return `${utcDay(a, true)} → ${utcDay(b, a.getUTCFullYear() !== b.getUTCFullYear())} UTC`
   },
   /** Three phrases (文節) in a falling cadence; the parts touch, with no spaces anywhere. */
-  hero: [['今週、何かが'], [accent('あなた'), 'を'], ['見ていた。']] as Rich[],
+  hero: [['空と'], ['宇宙から見た'], [accent('あなた'), 'の場所。']] as Rich[],
   /** The day count is plain text, and 7日間 stays one phrase (the sub breaks at phrases). */
   sub: (days: number): Rich => [
     '地球上の好きな場所を入力すると、過去',

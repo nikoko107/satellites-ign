@@ -34,7 +34,7 @@ export interface BootText {
   loading: string
   /** the line that appears after 6 s: "Slow connection, still loading" */
   slow: string
-  /** the landing's tab title: the brand, then the hero line ("Watched · Etwas hat dich diese Woche beobachtet") */
+  /** the landing's tab title: the brand, then the hero line ("Watched · Dein Ort, aus der Luft und aus dem All") */
   title: string
 }
 

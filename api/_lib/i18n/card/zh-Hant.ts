@@ -236,15 +236,15 @@ const card: CardMessages = {
   // ── The default card ─────────────────────────────────────────────────────────────────────────────────────────────
 
   /** Three display lines, no comma: on a Chinese poster the line break is the pause (§3.1) */
-  hero: [['這星期'], ['有東西'], ['注視過', accent('你'), '。']] as Rich[],
+  hero: [['從天空'], ['和太空'], ['看', accent('你'), '的地方。']] as Rich[],
   enterAnyPlace: '輸入地球上任何地點',
   defaultPlace: '朱美拉棕櫚島',
-  defaultAlt: '一張真實的 Sentinel-2 衛星照片，拍的是杜拜的朱美拉棕櫚島，旁邊寫著：這星期，有東西注視過你。輸入地球上任何地點。',
+  defaultAlt: '一張真實的 Sentinel-2 衛星照片，拍的是杜拜的朱美拉棕櫚島，旁邊寫著：從天空和太空看你的地方。輸入地球上任何地點。',
 
   // ── The share page ───────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: '這星期，有東西注視過你。',
+    title: '從天空和太空看你的地方。',
     description: '輸入地球上任何一個地方，看看過去 7 天從上空飛過的每一顆衛星，以及它們實際拍下的影像。',
     /** A heading: no 。 and no ？ */
     placeTitle: (place: string) => withName('這星期，是什麼注視過', place, ''),

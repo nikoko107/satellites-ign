@@ -204,7 +204,7 @@ export default ns('results', {
   checkingArchives: 'Checking the archives',
   /** Someone opened a shared link: a bar over the summary invites them to search their own place */
   invite: {
-    text: 'Something watched you this week too.',
+    text: 'Your place, seen from sky and space.',
     /** Its button (also the pass footer's accessible name for the same action) */
     checkPlace: 'Check your place',
     /** Closes the bar (accessible name of an × button) */

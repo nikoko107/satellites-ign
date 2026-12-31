@@ -58,7 +58,7 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Qualcosa'], ['questa settimana'], ['ha osservato ', accent('te'), '.']] as Rich[],
+  hero: [['Il tuo ', accent('luogo'), ','], ['dal cielo'], ['e dallo spazio.']] as Rich[],
   sub: (days: number): Rich => [
     `Scegli un luogo qualsiasi sulla Terra. Vedi tutti i satelliti che l’hanno sorvolato ${lastWindow(days)}, e le immagini vere che hanno ripreso.`,
   ],

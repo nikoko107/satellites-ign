@@ -197,7 +197,7 @@ const results: typeof en = {
   sections: { summary: 'Сводка', passes: 'Пролёты', watchedContinuously: 'Смотрят постоянно' },
   checkingArchives: 'Проверка архивов',
   invite: {
-    text: 'На этой неделе что-то смотрело и на тебя.',
+    text: 'Твоё место с\u00a0неба и из космоса.',
     checkPlace: 'Проверить моё место',
     dismiss: 'Закрыть',
   },

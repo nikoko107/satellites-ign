@@ -13,7 +13,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Survol · Coś cię obserwowało w tym tygodniu',
+  documentTitle: 'Survol · Twoje miejsce z nieba i z kosmosu',
 
   notice: {
     label: 'Usterka',

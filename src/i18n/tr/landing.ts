@@ -66,7 +66,7 @@ const landing: typeof en = {
   lastDays: (days: number) => f.plural(days, { one: 'Son 24 saat', other: `Son ${count(days)} gün` }),
   windowRange: (startMs: number, endMs: number) =>
     `${arrowRange(dateFormat('tr', 'UTC', UTC_RANGE).formatRangeToParts(startMs, endMs))} UTC`,
-  hero: [['Bu hafta'], ['bir şey'], [accent('seni'), ' izledi.']] as Rich[],
+  hero: [['Senin ', accent('yerin'), ','], ['gökten'], ['ve uzaydan.']] as Rich[],
   sub: (days: number): Rich =>
     f.plural<Rich>(days, {
       one: [SUB_HEAD, '24', ` saatte${SUB_TAIL}`],

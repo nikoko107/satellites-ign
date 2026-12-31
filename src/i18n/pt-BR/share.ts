@@ -78,7 +78,7 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} sobrevoou ${place} a ${km(altitudeKm)} de altitude ${when(w)}.`,
   },
   // "também" after "você": "you too", not "also watched" (§3.6).
-  hookWatched: 'Algo observou você também esta semana.',
+  hookWatched: 'Seu lugar, visto do céu e do espaço.',
   hookPassed: 'O que passou sobre você esta semana?',
   credit: (handle: string) => `via ${handle}`,
 

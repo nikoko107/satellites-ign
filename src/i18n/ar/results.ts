@@ -278,7 +278,7 @@ const results: typeof en = {
   sections: { summary: 'الملخص', passes: 'مرات المرور', watchedContinuously: 'رصد متواصل' },
   checkingArchives: 'جارٍ البحث في الأرشيفات',
   invite: {
-    text: 'ثمّة شيء رصدك أنت أيضًا هذا الأسبوع.',
+    text: 'مكانك، كما يُرى من السماء ومن الفضاء.',
     checkPlace: 'التحقق من مكانك',
     dismiss: 'إغلاق',
   },

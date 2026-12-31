@@ -66,7 +66,7 @@ const share: typeof en = {
       `${sat} melintas dengan ${place} dalam jangkauannya pada ${when(w)}. Satelit ini bisa saja mengarah ke sini. Operatornya tidak menyebutkan apakah itu terjadi.`,
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) => `${sat} melintas ${km(altitudeKm)} di atas ${place} pada ${when(w)}.`,
   },
-  hookWatched: 'Sesuatu mengawasi kamu juga minggu ini.',
+  hookWatched: 'Tempatmu, dari langit dan antariksa.',
   hookPassed: 'Apa yang melintas di atasmu minggu ini?',
   credit: (handle: string) => `via ${handle}`,
 

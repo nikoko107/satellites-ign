@@ -5,7 +5,8 @@
  * Why it is written here and not a map library: it shows one layer of square pictures and nothing else, and the whole
  * of it is smaller than any library's first import. The arithmetic is src/imagery/aerial.ts, tested there.
  *
- * Under the sharp tiles lie a few from three zooms up, so a zoom or a drag uncovers blurred ground, never a hole. A tile
+ * Under the sharp tiles lie a few from three zooms up, and what the last zoom had, so a zoom or a drag uncovers blurred
+ * ground, never a hole. A tile
  * that failed or holds no photo is not drawn; `onCentre` says which of the two the one under the centre was, so the
  * screen can say it in words.
  */
@@ -58,6 +59,10 @@ export function AerialMap({ layer, bound, place, view, onView, onCentre, label }
   const { w, h } = size
   const sharp = useMemo(() => (w ? tilesFor(layer, view, w, h) : []), [layer, view, w, h])
   const under = useMemo(() => (w ? tilesFor(layer, view, w, h, 3) : []), [layer, view, w, h])
+
+  // The zooms just above and below, what is already here of them: the last zoom's photo stays until the next one's comes.
+  const beside = useMemo(() => (w ? [1, -1].flatMap((d) => tilesFor(layer, view, w, h, d)) : []), [layer, view, w, h])
+  const tiles = [...new Map([...under, ...beside.filter((t) => states[t.url] === 'photo'), ...sharp].map((t) => [t.url, t])).values()]
 
   const centre = sharp.find((t) => t.centre)
   const state = (centre && states[centre.url]) ?? 'loading'
@@ -124,21 +129,19 @@ export function AerialMap({ layer, bound, place, view, onView, onCentre, label }
       onPointerUp={lift}
       onPointerCancel={lift}
     >
-      {[under, sharp].map((tiles, k) =>
-        tiles.map((t) => (
-          <img
-            key={`${k}${t.url}`}
-            className={cx(s.tile, states[t.url] === 'photo' && s.tileOn)}
-            style={{ transform: `translate(${t.left}px, ${t.top}px)`, width: t.side + 0.5, height: t.side + 0.5 }}
-            src={retried.has(t.url) ? again(t.url) : t.url}
-            crossOrigin="anonymous"
-            alt=""
-            draggable={false}
-            onLoad={loaded(t.url)}
-            onError={failed(t.url)}
-          />
-        )),
-      )}
+      {tiles.map((t) => (
+        <img
+          key={t.url}
+          className={cx(s.tile, states[t.url] === 'photo' && s.tileOn)}
+          style={{ transform: `translate(${t.left}px, ${t.top}px)`, width: t.side + 0.5, height: t.side + 0.5 }}
+          src={retried.has(t.url) ? again(t.url) : t.url}
+          crossOrigin="anonymous"
+          alt=""
+          draggable={false}
+          onLoad={loaded(t.url)}
+          onError={failed(t.url)}
+        />
+      ))}
       <span className={s.reticle} style={{ transform: `translate(${(at.x - view.x) * scale + w / 2}px, ${(at.y - view.y) * scale + h / 2}px)` }}>
         <Reticle size={56} />
       </span>

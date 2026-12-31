@@ -12,7 +12,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Survol · Algo te observó esta semana',
+  documentTitle: 'Survol · Tu lugar, desde el cielo y el espacio',
 
   notice: {
     label: 'Error',

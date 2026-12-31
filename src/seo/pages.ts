@@ -38,9 +38,9 @@ export interface HeadMeta {
 
 /** The landing's link preview, as it has always read (docs/DESIGN.md §7). */
 const HOME_SOCIAL = {
-  title: 'Something watched you this week.',
+  title: 'Your place, seen from sky and space.',
   description: 'Enter any place on Earth. See every satellite that passed over it this week, and the actual pictures they took.',
-  imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Something watched you this week. Enter any place on Earth.',
+  imageAlt: 'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Your place, seen from sky and space. Enter any place on Earth.',
 }
 
 const siteNode = (origin: string) => ({ '@type': 'WebSite', '@id': `${origin}/#site`, url: `${origin}/`, name: 'Survol', description: HOME_DESCRIPTION, inLanguage: 'en' })
@@ -185,7 +185,7 @@ export function coordinates(lat: number, lon: number): string {
 export function homeFallback(featured: readonly SeoPlace[]): string {
   return `<main class="doc"><div class="doc-col">
 <noscript><p class="doc-note">Survol computes satellite passes in your browser, so it needs JavaScript. This page says what it does.</p></noscript>
-<h1>Something watched you this week.</h1>
+<h1>Your place, seen from sky and space.</h1>
 <p>Enter any place on Earth. Survol shows every satellite that passed over it in the last 7 days, and the actual pictures they took. Free, no sign-up. The orbit maths runs in your browser.</p>
 <h2>What it does</h2>
 <ul>

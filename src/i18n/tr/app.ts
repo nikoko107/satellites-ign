@@ -15,7 +15,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Survol · Bu hafta bir şey seni izledi',
+  documentTitle: 'Survol · Senin yerin, gökten ve uzaydan',
 
   notice: {
     label: 'Arıza',

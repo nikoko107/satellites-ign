@@ -192,18 +192,16 @@ const card: CardMessages = {
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // Five lines at 88 px: *questa settimana* alone is wider than the 466 px column; the widest line is *ha osservato*
-  // (about 365 px), and *te.* alone, in the serif, ends the card (§3.1).
-  hero: [['Qualcosa'], ['questa'], ['settimana'], ['ha osservato'], [accent('te'), '.']] as Rich[],
+  hero: [['Il tuo ', accent('luogo'), ','], ['dal cielo'], ['e dallo spazio.']] as Rich[],
   enterAnyPlace: 'Scegli un luogo sulla Terra',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Una vera foto di Palm Jumeirah, a Dubai, ripresa da Sentinel-2, accanto alla frase: Qualcosa, questa settimana, ha osservato te. Scegli un luogo sulla Terra.',
+    'Una vera foto di Palm Jumeirah, a Dubai, ripresa da Sentinel-2, accanto alla frase: Il tuo luogo, dal cielo e dallo spazio. Scegli un luogo sulla Terra.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Qualcosa, questa settimana, ha osservato te.',
+    title: 'Il tuo luogo, dal cielo e dallo spazio.',
     description:
       'Scegli un luogo qualsiasi sulla Terra. Vedi tutti i satelliti che l’hanno sorvolato negli ultimi 7 giorni, e le immagini vere che hanno ripreso.',
     // The plural verb fixes the place as the object: *Cosa ha osservato Waterloo* reads "what did Waterloo observe" (§5.1)

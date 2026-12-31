@@ -13,7 +13,7 @@
  *    takes its article from the one German table (api/_lib/i18n/card/deNames.ts).
  *  - The day is Intl's short form with both commas (*am So., 1. Nov., um*), the clock in 24 hours with *Uhr Ortszeit*
  *    (no zone, so *Uhr* is right, §5.5). Altitudes and pixel sizes take fmt('de') and a no-break space before the unit.
- *  - The hooks echo the hero (*Etwas hat auch dich diese Woche beobachtet.*), and both stay under 45 characters.
+ *  - The hooks echo the hero (*Dein Ort, aus der Luft und aus dem All.*), and both stay under 45 characters.
  *  - File names stay lowercase ASCII: *woche* for the week.
  */
 import type en from '../en/share'
@@ -81,7 +81,7 @@ const share: typeof en = {
     overhead: (sat: string, place: string, altitudeKm: number, w: PostWhen) =>
       `${subjectDe(sat)} überflog ${obj(place)} ${when(w)} in ${km(altitudeKm)} Höhe.`,
   },
-  hookWatched: 'Etwas hat auch dich diese Woche beobachtet.',
+  hookWatched: 'Dein Ort, aus der Luft und aus dem All.',
   hookPassed: 'Was ist diese Woche über dich hinweggezogen?',
   credit: (handle: string) => `via ${handle}`,
 

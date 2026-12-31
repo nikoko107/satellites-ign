@@ -181,16 +181,16 @@ const nl: CardMessages = {
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // One sentence over three lines; the accent is the stressed `jou` at its end, the full stop outside it.
-  hero: [['Iets keek'], ['deze week'], ['naar ', accent('jou'), '.']] as Rich[],
+  hero: [['Jouw ', accent('plek'), ','], ['vanuit de lucht'], ['en de ruimte.']] as Rich[],
   enterAnyPlace: 'Kies een plek op aarde',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Een echte satellietfoto van Sentinel-2 van Palm Jumeirah, Dubai, naast de regel: Iets keek deze week naar jou. Kies een plek op aarde.',
+    'Een echte satellietfoto van Sentinel-2 van Palm Jumeirah, Dubai, naast de regel: Jouw plek, vanuit de lucht en de ruimte. Kies een plek op aarde.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Iets keek deze week naar jou.',
+    title: 'Jouw plek, vanuit de lucht en de ruimte.',
     description:
       'Kies een plek op aarde. Je ziet welke satellieten er de afgelopen 7 dagen overheen vlogen, en de echte beelden die ze maakten.',
     placeTitle: (place: string) => `Wat keek er deze week naar ${place}`,

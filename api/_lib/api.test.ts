@@ -207,7 +207,7 @@ describe('card spec', () => {
     expect(headline(withN)).toBe('7 satellites watched Waterloo.')
     expect(shareFromRpc({ ...ROW, pass: { ...ROW.pass, weekSatellites: 0 } })!.satellites).toBeUndefined()
     expect(JSON.stringify(specN)).not.toMatch(/43\.47°N|◆/)
-    expect(spec.footLeft).toBe('See what watched you')
+    expect(spec.footLeft).toBe('See your place from above')
     expect(spec.plate.kind === 'image' && spec.plate.credit.segs[0].text).toBe('Contains modified Copernicus Sentinel data 2026')
     expect(spec.readouts.map((r) => `${r.label} ${r.value}${r.unit ? ` ${r.unit}` : ''}`)).toEqual(['Altitude 795 km', 'Off-nadir 5.3°', 'Pixel 10 m'])
     const cloudy = buildCardSpec(cardInputFromShare({ ...s, capture: { ...s.capture!, cloudCoverPct: 86 } }, ''))

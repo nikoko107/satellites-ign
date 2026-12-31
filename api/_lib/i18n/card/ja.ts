@@ -174,16 +174,16 @@ const card: CardMessages = {
    * The landing hero in four lines, not three: 今週、何かが is 6 em at 88 px and would overflow the 466 px column
    * (satori has no palt). Parts touch, so no spaces anywhere (§3.1).
    */
-  hero: [['今週、'], ['何かが'], [accent('あなた'), 'を'], ['見ていた。']] as Rich[],
+  hero: [['空と'], ['宇宙から見た'], [accent('あなた'), 'の場所。']] as Rich[],
   enterAnyPlace: '地球上の好きな場所を入力',
   defaultPlace: 'パーム・ジュメイラ',
   defaultAlt:
-    'パーム・ジュメイラ（ドバイ）を写した実際のSentinel-2の衛星写真と、「今週、何かがあなたを見ていた。地球上の好きな場所を入力」の一文。',
+    'パーム・ジュメイラ（ドバイ）を写した実際のSentinel-2の衛星写真と、「空と宇宙から見たあなたの場所。地球上の好きな場所を入力」の一文。',
 
   // ── The share page ───────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: '今週、何かがあなたを見ていた。',
+    title: '空と宇宙から見たあなたの場所。',
     /** The landing's sub line (§3.2): a consequence conditional, never a command */
     description: '地球上の好きな場所を入力すると、過去7日間にその上空を通ったすべての衛星と、実際に撮られた画像が見られる。',
     placeTitle: (place: string) => `この1週間、${place}を見ていたもの`,

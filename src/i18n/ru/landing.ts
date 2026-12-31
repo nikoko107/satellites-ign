@@ -43,7 +43,7 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day}\u00a0${a.month} ${a.year}` : a.month !== b.month ? `${a.day}\u00a0${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['На этой неделе'], ['что-то смотрело'], ['на ', accent('тебя'), '.']] as Rich[],
+  hero: [['Твоё ', accent('место')], ['с\u00a0неба'], ['и из космоса.']] as Rich[],
   sub: (n: number): Rich => [
     `Введи любое место на Земле. Увидишь все спутники, пролетавшие над ним за ${lastWord(n)} ${days(n)}, и\u00a0настоящие снимки, которые они сделали.`,
   ],

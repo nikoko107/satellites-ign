@@ -12,7 +12,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Survol · 무언가 당신을 지켜봤다',
+  documentTitle: 'Survol · 하늘과 우주에서 본 당신의 장소',
 
   notice: {
     label: '오류',

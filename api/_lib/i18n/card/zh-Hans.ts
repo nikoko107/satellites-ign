@@ -214,15 +214,15 @@ const card: CardMessages = {
   // ── The default card ─────────────────────────────────────────────────────────────────────────────────────────────
 
   /** Three display lines, no comma: on a Chinese poster the line break is the pause (§3.1) */
-  hero: [['这一周'], ['有东西'], ['注视过', accent('你'), '。']] as Rich[],
+  hero: [['从天空'], ['和太空'], ['看', accent('你'), '的地方。']] as Rich[],
   enterAnyPlace: '输入地球上的任何地方',
   defaultPlace: '朱美拉棕榈岛',
-  defaultAlt: '一张朱美拉棕榈岛（迪拜）的 Sentinel-2 卫星真实照片，旁边写着：这一周，有东西注视过你。输入地球上的任何地方。',
+  defaultAlt: '一张朱美拉棕榈岛（迪拜）的 Sentinel-2 卫星真实照片，旁边写着：从天空和太空看你的地方。输入地球上的任何地方。',
 
   // ── The share page (its title and description are the whole preview in WeChat and Weibo: they stand alone) ──────
 
   page: {
-    title: '这一周，有东西注视过你。',
+    title: '从天空和太空看你的地方。',
     description: `输入地球上的任何地方。你会看到过去 7${NB}天里飞过那里的每一颗卫星，以及它们拍下的真实图像。`,
     placeTitle: (place: string) => withName('这一周，是什么注视过', place, '？'),
     placeDescription: (place: string) =>

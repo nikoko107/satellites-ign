@@ -58,7 +58,7 @@ describe('share links', () => {
     const base = { satName: 'Sentinel-2C', placeLabel: 'Waterloo', altitudeKm: 795.4, tClosest: SUN_1_NOV_1121, timeZone: TORONTO }
     const t = postText({ ...base, verdict: 'imaged', pixelM: 10 })
     expect(t).toBe(
-      'Sentinel-2C watched Waterloo from 795 km up on Sun 1 Nov at 11:21 local. 10 m per pixel; this is the actual image.\n\nSomething watched you this week too.\nvia Survol',
+      'Sentinel-2C watched Waterloo from 795 km up on Sun 1 Nov at 11:21 local. 10 m per pixel; this is the actual image.\n\nYour place, seen from sky and space.\nvia Survol',
     )
     const c = postText({ ...base, verdict: 'could', satName: 'WorldView Legion 4', altitudeKm: 520, tClosest: Date.UTC(2026, 9, 31, 14, 52), timeZone: TORONTO })
     expect(c).toBe(
@@ -92,7 +92,7 @@ describe('share links', () => {
         posts.push(postText({ ...base, verdict, placeLabel, cloud: { pct: 93 } }))
       }
       // A short post keeps its invitation paragraph, then the credit on the very next line.
-      expect(postText({ ...base, verdict })).toMatch(/\n\n(Something watched you this week too\.|What passed over you this week\?)\nvia Survol$/)
+      expect(postText({ ...base, verdict })).toMatch(/\n\n(Your place, seen from sky and space\.|What passed over you this week\?)\nvia Survol$/)
     }
     for (const n of [0, 1, 7, 256, 12_345]) {
       for (const placeLabel of places) {
@@ -116,7 +116,7 @@ describe('share links', () => {
 
   it('writes the summary post in the results headline’s words (R3-13)', () => {
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 256, photos: 31 })).toBe(
-      '256 satellites watched Waterloo this week. 31 images were made public.\n\nSomething watched you this week too.\nvia Survol',
+      '256 satellites watched Waterloo this week. 31 images were made public.\n\nYour place, seen from sky and space.\nvia Survol',
     )
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 1, photos: 1 })).toMatch(/^1 satellite watched Waterloo this week\. 1 image was made public\.\n/)
     expect(summaryPostText({ placeLabel: 'Waterloo', satellites: 12, photos: 0 })).toMatch(/^12 satellites watched Waterloo this week\. No images were made public\.\n/)
@@ -144,6 +144,6 @@ describe('share links', () => {
     const text = postText({ verdict: 'imaged', satName: 'Sentinel-2C', placeLabel: 'Waterloo', altitudeKm: 795, tClosest: SUN_1_NOV_1121, timeZone: TORONTO, pixelM: 10 })
     const intent = new URL(xIntentUrl(text, 'https://www.watched.earth/s/ab3d5f7h'))
     expect(intent.searchParams.get('url')).toBeNull()
-    expect(intent.searchParams.get('text')!.endsWith('\nSomething watched you this week too.\nvia Survol\nhttps://www.watched.earth/s/ab3d5f7h')).toBe(true)
+    expect(intent.searchParams.get('text')!.endsWith('\nYour place, seen from sky and space.\nvia Survol\nhttps://www.watched.earth/s/ab3d5f7h')).toBe(true)
   })
 })

@@ -14,5 +14,5 @@ import type { BootText } from '../bootText.ts'
 export default {
   loading: 'Завантаження Survol',
   slow: 'Повільне з’єднання, ще завантажуємо',
-  title: 'Survol · Цього тижня щось дивилося на тебе',
+  title: 'Survol · Твоє місце з неба та з космосу',
 } satisfies BootText

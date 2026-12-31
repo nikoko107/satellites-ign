@@ -293,36 +293,36 @@ const card = {
    */
   aSatellite: A_SATELLITE,
   /** The footer's invitation back to the site (mono caps, beside www.watched.earth in a 466 px row) */
-  invite: 'See what watched you',
+  invite: 'See your place from above',
 
   // ── The default card (the root link's unfurl) ────────────────────────────────────────────────────────────────────
 
   /**
    * The hero, in explicit lines (the card never re-wraps them): each part is set as its own word, and parts with a
    * space at their boundary get a word gap (so put spaces where words meet; parts that touch stay together). The
-   * accent ("you") is the serif in signal orange. The widest line is ~445 of the 466 px column at 88 px.
+   * accent ("place") is the serif in signal orange. The widest line is ~445 of the 466 px column at 88 px.
    */
-  hero: [['Something'], ['watched ', accent('you')], ['this week.']] as Rich[],
+  hero: [['Your ', accent('place'), ','], ['seen from sky'], ['and space.']] as Rich[],
   /** The default card's footer (mono caps, beside www.watched.earth) */
   enterAnyPlace: 'Enter any place on Earth',
   /** The default card's picture, named in its chip: Palm Jumeirah, the artificial island in Dubai (use your exonym) */
   defaultPlace: 'Palm Jumeirah',
   /** The default card's image description (og:image:alt; index.html carries the same words) */
   defaultAlt:
-    'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Something watched you this week. Enter any place on Earth.',
+    'A real Sentinel-2 satellite photograph of Palm Jumeirah, Dubai, beside the line: Your place, seen from sky and space. Enter any place on Earth.',
 
   // ── The share page (the unfurl's title and description, and the page people see for a moment) ─────────────────────
 
   page: {
     /** Title of the generic page (the root link, a missing share) */
-    title: 'Something watched you this week.',
+    title: 'Your place, seen from sky and space.',
     /** Its description */
     description: 'Enter any place on Earth. See every satellite that passed over it in the last 7 days, and the actual pictures they took.',
     /** Title of an address-bar link to a place (no full stop: it reads as a heading) */
     placeTitle: (place: string) => `What watched ${place} this week`,
     /** Its description */
     placeDescription: (place: string) =>
-      `Every satellite that passed over ${place} in the last 7 days, and the actual pictures they took. What watched you this week?`,
+      `Every satellite that passed over ${place} in the last 7 days, and the actual pictures they took.`,
     /** The line people see while the page hands them to the app: the accent is the link, around the brand "Watched" (never translated) */
     opening: ['Opening ', accent('Survol')] as Rich,
   },

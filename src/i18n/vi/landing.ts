@@ -32,7 +32,7 @@ const landing: typeof en = {
     const start = a.y !== b.y ? `${a.d}/${a.m}/${a.y}` : a.m !== b.m ? `${a.d}/${a.m}` : `${a.d}`
     return `${start} → ${b.d}/${b.m}/${b.y} UTC`
   },
-  hero: [['Tuần này,'], ['có thứ gì đó'], ['quan sát ', accent('bạn'), '.']] as Rich[],
+  hero: [['Nơi của ', accent('bạn'), ','], ['từ bầu trời'], ['và vũ trụ.']] as Rich[],
   sub: (days: number): Rich => [
     `Chọn một nơi bất kỳ trên Trái Đất. Xem mọi vệ tinh đã bay qua nơi đó trong ${f.int(days)}\u00a0ngày qua, cùng những hình ảnh thật mà chúng đã ghi lại.`,
   ],

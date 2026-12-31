@@ -27,7 +27,7 @@ const landing: typeof en = {
     const b = new Date(endMs)
     return `${isoDay(a, true)} → ${isoDay(b, a.getUTCFullYear() !== b.getUTCFullYear())} UTC`
   },
-  hero: [['这一周'], ['有东西'], ['注视过', accent('你'), '。']] as Rich[],
+  hero: [['从天空'], ['和太空'], ['看', accent('你'), '的地方。']] as Rich[],
   sub: (days: number): Rich => [
     '输入地球上的任何地方。你会看到过去 ',
     f.int(days),

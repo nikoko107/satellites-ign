@@ -174,7 +174,7 @@ const results: typeof en = {
   sections: { summary: 'Resumo', passes: 'Passagens', watchedContinuously: 'Observação contínua' },
   checkingArchives: 'Consultando os arquivos',
   invite: {
-    text: 'Algo observou você também esta semana.',
+    text: 'Seu lugar, visto do céu e do espaço.',
     checkPlace: 'Ver seu lugar',
     dismiss: 'Fechar',
   },

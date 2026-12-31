@@ -73,7 +73,7 @@ const share: typeof en = {
       `${opening(sat, w)}고도 ${km(altitudeKm)}에서 ${place} 상공을 지나갔다.`,
   },
   /** The hero's words and order, with 도 for "too" */
-  hookWatched: '지난 일주일, 무언가 당신도 지켜봤다.',
+  hookWatched: '하늘과 우주에서 본 당신의 장소.',
   hookPassed: '지난 일주일, 당신 머리 위로는 무엇이 지나갔을까?',
   credit: (handle: string) => `via ${handle}`,
 

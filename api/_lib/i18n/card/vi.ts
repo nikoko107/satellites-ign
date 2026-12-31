@@ -185,17 +185,17 @@ const card: CardMessages = {
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
   // Four lines, the reader alone on the last: "quan sát bạn." (≈ 450 px at 88 px) would leave the 466 px column no margin (vi.md §3.1).
-  hero: [['Tuần này,'], ['có thứ gì đó'], ['quan sát'], [accent('bạn'), '.']] as Rich[],
+  hero: [['Nơi của ', accent('bạn'), ','], ['từ bầu trời'], ['và vũ trụ.']] as Rich[],
   enterAnyPlace: 'Chọn một nơi trên Trái Đất',
   defaultPlace: 'Palm Jumeirah',
   /** *thật* right after *ảnh*, the agent in *do … chụp* (an optical photograph, so *chụp*) */
   defaultAlt:
-    'Ảnh thật của Palm Jumeirah, Dubai, do vệ tinh Sentinel-2 chụp, bên cạnh dòng chữ: Tuần này, có thứ gì đó quan sát bạn. Chọn một nơi trên Trái Đất.',
+    'Ảnh thật của Palm Jumeirah, Dubai, do vệ tinh Sentinel-2 chụp, bên cạnh dòng chữ: Nơi của bạn, từ bầu trời và vũ trụ. Chọn một nơi trên Trái Đất.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Tuần này, có thứ gì đó quan sát bạn.',
+    title: 'Nơi của bạn, từ bầu trời và vũ trụ.',
     description:
       'Chọn một nơi bất kỳ trên Trái Đất. Xem mọi vệ tinh đã bay qua nơi đó trong 7\u00a0ngày qua, cùng những hình ảnh thật mà chúng đã ghi lại.',
     /** A heading without a question mark is a noun phrase, *Những gì …*: *Thứ gì …* would be a question cut short */

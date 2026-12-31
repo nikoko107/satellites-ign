@@ -83,7 +83,7 @@ const share: typeof en = {
       `${dateline(w)} ${sat}, ${km(altitudeKm)} irtifadan ${place} üzerinden geçti.`,
   },
   // The hero's order, with `de` (too) after the fixed `seni` (§3.5).
-  hookWatched: 'Bu hafta bir şey seni de izledi.',
+  hookWatched: 'Senin yerin, gökten ve uzaydan.',
   // `tependen`: "over you"; `üzerinden` would read "over it".
   hookPassed: 'Bu hafta tependen ne geçti?',
   credit: (handle: string) => `via ${handle}`,

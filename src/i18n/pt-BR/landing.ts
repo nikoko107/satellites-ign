@@ -45,7 +45,7 @@ const landing: typeof en = {
     const start = a.year !== b.year ? `${a.day} ${a.month} ${a.year}` : a.month !== b.month ? `${a.day} ${a.month}` : a.day
     return `${start} → ${end} UTC`
   },
-  hero: [['Algo'], ['observou ', accent('você')], ['esta semana.']] as Rich[],
+  hero: [['Seu ', accent('lugar'), ','], ['visto do céu'], ['e do espaço.']] as Rich[],
   sub: (days: number): Rich => [
     `Busque qualquer lugar da Terra. Veja todos os satélites que passaram sobre ele ${
       isOneDay(days) ? 'no último dia' : `nos últimos ${f.int(days)} dias`

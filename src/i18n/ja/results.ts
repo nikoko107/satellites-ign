@@ -5,7 +5,7 @@
  * Why the words are these: the headline keeps the English shape in Japanese order, 過去7日間、**256基の衛星が***Waterloo*を
  * 見ていた。: a duration with ていた takes no particle (過去7日間に would suggest one moment), the bold run is the count
  * phrase with its counter 基, and the accent covers the place name only, never its particle. A rolling week is この1週間
- * (今週 is the calendar week, kept for the brand lines: the invitation echoes the hero, 今週、何かがあなたも見ていた。).
+ * (今週 is the calendar week, kept for the brand lines: the invitation echoes the hero, 空と宇宙から見たあなたの場所。).
  * The second line ends on the number, 公開された画像は31枚。, so 少なくとも ("at least") sits right before it and can fade
  * out in place. Japanese has one plural category, so every count is one string; where English has a sentence for none,
  * Japanese has its own (…どれも見ていなかった。, …公開された画像はない。), never 0基. Counters attach without a space
@@ -141,7 +141,7 @@ const results: typeof en = {
   checkingArchives: 'アーカイブを確認中',
   invite: {
     /** One of the sanctioned あなた lines: the post hook's echo of the hero */
-    text: '今週、何かがあなたも見ていた。',
+    text: '空と宇宙から見たあなたの場所。',
     /** 自分の場所: "your place" without あなた */
     checkPlace: '自分の場所を検索',
     dismiss: '閉じる',

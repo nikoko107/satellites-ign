@@ -16,7 +16,7 @@
 import type en from '../en/app'
 
 const app: typeof en = {
-  documentTitle: 'Survol · มีบางสิ่งเฝ้ามองคุณสัปดาห์นี้',
+  documentTitle: 'Survol · สถานที่ของคุณ มองจากฟ้า และอวกาศ',
 
   notice: {
     label: 'ข้อผิดพลาด',

@@ -37,7 +37,7 @@ const landing: typeof en = {
     const end = newYear ? 'ymd' : a.getUTCMonth() !== b.getUTCMonth() ? 'md' : 'd'
     return `${utcDay(a, 'ymd')} → ${utcDay(b, end)} UTC`
   },
-  hero: [['這星期'], ['有東西'], ['注視過', accent('你'), '。']] as Rich[],
+  hero: [['從天空'], ['和太空'], ['看', accent('你'), '的地方。']] as Rich[],
   sub: (days: number): Rich => [
     '輸入地球上任何一個地方，看看過去 ',
     f.int(days),

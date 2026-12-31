@@ -36,7 +36,7 @@ const landing: typeof en = {
     const end = formatDate('de', endMs, 'UTC', DAY_MONTH_YEAR)
     return `${start} → ${end} UTC`
   },
-  hero: [['Etwas hat ', accent('dich')], ['diese Woche'], ['beobachtet.']] as Rich[],
+  hero: [['Dein ', accent('Ort'), ','], ['aus der Luft'], ['und aus dem All.']] as Rich[],
   sub: (days: number): Rich => [
     `Gib einen beliebigen Ort auf der Erde ein. Du siehst alle Satelliten, die ihn ${f.plural(days, {
       one: 'am letzten Tag',

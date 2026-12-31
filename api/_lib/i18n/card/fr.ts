@@ -186,27 +186,26 @@ const card: CardMessages = {
   },
   lookDay: (ms: number, timeZone: string) => dayMonth(ms, timeZone),
   aSatellite: A_SATELLITE,
-  invite: 'Voir ce qui vous observait',
+  invite: 'Voir votre lieu d’en haut',
 
   // ── The default card ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  // 13 / 14 / 14 characters, the accent alone at the head of the middle line (fr.md §3.1).
-  hero: [['Quelque chose'], [accent('vous'), ' observait'], ['cette semaine.']] as Rich[],
+  hero: [['Votre ', accent('lieu'), ','], ['vu du ciel'], ['et de l’espace.']] as Rich[],
   // The sub's first words; *N’importe quel lieu sur Terre* (29) ran into www.watched.earth beside it.
   enterAnyPlace: 'Choisissez un lieu',
   defaultPlace: 'Palm Jumeirah',
   defaultAlt:
-    'Une vraie photo Sentinel-2 de Palm Jumeirah, à Dubaï, à côté de la phrase «\u202fQuelque chose vous observait cette semaine.\u202f» Choisissez un lieu, n’importe où sur Terre.',
+    'Une vraie photo Sentinel-2 de Palm Jumeirah, à Dubaï, à côté de la phrase «\u202fVotre lieu, vu du ciel et de l’espace.\u202f» Choisissez un lieu, n’importe où sur Terre.',
 
   // ── The share page ────────────────────────────────────────────────────────────────────────────────────────────────
 
   page: {
-    title: 'Quelque chose vous observait cette semaine.',
+    title: 'Votre lieu, vu du ciel et de l’espace.',
     description:
       'Choisissez un lieu, n’importe où sur Terre. Vous verrez tous les satellites qui l’ont survolé ces 7\u00a0derniers jours, et les images qu’ils ont réellement prises.',
     placeTitle: (place: string) => `Ce qui a observé ${place} cette semaine`,
     placeDescription: (place: string) =>
-      `Tous les satellites qui ont survolé ${place} ces 7\u00a0derniers jours, et les images qu’ils ont réellement prises. Qu’est-ce qui vous observait cette semaine\u202f?`,
+      `Tous les satellites qui ont survolé ${place} ces 7\u00a0derniers jours, et les images qu’ils ont réellement prises.`,
     opening: ['Ouverture de ', accent('Survol')] as Rich,
   },
   // Every verdict *a survolé* the place; the altitude, the moment and the heading join only when known.

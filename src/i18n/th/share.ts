@@ -90,7 +90,7 @@ const share: typeof en = {
       `${dateline(w)} ${sat} โคจรผ่านเหนือ ${place} ที่ความสูง ${km(altitudeKm)}`,
   },
   // The hero's words with «เช่นกัน» for "too" (§3.5).
-  hookWatched: 'สัปดาห์นี้มีบางสิ่งเฝ้ามองคุณเช่นกัน',
+  hookWatched: 'สถานที่ของคุณ มองจากฟ้า และอวกาศ',
   // «เหนือศีรษะคุณ»: here the reader is the place (§4.1).
   hookPassed: 'สัปดาห์นี้มีอะไรผ่านเหนือศีรษะคุณบ้าง?',
   // «via» is what Thai posts on X write too; «ผ่าน» beside a satellite's post would read as a pass (§9.1).
