@@ -12,9 +12,9 @@ export default ns('aerial', {
   /** The images' section in the results, all sources together, and the viewer's label */
   title: 'All images',
   source: { sat: 'Satellites', ign: 'IGN, from planes', esri: 'Esri' },
-  /** The viewer's filter, before the sources' short names */
+  /** The viewer's filters by kind of image: a word each, a count follows */
   every: 'All',
-  short: { sat: 'Satellites', ign: 'IGN', esri: 'Esri' },
+  kind: { photo: 'Satellite', radar: 'Radar', weather: 'Weather', ign: 'IGN', esri: 'Esri' },
   /** The strip along time: its label, then its two scales */
   strip: 'Timeline',
   stripImages: 'All images',
@@ -23,7 +23,7 @@ export default ns('aerial', {
   close: 'Close',
   escKey: 'Esc',
   map: 'Image. Arrow keys move every view, plus and minus zoom.',
-  sources: 'Source',
+  sources: 'Kind of image',
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
 

@@ -9,7 +9,7 @@ const aerial: typeof en = {
   title: 'Toutes les images',
   source: { sat: 'Satellites', ign: 'IGN, par avion', esri: 'Esri' },
   every: 'Tout',
-  short: { sat: 'Satellites', ign: 'IGN', esri: 'Esri' },
+  kind: { photo: 'Satellite', radar: 'Radar', weather: 'Météo', ign: 'IGN', esri: 'Esri' },
   strip: 'Frise chronologique',
   stripImages: 'Toutes les images',
   stripWeek: 'Passages sur 7 jours',
@@ -17,7 +17,7 @@ const aerial: typeof en = {
   close: 'Fermer',
   escKey: 'Échap',
   map: 'Image. Les flèches déplacent toutes les vues, plus et moins changent le zoom.',
-  sources: 'Source',
+  sources: 'Type d’image',
   zoomIn: 'Zoom avant',
   zoomOut: 'Zoom arrière',
 

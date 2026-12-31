@@ -313,16 +313,17 @@
 .tabs {
   flex: none;
   display: grid;
-  grid-auto-flow: column;
+  grid-template-columns: repeat(3, auto);
+  gap: 1px;
   margin-bottom: var(--s-3);
   border: 1px solid var(--line-strong);
 }
 .tab {
-  min-height: 44px;
-  color: var(--bone-3);
-}
-.tab + .tab {
-  border-inline-start: 1px solid var(--line-strong);
+  min-height: 40px;
+  padding: 0 4px;
+  white-space: nowrap;
+  outline: 1px solid var(--line-strong);
+  color: var(--bone-2);
 }
 .tab[aria-pressed='true'] {
   background: var(--ink-3);

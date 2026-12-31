@@ -25,7 +25,7 @@ import type { ResultsModel } from '@/ui/results/model'
 import { Button, Glyph, Kbd, cx } from '@/ui/system'
 import { ShotThumb } from './Images'
 import { Pane } from './Pane'
-import { SOURCES, useArchiveState, useShots, type Shot, type Source } from './shots'
+import { KINDS, useArchiveState, useShots, type Kind, type Shot, type Source } from './shots'
 import s from './Aerial.module.css'
 
 /** An arrow key's step, CSS px */
@@ -55,7 +55,7 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
 
   const shots = useShots(model)
   const { ign, asking, none, esri, retry } = useArchiveState(place)
-  const [source, setSource] = useState<Source>()
+  const [kind, setKind] = useState<Kind>()
   /** One per view; undefined where one waits for its image */
   const [ids, setIds] = useState<readonly (string | undefined)[]>(open.compare ? [open.id, undefined] : [open.id])
   const [active, setActive] = useState(ids.length - 1)
@@ -155,9 +155,8 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
 
   const zoomBy = (dz: number) => () => setView((v) => zoomAt(v, dz, 0, 0, bound))
   const titleOf = (x: Shot) => `${x.name} · ${x.when}`
-  const listed = shots.filter((x) => !source || x.source === source).reverse()
-  const sources = SOURCES.filter((k) => (k === 'ign' ? ign : k === 'esri' || shots.some((x) => x.source === k)))
-  const about = (k: Source) => source === k || !source
+  const listed = shots.filter((x) => !kind || x.kind === kind).reverse()
+  const counts = KINDS.map((k) => ({ k, n: shots.filter((x) => x.kind === k).length })).filter(({ k, n }) => n || k === 'esri' || (k === 'ign' && ign))
   const on = (k: Source) => panes.some((p) => p.shot?.source === k)
   const credits = [
     on('ign') && '© IGN – Géoplateforme',
@@ -236,9 +235,9 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
           ) : null}
           {several && empty < 0 ? <p className={s.hint}>{m.goesTo(active + 1)}</p> : null}
           <div className={s.tabs} role="group" aria-label={m.sources}>
-            {[undefined, ...sources].map((k) => (
-              <button key={k ?? 'all'} type="button" className={s.tab} aria-pressed={k === source} onClick={() => setSource(k)}>
-                {k ? m.short[k] : m.every}
+            {[{ k: undefined, n: shots.length }, ...counts].map(({ k, n }) => (
+              <button key={k ?? 'all'} type="button" className={s.tab} aria-pressed={k === kind} onClick={() => (setKind(k), listRef.current?.scrollTo({ top: 0 }))}>
+                {k ? m.kind[k] : m.every} <span className={s.dim}>{n}</span>
               </button>
             ))}
           </div>
@@ -259,7 +258,7 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
                 </button>
               )
             })}
-            {about('esri') && esri !== 'listed' ? (
+            {(!kind || kind === 'esri') && esri !== 'listed' ? (
               <div className={s.listNote} role="status">
                 <p>{esri === 'failed' ? m.listFailed : m.listing}</p>
                 {esri === 'failed' ? (
@@ -269,11 +268,11 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
                 ) : null}
               </div>
             ) : null}
-            {source === 'ign' && asking ? (
+            {kind === 'ign' && asking ? (
               <p className={s.listNote} role="status">
                 {m.asking}
               </p>
-            ) : source === 'ign' && none.length ? (
+            ) : kind === 'ign' && none.length ? (
               <p className={s.listNote}>{m.noneHere(none.map((l) => (l === IGN_HR ? m.hr : l === IGN_PCRS ? m.pcrs : l.id.replace('-', '–'))).join(', '))}</p>
             ) : null}
           </div>

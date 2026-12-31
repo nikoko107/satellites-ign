@@ -30,9 +30,15 @@ import { releasesAt, takenOn, type Release } from './wayback'
 export type Source = 'sat' | 'ign' | 'esri'
 export const SOURCES: readonly Source[] = ['sat', 'ign', 'esri']
 
+/** What an image is, for the viewer's filters: photos of the ground from satellites, radar, weather, and the two archives */
+export type Kind = 'photo' | 'radar' | 'weather' | 'ign' | 'esri'
+export const KINDS: readonly Kind[] = ['photo', 'radar', 'weather', 'ign', 'esri']
+const KIND_OF: Record<Photo['kind'], Kind> = { detailed: 'photo', radar: 'radar', mosaic: 'weather', geo: 'weather' }
+
 export interface Shot {
   id: string
   source: Source
+  kind: Kind
   /** Where it stands in time, ms */
   t: number
   /** "Sentinel-2C", "IGN", "Esri" */
@@ -108,6 +114,7 @@ export function buildShots({ photos, satName, place, archive }: ShotsInput, m: W
     return {
       id: p.key,
       source: 'sat',
+      kind: KIND_OF[p.kind],
       t: c.datetime,
       name: platformTitle(satName(p) ?? c.platform),
       when: m.day(c.datetime),
@@ -124,6 +131,7 @@ export function buildShots({ photos, satName, place, archive }: ShotsInput, m: W
     .map((f): Shot => ({
       id: `old:${f.id}`,
       source: 'sat',
+      kind: 'photo',
       t: f.t,
       name: platformTitle(f.platform),
       when: m.day(f.t),
@@ -133,7 +141,7 @@ export function buildShots({ photos, satName, place, archive }: ShotsInput, m: W
     }))
 
   const has = (l: TileLayer) => archive.here[l.id] === 'photo' || archive.here[l.id] === 'unknown'
-  const ign = (l: TileLayer, t: number, name: string, when: string, sub = ''): Shot => ({ id: l.id, source: 'ign', t, name, when, sub, layer: l, thumb: { src: tileAt(l, at, PLACE_ZOOM) } })
+  const ign = (l: TileLayer, t: number, name: string, when: string, sub = ''): Shot => ({ id: l.id, source: 'ign', kind: 'ign', t, name, when, sub, layer: l, thumb: { src: tileAt(l, at, PLACE_ZOOM) } })
   const periods = IGN_PERIODS.filter(has).map((l) => ign(l, Date.UTC(+l.id.slice(0, 4), 0), 'IGN', l.id.replace('-', '–')))
   const years = IGN_YEARS.filter(has).map((l) => ign(l, Date.UTC(+l.id, 6), 'IGN', l.id))
   const last = Math.max(Date.UTC(2020, 0), ...[...periods, ...years].map((s) => s.t))
@@ -145,6 +153,7 @@ export function buildShots({ photos, satName, place, archive }: ShotsInput, m: W
     return {
       id: r.layer.id,
       source: 'esri',
+      kind: 'esri',
       t: taken ?? r.published,
       name: 'Esri',
       when: m.day(taken ?? r.published),

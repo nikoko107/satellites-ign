@@ -29,7 +29,7 @@
 - **Gathers every image of the place.** Satellite photos of the week and since the 1980s, IGN's aerial photos since 1950
   (France) and Esri's archive since 2014, all in the results window and on one timeline.
 - **Compares them.** Press an image to see it alone, then *Compare* to set any other beside it, up to four, whatever took
-  them. Every view moves and zooms together.
+  them. Every view moves and zooms together, and the list filters by kind: satellite, radar, weather, IGN, Esri.
 - **Finds the passes.** Your browser replays the week's orbits for about 500 imaging, weather, radar and crewed
   satellites and notes every time one could see your spot.
 - **Finds the images.** It searches the Sentinel-2, Landsat, and Sentinel-1 and NISAR radar archives and NASA's and EUMETSAT's
