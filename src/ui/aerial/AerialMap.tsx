@@ -18,6 +18,11 @@ import s from './Aerial.module.css'
 
 export type TileState = 'loading' | 'photo' | 'blank' | 'failed'
 
+/** The wait before a failed tile is asked for once more, ms */
+const AGAIN_MS = 800
+/** The same tile under another address: a bad answer can sit in the browser's cache, and would only be read again. */
+const again = (url: string) => `${url}${url.includes('?') ? '&' : '?'}again=1`
+
 const SAMPLE = 16
 let sampler: CanvasRenderingContext2D | null | undefined
 function read(img: HTMLImageElement): TileState {
@@ -41,6 +46,7 @@ export function AerialMap({ layer, place, view, onView, onCentre, label }: Props
   const ref = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
   const [states, setStates] = useState<Record<string, TileState>>({})
+  const [retried, setRetried] = useState<ReadonlySet<string>>(new Set())
 
   useLayoutEffect(() => {
     const el = ref.current!
@@ -51,7 +57,10 @@ export function AerialMap({ layer, place, view, onView, onCentre, label }: Props
     return () => watch.disconnect()
   }, [])
   // The last layer's tiles are not coming back under the same URLs: forget what they were.
-  useEffect(() => setStates({}), [layer])
+  useEffect(() => {
+    setStates({})
+    setRetried(new Set())
+  }, [layer])
 
   const { w, h } = size
   const sharp = useMemo(() => (w ? tilesFor(layer, view, w, h) : []), [layer, view, w, h])
@@ -87,7 +96,11 @@ export function AerialMap({ layer, place, view, onView, onCentre, label }: Props
     const next = read(e.currentTarget)
     setStates((all) => ({ ...all, [url]: next }))
   }
-  const failed = (url: string) => () => setStates((all) => ({ ...all, [url]: 'failed' }))
+  // IGN drops a tile now and then under a burst of them, which looks the same here as ground it has no photo of.
+  const failed = (url: string) => () => {
+    if (retried.has(url)) setStates((all) => ({ ...all, [url]: 'failed' }))
+    else setTimeout(() => setRetried((all) => new Set(all).add(url)), AGAIN_MS)
+  }
 
   const at = mercator(place)
   const scale = 256 * 2 ** view.z
@@ -124,7 +137,7 @@ export function AerialMap({ layer, place, view, onView, onCentre, label }: Props
             key={`${k}${t.url}`}
             className={cx(s.tile, states[t.url] === 'photo' && s.tileOn)}
             style={{ transform: `translate(${t.left}px, ${t.top}px)`, width: t.side + 0.5, height: t.side + 0.5 }}
-            src={t.url}
+            src={retried.has(t.url) ? again(t.url) : t.url}
             crossOrigin="anonymous"
             alt=""
             draggable={false}
