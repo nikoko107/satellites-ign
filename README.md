@@ -29,8 +29,8 @@
 - **Gathers every image of the place.** Satellite photos of the week and since the 1980s, IGN's aerial photos since 1950
   (France) and Esri's archive since 2014, all in the results window and on one timeline.
 - **Compares them.** Press an image to see it alone, or two or four side by side, whatever took them. Every view moves and zooms together, and the list filters by kind: satellite, radar, weather, IGN, Esri.
-- **Annotates them.** Small rectangles in six colours, moved, sized and turned by hand, and held to the ground, so they
-  show at the same spot in every view. *Export PNG* saves the views, their
+- **Annotates them.** Small rectangles in six colours, moved, sized and turned by hand, and held to the ground. Each shows
+  on every view, then can be set on each image apart, to make up for sources that don't quite line up. *Export PNG* saves the views, their
   names and dates, the rectangles and the credits as one picture. Rectangles are kept in your browser, by place, and never sent.
 - **Finds the passes.** Your browser replays the week's orbits for about 500 imaging, weather, radar and crewed
   satellites and notes every time one could see your spot.

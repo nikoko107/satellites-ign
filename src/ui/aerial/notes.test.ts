@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { aim, between, readBoxes, resize, useNotes, type Box } from './notes'
+import { aim, between, readBoxes, resize, shapeOn, useNotes, type Box } from './notes'
 
 const box: Box = { c: [10, 10], w: 8, h: 4, turn: 0, color: 0 }
+const { color: _, ...at } = box
 const s = () => useNotes.getState()
 
 describe('a rectangle', () => {
@@ -35,15 +36,26 @@ describe('the rectangles of a place', () => {
     s().setColor(2)
     expect(s().boxes).toEqual([{ ...box, color: 2 }])
     s().grab()
-    s().put({ ...box, turn: 10 })
-    s().put({ ...box, turn: 20 })
+    s().put('hr', { ...at, turn: 10 })
+    s().put('hr', { ...at, turn: 20 })
     s().drop()
     s().clear()
     s().undo()
-    expect(s().boxes).toEqual([{ ...box, turn: 20 }])
+    expect(shapeOn(s().boxes[0], 'hr').turn).toBe(20)
     s().undo()
     s().undo()
     expect(s().boxes).toEqual([box])
+  })
+  it('are set on one image without moving on the others; the colour is shared', () => {
+    s().add(box)
+    s().grab()
+    s().put('hr', { c: [11, 9], w: 6, h: 3, turn: 15 })
+    s().drop()
+    s().setColor(3)
+    expect(shapeOn(s().boxes[0], 'hr')).toEqual({ c: [11, 9], w: 6, h: 3, turn: 15 })
+    expect(shapeOn(s().boxes[0], '1950-1965')).toMatchObject(at)
+    expect(s().boxes[0].color).toBe(3)
+    expect(readBoxes(JSON.stringify(s().boxes))).toEqual(s().boxes)
   })
   it('belong to it', () => {
     s().add(box)

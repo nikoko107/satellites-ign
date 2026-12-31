@@ -1,14 +1,14 @@
 /**
  * The rectangles on one map, and their toolbar (./notes.ts holds them). "Rectangle" makes the next drag draw one; it is
- * then taken hold of: its body moves it, a corner sizes it, the round handle over it turns it, a colour paints it. Any
- * other drag still moves the map.
+ * then taken hold of, on each image apart: its body moves it, a corner sizes it, the round handle over it turns it. A
+ * colour paints it everywhere. Any other drag still moves the map.
  */
 import { useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import enAerial from '@/i18n/en/aerial'
 import { useMsgs } from '@/i18n/runtime'
 import type { MapView } from '@/imagery/aerial'
 import { cx } from '@/ui/system'
-import { aim, between, COLORS, resize, useNotes, type Box, type Point } from './notes'
+import { aim, between, COLORS, resize, shapeOn, useNotes, type Box, type Point, type Shape } from './notes'
 import s from './Notes.module.css'
 
 /** Screen sizes, CSS px: what a press without a drag puts down, the smallest side, and the turning handle's stalk */
@@ -23,7 +23,8 @@ const CORNERS = [
   [-1, 1],
 ] as const
 
-export function NotesLayer({ view, w, h }: { view: MapView; w: number; h: number }) {
+/** `image`: the id of the one it lies on */
+export function NotesLayer({ image, view, w, h }: { image: string; view: MapView; w: number; h: number }) {
   const { boxes, selected, editing, drawing, color, select, add, grab, put, drop } = useNotes()
   const k = 256 * 2 ** view.z
   const ref = useRef<SVGSVGElement>(null)
@@ -37,19 +38,19 @@ export function NotesLayer({ view, w, h }: { view: MapView; w: number; h: number
     const box = ref.current!.getBoundingClientRect()
     return [view.x + (e.clientX - box.left - w / 2) / k, view.y + (e.clientY - box.top - h / 2) / k]
   }
-  const hold = (e: PointerEvent, change: (from: Box, p: Point, start: Point) => Box, i = selected) => {
+  const hold = (e: PointerEvent, change: (from: Shape, p: Point, start: Point) => Shape, i = selected) => {
     // The map under it stays still.
     e.stopPropagation()
     if (e.button || i === undefined) return
     ref.current!.setPointerCapture(e.pointerId)
     select(i)
-    const [from, start] = [boxes[i], ground(e)]
+    const [from, start] = [shapeOn(boxes[i], image), ground(e)]
     let moved = false
     drag.current = (p) => {
       if (!moved && Math.hypot(p[0] - start[0], p[1] - start[1]) * k < 2) return
       if (!moved) grab()
       moved = true
-      put(change(from, p, start))
+      put(image, change(from, p, start))
     }
     done.current = drop
   }
@@ -59,10 +60,11 @@ export function NotesLayer({ view, w, h }: { view: MapView; w: number; h: number
     setDraft(undefined)
   }
 
-  const shape = (b: Box, i?: number) => {
+  const shape = (box: Box, i?: number) => {
+    const b = shapeOn(box, image)
     const [bw, bh] = [b.w * k, b.h * k]
     const on = i !== undefined && i === selected
-    const paint = COLORS[b.color]
+    const paint = COLORS[box.color]
     const rect = { x: -bw / 2, y: -bh / 2, width: bw, height: bh }
     return (
       <g key={i ?? 'draft'} transform={`translate(${(b.c[0] - view.x) * k + w / 2} ${(b.c[1] - view.y) * k + h / 2}) rotate(${b.turn})`} data-box={i}>

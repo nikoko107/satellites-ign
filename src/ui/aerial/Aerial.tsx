@@ -11,7 +11,7 @@
  *  - The view follows the image only where it must (viewFor): a street's zoom is a blur on a satellite photo.
  *  - With several views, an image picked replaces the one last touched, which is outlined. One already on screen is only
  *    outlined.
- *  - The reader's rectangles (./notes.ts) are on the ground, so on every view.
+ *  - The reader's rectangles (./notes.ts) show on every view, and are then set on each image apart.
  *
  * It owns the keyboard while open (Esc, arrows, + and −), a back-stack layer, and the overlay contract
  * (<html data-overlay="aerial">), so the globe rests under it.
@@ -187,7 +187,7 @@ function Viewer({ model, label, open, mobile, onClose }: AerialProps) {
       const { comparisonPng, save } = await import('./exportPng')
       const els = [...(stageRef.current?.querySelectorAll<HTMLElement>('[data-pane]') ?? [])]
       const blob = await comparisonPng({
-        views: els.map((el, i) => ({ el, title: panes[i].shot ? titleOf(panes[i].shot) : '', sub: panes[i].shot?.sub })),
+        views: els.map((el, i) => ({ el, image: panes[i].id ?? '', title: panes[i].shot ? titleOf(panes[i].shot) : '', sub: panes[i].shot?.sub })),
         view,
         boxes: useNotes.getState().boxes,
         caption: `Survol · ${label} · ${place.lat.toFixed(4)}, ${place.lon.toFixed(4)}`,

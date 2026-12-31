@@ -6,7 +6,7 @@
  * leaves the browser. Every picture is asked for with CORS, or the canvas could not be read back.
  */
 import type { MapView } from '@/imagery/aerial'
-import { COLORS, type Box } from './notes'
+import { COLORS, shapeOn, type Box } from './notes'
 
 const SCALE = 2
 /** Pictures still on their way are waited for this long at most, ms */
@@ -17,6 +17,8 @@ const LINE = 18
 export interface PngView {
   /** The view's element, which holds its map */
   el: HTMLElement
+  /** Its image's id: each has its own rectangles' places */
+  image: string
   title: string
   sub?: string
 }
@@ -75,10 +77,10 @@ export async function comparisonPng({ views, view, boxes, caption, credits }: Pn
   g.textBaseline = 'middle'
 
   const k = 256 * 2 ** view.z
-  for (const { el, title, sub, box } of frames) {
-    const { width: w, height: h } = box
+  for (const { el, image, title, sub, box: frame } of frames) {
+    const { width: w, height: h } = frame
     g.save()
-    g.translate(box.left - left, box.top - top)
+    g.translate(frame.left - left, frame.top - top)
     g.beginPath()
     g.rect(0, 0, w, h)
     g.clip()
@@ -95,7 +97,8 @@ export async function comparisonPng({ views, view, boxes, caption, credits }: Pn
       g.drawImage(img, -iw / 2, -ih / 2, iw, ih)
       g.restore()
     }
-    for (const b of boxes) {
+    for (const box of boxes) {
+      const b = shapeOn(box, image)
       const [bw, bh] = [b.w * k, b.h * k]
       g.save()
       g.translate((b.c[0] - view.x) * k + w / 2, (b.c[1] - view.y) * k + h / 2)
@@ -105,10 +108,10 @@ export async function comparisonPng({ views, view, boxes, caption, credits }: Pn
       g.lineWidth = 5.5
       g.strokeRect(-bw / 2, -bh / 2, bw, bh)
       g.globalAlpha = 0.14
-      g.fillStyle = COLORS[b.color]
+      g.fillStyle = COLORS[box.color]
       g.fillRect(-bw / 2, -bh / 2, bw, bh)
       g.globalAlpha = 1
-      g.strokeStyle = COLORS[b.color]
+      g.strokeStyle = COLORS[box.color]
       g.lineWidth = 2.5
       g.strokeRect(-bw / 2, -bh / 2, bw, bh)
       g.restore()

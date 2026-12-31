@@ -156,7 +156,7 @@ export function AerialMap({ layer, bound, place, view, onView, onCentre, label }
       <span className={s.reticle} style={{ transform: `translate(${(at.x - view.x) * scale + w / 2}px, ${(at.y - view.y) * scale + h / 2}px)` }}>
         <Reticle size={56} />
       </span>
-      {w ? <NotesLayer view={view} w={w} h={h} /> : null}
+      {w ? <NotesLayer image={layer.id} view={view} w={w} h={h} /> : null}
     </div>
   )
 }
